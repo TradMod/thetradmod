@@ -1,0 +1,22 @@
+# TradMod — Abdul Rehman
+
+> Abdul Rehman, also known as TradMod, is a security researcher at GregoAI. Explore his writing, research, projects and security audit experience.
+
+## Pages
+
+- [Home](https://thetradmod.com/index.md): Abdul Rehman, also known as TradMod, is a security researcher at GregoAI. Explore his writing, research, projects and security audit experience.
+- [Writing](https://thetradmod.com/writing/index.md): Read Abdul Rehman’s articles and personal stories about security research, Web3 scams and the lessons he learns along the way.
+- [Research](https://thetradmod.com/research/index.md): Security research and technical contributions by Abdul Rehman, including the Across V3 checklist for reviewing cross-chain protocols.
+- [Projects](https://thetradmod.com/projects/index.md): Explore PodShip, WiseHat, WAGMI Pakistan and Simon Game, with source code and links to Abdul Rehman’s hackathon projects.
+- [Portfolio](https://thetradmod.com/portfolio/index.md): Abdul Rehman’s work at GregoAI and Immunefi, independent audits, smart contract security reviews, bug reports and hackathon awards.
+
+## Articles
+
+- [How I helped someone avoid an MEV bot scam](https://thetradmod.com/writing/mev-bot-scam/index.md): How a fake Remix site and a YouTube trading bot nearly cost a reader his ETH, and what the contract’s withdrawal function actually did.
+
+## Optional
+
+- [Full text](https://thetradmod.com/llms-full.txt)
+- [Search index](https://thetradmod.com/content.json)
+- [RSS feed](https://thetradmod.com/feed.xml)
+- [Sitemap](https://thetradmod.com/sitemap.xml)

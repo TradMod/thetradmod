@@ -3,20 +3,239 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>How I helped someone avoid an MEV bot scam — TradMod</title>
-<meta name="description" content="A while ago, a guy named Lewis reached out to me and asked if I could build him an MEV trading bot. I was in the middle of an audit, so I turned him down.">
 <meta name="theme-color" content="#17161A">
 <link rel="icon" type="image/png" sizes="16x16" href="/tm-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/tm-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/tm-48.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/tm-64.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/tm.svg">
-<link rel="preload" as="font" type="font/woff2" href="/fonts/latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/v1/sans.woff2" crossorigin>
+<title>How I helped someone avoid an MEV bot scam — TradMod</title>
+<meta name="description" content="How a fake Remix site and a YouTube trading bot nearly cost a reader his ETH, and what the contract’s withdrawal function actually did.">
+<meta name="author" content="Abdul Rehman">
+<link rel="canonical" href="https://thetradmod.com/writing/mev-bot-scam/">
+<link rel="alternate" type="text/markdown" href="https://thetradmod.com/writing/mev-bot-scam/index.md">
+<link rel="alternate" type="application/rss+xml" title="TradMod Writing" href="/feed.xml">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="api-catalog" href="/.well-known/api-catalog">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TradMod">
+<meta property="og:title" content="How I helped someone avoid an MEV bot scam — TradMod">
+<meta property="og:url" content="https://thetradmod.com/writing/mev-bot-scam/">
+<meta property="og:description" content="How a fake Remix site and a YouTube trading bot nearly cost a reader his ETH, and what the contract’s withdrawal function actually did.">
+<meta property="og:image" content="https://thetradmod.com/writing/mev-bot-scam/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How I helped someone avoid an MEV bot scam by Abdul Rehman">
+<meta property="article:published_time" content="2025-05-23">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TheTradMod">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://thetradmod.com/#website","url":"https://thetradmod.com/","name":"TradMod","alternateName":"Abdul Rehman","inLanguage":"en","author":{"@id":"https://thetradmod.com/#person"}},{"name":"How I helped someone avoid an MEV bot scam — TradMod","url":"https://thetradmod.com/writing/mev-bot-scam/","description":"How a fake Remix site and a YouTube trading bot nearly cost a reader his ETH, and what the contract’s withdrawal function actually did.","inLanguage":"en","isPartOf":{"@id":"https://thetradmod.com/#website"},"@type":"BlogPosting","headline":"How I helped someone avoid an MEV bot scam","articleSection":"Scam prevention","datePublished":"2025-05-23","author":{"@type":"Person","@id":"https://thetradmod.com/#person","name":"Abdul Rehman","alternateName":"TradMod","url":"https://thetradmod.com/","jobTitle":"Security Researcher","worksFor":{"@type":"Organization","name":"GregoAI","url":"https://grego.ai/"},"sameAs":["https://www.linkedin.com/in/abdul-rehman-tradmod/","https://github.com/TradMod","https://t.me/tradmodsec","https://x.com/TheTradMod"]},"mainEntityOfPage":"https://thetradmod.com/writing/mev-bot-scam/","image":"https://thetradmod.com/writing/mev-bot-scam/card.png"}]}</script>
+<style>
+@font-face{
+ font-family:"Google Sans Flex";font-weight:350 700;font-style:normal;font-display:swap;
+ src:url("/fonts/latin-ext.woff2") format("woff2");
+ unicode-range:U+0100-024F,U+1E00-1EFF
+}
+@font-face{
+ font-family:"Google Sans Flex";font-weight:350 700;font-style:normal;font-display:swap;
+ src:url("/fonts/latin.woff2") format("woff2");
+ unicode-range:U+00A1-00A8,U+00AA-00B6,U+00B8-00D6,U+00D8-00FF,U+0250-1DFF,U+1F00-1FFF,U+2070-20AB,U+20AD-2121,U+2123-2211,U+2213-FFFF
+}
+/* The common characters use the small preloaded subset. The two original
+   faces above remain available for everything outside this range. */
+@font-face{
+ font-family:"Google Sans Flex";font-weight:350 700;font-style:normal;font-display:swap;
+ src:url("/assets/v1/sans.woff2") format("woff2");
+ unicode-range:U+0020-007E,U+00A0,U+00A9,U+00B7,U+00D7,U+2000-206F,U+20AC,U+2122,U+2212
+}
+:root{
+ --paper:#17161a;--ink:#eeeae0;--red:#ff764d;--active:#ff916e;--muted:#bbb8b4;--meta:#adaaa8;
+ --line:#eeeae027;--faint:#eeeae018;--wash:#eeeae00c;
+ --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --width:90%;--column:50rem;--header:4.5rem;
+ color-scheme:dark;background:var(--paper);color:var(--ink);
+ font:400 100%/1.5 "Google Sans Flex","Google Sans",system-ui,sans-serif;
+ scroll-padding-top:calc(var(--header) + 1.75rem);scroll-behavior:smooth;
+ -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale
+}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,ol,ul,figure,blockquote,pre,form{margin:0}
+body{min-height:100svh;display:flex;flex-direction:column}
+body:has(dialog[open]){overflow:hidden}
+::selection{background:var(--red);color:var(--paper)}
+ol{padding:0}
+button,a,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button,a,summary{touch-action:manipulation}
+a,button{transition:color .18s ease,text-decoration-color .18s ease}
+a{text-decoration-line:underline;text-decoration-color:#eeeae057;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover,button:hover{color:var(--active);text-decoration-color:var(--active)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}
+[hidden]{display:none!important}
+.skip{position:fixed;inset:0 auto auto 0;transform:translateY(-150%);background:var(--paper);padding:12px;z-index:15}
+.skip:focus{transform:none}
+main,.bar{
+ --page-width:min(var(--width),var(--column));
+ /* Shift only when there is spare room beyond the normal side margins. */
+ --offset:clamp(0rem,(var(--width) - var(--column)) * .12,4.5rem);
+ width:var(--page-width);
+ margin-inline:calc((100% - var(--page-width)) / 2 - var(--offset)) auto;
+}
+main{flex:1 0 auto;padding-block:clamp(3.25rem,8svh,5rem) clamp(4rem,9svh,7rem);min-width:0}
+h1{font-size:clamp(2.85rem,5.2vw,3.9rem);font-weight:350;letter-spacing:-.022em;line-height:1.055;text-wrap:balance}
+h2{font-size:1.5rem;line-height:1.3;font-weight:400;letter-spacing:-.012em}
+h3{font-size:1.1rem;line-height:1.4;font-weight:600;letter-spacing:-.02em}
+.title p,.intro{font-size:1.1rem;line-height:1.7;color:var(--muted);max-width:36rem;margin-top:1.4rem}
+.title{margin-bottom:clamp(2.25rem,5.5vh,3.5rem)}
+small,.meta{font:400 .82rem/1.6 var(--mono);color:var(--meta)}
+.mast{flex:none;position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--line)}
+.mast .bar{display:grid;grid-template-columns:1fr auto 1fr;height:var(--header);align-items:center}
+.brand{justify-self:start;text-decoration:none;font-size:1.44rem;font-weight:570;line-height:1.25;letter-spacing:-.045em;white-space:nowrap}
+.brand span,.stop{color:var(--red)}
+.sections,.contact{display:flex;align-items:center;font-size:.98rem}
+.sections{gap:clamp(1.25rem,2.1vw,1.75rem);color:var(--muted)}
+.sections a,.contact,#contacts a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.sections a[aria-current]{color:var(--ink);font-weight:530}
+.sections a:hover{color:var(--active)}
+.contact{justify-self:end}
+.site-footer .bar,#contacts{display:flex;align-items:center;justify-content:space-between}
+#contacts{gap:0 1.65rem;font-size:.96rem;flex-wrap:wrap}
+.site-footer{flex:none;border-top:1px solid var(--line);padding:1.25rem 0 calc(1.25rem + env(safe-area-inset-bottom))}
+.site-footer small{font-family:inherit;font-size:.875rem}
+dialog{width:min(90vw,33rem);padding:clamp(1.4rem,3vw,2.25rem);background:#1c1b20;color:var(--ink);border:1px solid #eeeae036;max-height:85svh;box-shadow:0 22px 80px #0005}
+dialog[open]{animation:arrive .18s ease-out}
+dialog::backdrop{background:#060509ab;backdrop-filter:blur(5px)}
+dialog header,.list a{display:flex;justify-content:space-between;align-items:center;gap:.35rem 1rem;flex-wrap:wrap}
+dialog header{color:var(--muted);font-size:.94rem}
+dialog h2{margin:1.8rem 0 1.35rem;font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:360;line-height:1.12;letter-spacing:-.022em}
+dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
+.list a{font-size:1.08rem;text-decoration:none;font-weight:540;border-top:1px solid var(--line);padding:.85em 0}
+.list small{font:400 .95rem/1.5 "Google Sans Flex",system-ui,sans-serif;overflow-wrap:anywhere}
+.list a:hover small{color:inherit}
+@keyframes arrive{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(min-width:731px){
+ .site-footer{padding-block:.875rem}
+}
+@media(max-width:860px){
+ .sections{gap:1rem}
+ #contacts{gap:0 1.2rem}
+}
+@media(max-width:730px){
+ :root{--header:6.6rem}
+ .mast .bar{grid-template-columns:1fr auto;grid-template-rows:3.6rem 1fr;padding:0}
+ .sections{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:.4rem;font-size:clamp(.875rem,3.8vw,1rem)}
+ .brand{font-size:1.36rem}
+ .contact{font-size:.95rem;grid-area:1/2}
+ .site-footer .bar{flex-direction:column;align-items:start;gap:.4rem}
+ #contacts{width:100%;gap:0 .65rem;font-size:.95rem}
+ main{padding-block:2.9rem 4rem}
+ .title p,.intro{font-size:1.055rem;margin-top:1.1rem}
+ .title{margin-bottom:2.2rem}
+ .site-footer small{font-size:.825rem}
+ .site-footer{padding-top:.8rem}
+}
+@media(max-width:370px){
+ :root{--width:92%}
+ #contacts{gap:0 .4rem;font-size:.875rem}
+ .sections{gap:.15rem;font-size:.8125rem}
+}
+@media(max-height:540px){.mast{position:relative}:root{scroll-padding-top:1rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(min-width:861px){:root{scrollbar-gutter:stable both-edges}}
 
-<link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/reader.css">
-<script src="/site.js" defer></script>
-<script src="/reader.js" defer></script>
+main{--article:var(--column)}
+#readingProgress{height:2px;position:fixed;z-index:5;top:var(--header);left:0;width:100%;transform:scaleX(0);transform-origin:left;background:var(--red)}
+#storyTitle{max-width:52rem;line-height:1.09}
+.title{margin-bottom:1.65rem}
+.title p{max-width:37rem;text-wrap:pretty}
+.byline,.story-end,.snippet>div,#copyLink{display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.byline,.story-end{max-width:var(--article)}
+.byline{font:.82rem/1.6 var(--mono);color:var(--meta);border-bottom:1px solid var(--line);padding-bottom:.75rem;margin-bottom:2rem}
+#copyLink{font:400 .94rem/1.4 "Google Sans Flex",system-ui,sans-serif;gap:.45rem;min-height:40px;white-space:nowrap;color:var(--ink)}
+#copyLink:hover{color:var(--active)}
+@media(min-width:84rem){
+ .story-layout:has(.chapters){display:grid;grid-template-columns:100% 13rem;column-gap:2rem;align-items:start}
+}
+#storyBody{grid-column:1;grid-row:1;line-height:1.77;overflow-wrap:anywhere;min-width:0;font-size:1.125rem;color:#dbd8d2}
+.chapters{grid-column:2;grid-row:1;position:sticky;top:calc(var(--header) + 2.2rem);display:flex;align-items:start;flex-direction:column;color:var(--muted);font-size:.95rem;gap:.7rem}
+.chapters small{margin-bottom:.3rem}
+.chapters a{text-decoration:none}
+.chapters a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red)}
+figure{margin:0 0 2.15rem}
+figure img{display:block;width:100%;height:auto}
+figure.inside{margin:2.7rem 0}
+figcaption{font-size:.91rem;margin-top:.7rem;color:var(--meta)}
+.prose p{margin-bottom:1.08em}
+.prose h2{font-size:clamp(1.55rem,2.35vw,1.9rem);letter-spacing:-.02em;color:var(--ink);font-weight:425;margin:1.5em 0 .65em;line-height:1.24}
+.prose strong{font-weight:580;color:var(--ink)}
+.prose blockquote{font-size:1.23rem;line-height:1.55;margin:1.4em 0;color:var(--ink);padding-left:1em;border-left:2px solid var(--red)}
+.comparison{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line);text-align:center;margin:2em 0}
+.comparison p{grid-column:1/-1;padding:.83em 0;border-bottom:1px solid var(--faint);margin:0}
+.comparison div{margin:1em 0}
+.comparison div+div{border-left:1px solid var(--line)}
+.comparison small{display:block}
+.comparison strong{font-size:1.75rem;font-weight:390;letter-spacing:-.02em}
+.comparison div+div strong{color:var(--red)}
+.prose p code{font:.85em var(--mono);background:var(--wash);padding:.15em .25em}
+.snippet{background:#101014;color:#f3efe9;margin:1.6em 0;border:1px solid var(--line)}
+.snippet>div{margin:0 1.25rem;font:.84rem var(--mono);color:var(--muted);border-bottom:1px solid var(--line)}
+.copyCode{min-height:44px;text-decoration:underline;text-underline-offset:.24em;color:var(--ink)}
+.snippet pre{padding:1.25rem;overflow:auto;tab-size:2;font:.938rem/1.7 var(--mono)}
+.snippet code{font:inherit}
+.snippet code span,.snippet code i{color:#ff946e;font-style:normal}
+.snippet code em{color:#aba8b4;font-style:normal}
+.snippet code b{color:#bee2c1;font-weight:400}
+.story-end{margin:3.2rem 0 0;padding-top:1.45rem;border-top:1px solid var(--line)}
+@media(max-width:83.999rem){
+ .chapters{position:static;display:flex;flex-flow:row wrap;gap:.5rem 1.25rem;padding:0 0 1.5rem;margin-bottom:1.6rem;border-bottom:1px solid var(--line)}
+ .chapters small{flex-basis:100%}
+ .chapters a{text-decoration:underline}
+}
+@media(max-width:900px){.byline{margin-bottom:1.4rem}}
+@media(max-width:600px){
+ #storyTitle{font-size:clamp(2.25rem,9vw,2.9rem);text-wrap:pretty}
+ #storyBody{font-size:1.065rem}
+ .byline{display:flex;flex-wrap:wrap;gap:0 .65rem;font-size:.805rem}
+ .title{margin-bottom:1.35rem}
+ .chapters{display:grid;gap:.6rem;justify-items:start}
+ .snippet pre{font-size:.89rem}
+}
+@media(max-height:540px){#readingProgress{top:0}}
+
+/* Source screenshots stay in the reading column and open at a larger size. */
+.prose figure{margin:1.65rem 0}
+.prose figure:first-child{margin-top:0}
+.evidence{display:block;cursor:zoom-in}
+.evidence img{border-radius:.45rem;outline:1px solid var(--faint);outline-offset:-1px}
+.evidence:hover img,.evidence:focus-visible img{outline-color:#eeeae05c}
+.messages{display:grid;grid-template-columns:448fr 747fr;gap:1rem;margin:1.65rem 0}
+.messages figure{margin:0}
+figcaption{line-height:1.5;font-size:.9rem}
+.portrait{max-width:27rem}
+.excerpt{max-width:100%}
+dialog.viewer{width:fit-content;max-width:96vw;max-height:96dvh;overflow:auto;padding:0;border:none;background:transparent;box-shadow:none}
+.viewer::backdrop{background:#09080cf2}
+.viewer header{justify-content:space-between;background:transparent;padding:0 2px .48rem}
+.viewer button{font-size:1rem;min-height:44px;padding-inline:.25rem;text-decoration:none}
+.viewer .zoom{margin-left:auto}
+.viewer .viewport{max-width:min(94vw,70rem);max-height:calc(94dvh - 64px);overflow:auto;overscroll-behavior:contain;border-radius:.35rem}
+.viewer img{display:block;cursor:zoom-in;width:min(94vw,70rem,calc((94dvh - 64px)*var(--ratio)));height:auto;max-width:none}
+.viewer .expanded img{cursor:zoom-out;width:min(188vw,140rem)}
+.viewer button:focus-visible{outline-offset:-2px}
+@media(max-width:600px){
+ .messages{display:block}
+ .messages figure+figure{margin-top:1.5rem}
+ .prose figure,.messages{margin-block:1.4rem}
+ .chapters{display:none}
+ .prose figcaption{margin-top:.55rem}
+}
+
+.original-post{margin-top:1.5rem;color:var(--meta);font-size:.9rem;line-height:1.5}
+.original-post a{display:inline-block;padding-block:.5rem}
+article:has(.original-post)+.story-end{margin-top:1.25rem}
+
+</style>
 </head>
 <body class="reader" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +246,7 @@
  </div></header>
 <main id="main"><div id="readingProgress" aria-hidden="true"></div>
  <article><header class="title"><h1 id="storyTitle">How I helped someone avoid an MEV bot scam</h1></header>
- <div class="byline"><span>23 May 2025 · 3 min read</span><button type="button" id="copyLink"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 6l3-3a3.55 3.55 0 0 1 5 5l-3 3M6 7l-3 3a3.55 3.55 0 0 0 5 5l3-3M6.4 11.6l5.2-5.2"/></svg><span aria-live="polite">Copy link</span></button></div>
+ <div class="byline"><span><time datetime="2025-05-23">23 May 2025</time> · 3 min read · <a rel="author" href="/">Abdul Rehman</a></span><button type="button" id="copyLink"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 6l3-3a3.55 3.55 0 0 1 5 5l-3 3M6 7l-3 3a3.55 3.55 0 0 0 5 5l3-3M6.4 11.6l5.2-5.2"/></svg><span aria-live="polite">Copy link</span></button></div>
  <div class="story-layout"><div id="storyBody"><div class="prose">
   <p>A while ago, a guy named Lewis reached out to me and asked if I could build him an MEV trading bot. I was in the middle of an audit, so I turned him down.</p>
 
@@ -38,10 +257,10 @@
 
   <div class="messages">
     <figure>
-    <a class="evidence" href="/writing/mev-bot-scam/question.webp"><img src="/writing/mev-bot-scam/question.webp" alt="Lewis explains that he copied the contract from a YouTuber and is unsure where his ETH will be sent." width="720" height="747" loading="lazy"></a>
+    <a class="evidence" href="/writing/mev-bot-scam/question.webp"><img src="/writing/mev-bot-scam/question.webp" srcset="/writing/mev-bot-scam/question-360.webp 360w, /writing/mev-bot-scam/question-656.webp 656w, /writing/mev-bot-scam/question.webp 720w" sizes="auto, (max-width: 889px) 90vw, 800px" alt="Lewis explains that he copied the contract from a YouTuber and is unsure where his ETH will be sent." width="720" height="747" loading="lazy" decoding="async"></a>
   </figure>
     <figure>
-    <a class="evidence" href="/writing/mev-bot-scam/links.webp"><img src="/writing/mev-bot-scam/links.webp" alt="Lewis shares the code, a lookalike Remix address and the name of the YouTube channel." width="720" height="448" loading="lazy"></a>
+    <a class="evidence" href="/writing/mev-bot-scam/links.webp"><img src="/writing/mev-bot-scam/links.webp" srcset="/writing/mev-bot-scam/links-360.webp 360w, /writing/mev-bot-scam/links-656.webp 656w, /writing/mev-bot-scam/links.webp 720w" sizes="auto, (max-width: 889px) 90vw, 800px" alt="Lewis shares the code, a lookalike Remix address and the name of the YouTube channel." width="720" height="448" loading="lazy" decoding="async"></a>
   </figure>
   </div>
 
@@ -52,7 +271,7 @@
   <p>The answer to Lewis’s question was in the <code>withdrawal()</code> function.</p>
 
   <figure class="excerpt">
-    <a class="evidence" href="/writing/mev-bot-scam/withdrawal.webp"><img src="/writing/mev-bot-scam/withdrawal.webp" alt="The withdrawal function sends the contract’s full balance to the address returned by the manager." width="1060" height="192" loading="lazy"></a>
+    <a class="evidence" href="/writing/mev-bot-scam/withdrawal.webp"><img src="/writing/mev-bot-scam/withdrawal.webp" srcset="/writing/mev-bot-scam/withdrawal-656.webp 656w, /writing/mev-bot-scam/withdrawal.webp 1060w" sizes="auto, (max-width: 889px) 90vw, 800px" alt="The withdrawal function sends the contract’s full balance to the address returned by the manager." width="1060" height="192" loading="lazy" decoding="async"></a>
   </figure>
 
   <p>Instead of paying Lewis his profits, the function would send the contract’s entire balance to the address returned by a hardcoded call to <code>manager.disconnectnodeRetriveProfits()</code>. That was the scammer’s address.</p>
@@ -62,13 +281,13 @@
   <p>Once I’d confirmed it was a scam, I messaged Lewis right away. I explained how it worked and advised him to stay away from it.</p>
 
   <figure class="portrait">
-    <a class="evidence" href="/writing/mev-bot-scam/warning.webp"><img src="/writing/mev-bot-scam/warning.webp" alt="My message warning Lewis about the contract and pointing out the difference between the two Remix addresses." width="649" height="649" loading="lazy"></a>
+    <a class="evidence" href="/writing/mev-bot-scam/warning.webp"><img src="/writing/mev-bot-scam/warning.webp" alt="My message warning Lewis about the contract and pointing out the difference between the two Remix addresses." width="649" height="649" loading="lazy" decoding="async"></a>
   </figure>
   <figure>
-    <a class="evidence" href="/writing/mev-bot-scam/thank-you.webp"><img src="/writing/mev-bot-scam/thank-you.webp" alt="Lewis wrote, “Thank you for your time I really appreciate it you probably just saved me 2k.”" width="654" height="238" loading="lazy"></a>
+    <a class="evidence" href="/writing/mev-bot-scam/thank-you.webp"><img src="/writing/mev-bot-scam/thank-you.webp" alt="Lewis wrote, “Thank you for your time I really appreciate it you probably just saved me 2k.”" width="654" height="238" loading="lazy" decoding="async"></a>
   </figure>
   <figure>
-    <a class="evidence" href="/writing/mev-bot-scam/reply.webp"><img src="/writing/mev-bot-scam/reply.webp" alt="My reply to Lewis, “No problem mate. Happy to help you save some bucks :) Stay Safe!”" width="1120" height="290" loading="lazy"></a>
+    <a class="evidence" href="/writing/mev-bot-scam/reply.webp"><img src="/writing/mev-bot-scam/reply.webp" srcset="/writing/mev-bot-scam/reply-656.webp 656w, /writing/mev-bot-scam/reply.webp 1120w" sizes="auto, (max-width: 889px) 90vw, 800px" alt="My reply to Lewis, “No problem mate. Happy to help you save some bucks :) Stay Safe!”" width="1120" height="290" loading="lazy" decoding="async"></a>
   </figure>
 
   <p>A few days after that, I stumbled upon a blog post by <a href="https://x.com/trust__90" target="_blank" rel="noopener noreferrer">@trust__90</a> about this same scam. It’s worth a read. He explains how the fake Remix site was used, tracks down the manager contract and goes into much more technical detail. <a href="https://t.co/BSa7hOaqgp" target="_blank" rel="noopener noreferrer">trust-security.xyz/post/beware-of</a></p>
@@ -89,4 +308,145 @@
  <h2 id="detail-title-contact">Connect</h2>
  <div class="list"><a href="mailto:devabdee@gmail.com">Email<small>devabdee@gmail.com</small></a><a href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn<small>Abdul Rehman</small></a><a href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub<small>TradMod</small></a><a href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram<small>@tradmodsec</small></a><a href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X<small>@TheTradMod</small></a></div>
 </dialog>
+<script>
+const $=s=>document.querySelector(s);
+const each=(s,fn)=>document.querySelectorAll(s).forEach(fn);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const contact=$('#detail-contact');
+$('.contact').addEventListener('click',()=>{
+ contact.showModal();
+ contact.scrollTop=0;
+});
+contact.addEventListener('click',e=>{
+ if(e.target!==contact)return;
+ const r=contact.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)contact.close();
+});
+const query=$('#query');
+if(query){
+ const rows=[...document.querySelectorAll('#archive .entry')];
+ const empty=$('#archive .empty');
+ const filter=()=>{
+  const term=query.value.trim().toLowerCase();
+  rows.forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(term));
+  empty.hidden=rows.some(row=>!row.hidden);
+ };
+ query.addEventListener('input',filter);
+ addEventListener('pageshow',filter);
+ empty.querySelector('button').onclick=()=>{query.value='';filter();query.focus()};
+}
+each('details',item=>item.addEventListener('toggle',()=>{
+ if(!item.open)return;
+ const box=item.getBoundingClientRect();
+ if(box.bottom>innerHeight-22)item.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+}));
+
+// A read-only WebMCP tool. Search terms stay in the browser and the index
+// is fetched only when an agent actually invokes the tool.
+if(document.modelContext?.registerTool){
+ const tool={
+  name:'search_tradmod',
+  description:'Search Abdul Rehman’s public portfolio, projects, research and articles. Returns excerpts, source URLs and Markdown links. Omit query to list pages.',
+  inputSchema:{type:'object',properties:{query:{type:'string',maxLength:200}},additionalProperties:false},
+  annotations:{readOnlyHint:true},
+  async execute({query=''},{signal}={}){
+   try{
+    const response=await fetch('/content.json',{signal,credentials:'omit'});
+    if(!response.ok)throw new Error();
+    const pages=await response.json();
+    const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const results=[];
+    for(const {title,description,url,markdown,content} of pages){
+     const text=[title,description,content].join(' ').toLowerCase();
+     if(!terms.every(term=>text.includes(term)))continue;
+     const i=terms.length?content.toLowerCase().indexOf(terms[0]):-1;
+     const excerpt=i<0?description:content.slice(Math.max(0,i-90),i+190).trim();
+     results.push({title,url,markdown,excerpt});
+    }
+    const score=item=>terms.filter(term=>item.title.toLowerCase().includes(term)).length;
+    return {results:results.sort((a,b)=>score(b)-score(a))};
+   }catch{
+    return {error:'Unable to load the search index. See /llms.txt for page links.'};
+   }
+  }
+ };
+ Promise.resolve(document.modelContext.registerTool(tool)).catch(()=>{});
+}
+
+(() => {
+const $=id=>document.getElementById(id); let resetLink;
+$('copyLink').onclick=async()=>{
+ const label=$('copyLink').querySelector('span');
+ try{await navigator.clipboard.writeText(location.href);label.textContent='Link copied'}
+ catch{window.prompt('Copy article link',location.href);return}
+ clearTimeout(resetLink);resetLink=setTimeout(()=>label.textContent='Copy link',2000)
+};
+$('storyBody').addEventListener('click',async e=>{
+ const button=e.target.closest('.copyCode');
+ if(!button)return;
+ const code=button.closest('.snippet').querySelector('code');
+ try{await navigator.clipboard.writeText(code.textContent);button.textContent='Copied'}
+ catch{window.getSelection().selectAllChildren(code);button.textContent='Selected'}
+ setTimeout(()=>button.textContent='Copy',2000)
+});
+const progress=$('readingProgress');
+const updateProgress=()=>{
+ const max=document.documentElement.scrollHeight-innerHeight;
+ progress.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,scrollY/max)):0)+')';
+};
+addEventListener('scroll',updateProgress,{passive:true});
+new ResizeObserver(updateProgress).observe(document.body);
+updateProgress();
+})();
+(() => {
+ const links = [...document.querySelectorAll('.chapters a')];
+ if (!links.length) return;
+ const headings = links.map(a=>document.getElementById(a.hash.slice(1)));
+ const highlight=()=>{
+  const current = headings.findLastIndex(el=>el.getBoundingClientRect().top < innerHeight*.37);
+  links.forEach((a,i)=>i===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+ };
+ addEventListener('scroll',highlight,{passive:true});
+ highlight();
+})();
+
+/* Links still open the original image if scripting is unavailable. */
+(() => {
+ const links = [...document.querySelectorAll('.evidence')];
+ if (!links.length || !window.HTMLDialogElement) return;
+ const viewer = document.createElement('dialog');
+ viewer.className = 'viewer';
+ viewer.setAttribute('aria-label','Enlarged screenshot');
+ viewer.innerHTML = '<header><small></small><button type="button" class="zoom">Zoom in</button><form method="dialog"><button autofocus>Close</button></form></header><div class="viewport"><img alt=""></div>';
+ document.body.append(viewer);
+ const img = viewer.querySelector('img');
+ const zoom = viewer.querySelector('.zoom');
+ const pane = viewer.querySelector('.viewport');
+ const setZoom = on => {
+  pane.classList.toggle('expanded',on);
+  zoom.textContent = on ? 'Fit image' : 'Zoom in';
+  pane.scrollLeft = pane.scrollTop = 0;
+ };
+ zoom.addEventListener('click',()=>setZoom(!pane.classList.contains('expanded')));
+ links.forEach((link, i) => {
+  link.setAttribute('aria-haspopup','dialog');
+  link.addEventListener('click', event=>{
+   if(event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+   event.preventDefault();
+   const source=link.querySelector('img');
+   setZoom(false);
+   viewer.style.setProperty('--ratio',source.getAttribute('width')/source.getAttribute('height'));
+   img.alt=source.alt;
+   img.src=link.href;
+   viewer.querySelector('small').textContent='Image '+(i+1)+' of '+links.length;
+   viewer.showModal();
+  });
+ });
+ viewer.addEventListener('click',event=>{
+  if (event.target === viewer) viewer.close();
+  if (event.target === img) setZoom(!pane.classList.contains('expanded'));
+ });
+})();
+
+</script>
 </body></html>

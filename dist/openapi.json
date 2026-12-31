@@ -1,0 +1,62 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TradMod public content",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://thetradmod.com"
+    }
+  ],
+  "paths": {
+    "/content.json": {
+      "get": {
+        "operationId": "listPages",
+        "summary": "Read the public pages and articles by Abdul Rehman (TradMod). Filter the results locally.",
+        "responses": {
+          "200": {
+            "description": "Published pages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "title",
+                      "description",
+                      "url",
+                      "markdown",
+                      "content"
+                    ],
+                    "properties": {
+                      "title": {
+                        "type": "string"
+                      },
+                      "description": {
+                        "type": "string"
+                      },
+                      "url": {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      "markdown": {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      "content": {
+                        "type": "string",
+                        "description": "Page text in Markdown"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

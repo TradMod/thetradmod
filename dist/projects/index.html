@@ -3,20 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Projects — TradMod</title>
-<meta name="description" content="TradMod · Abdul Rehman, security researcher at GregoAI, previously at Immunefi. Writing, research, projects and audit experience.">
 <meta name="theme-color" content="#17161A">
 <link rel="icon" type="image/png" sizes="16x16" href="/tm-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/tm-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/tm-48.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/tm-64.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/tm.svg">
-<link rel="preload" as="font" type="font/woff2" href="/fonts/latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/v1/sans.woff2" crossorigin>
+<title>Software &amp; Blockchain Projects — TradMod</title>
+<meta name="description" content="Explore PodShip, WiseHat, WAGMI Pakistan and Simon Game, with source code and links to Abdul Rehman’s hackathon projects.">
+<meta name="author" content="Abdul Rehman">
+<link rel="canonical" href="https://thetradmod.com/projects/">
+<link rel="alternate" type="text/markdown" href="https://thetradmod.com/projects/index.md">
+<link rel="alternate" type="application/rss+xml" title="TradMod Writing" href="/feed.xml">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="api-catalog" href="/.well-known/api-catalog">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TradMod">
+<meta property="og:title" content="Software &amp; Blockchain Projects — TradMod">
+<meta property="og:url" content="https://thetradmod.com/projects/">
+<meta property="og:description" content="Explore PodShip, WiseHat, WAGMI Pakistan and Simon Game, with source code and links to Abdul Rehman’s hackathon projects.">
+<meta property="og:image" content="https://thetradmod.com/tradmod.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abdul Rehman (TradMod), security researcher">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TheTradMod">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://thetradmod.com/#website","url":"https://thetradmod.com/","name":"TradMod","alternateName":"Abdul Rehman","inLanguage":"en","author":{"@id":"https://thetradmod.com/#person"}},{"name":"Software & Blockchain Projects — TradMod","url":"https://thetradmod.com/projects/","description":"Explore PodShip, WiseHat, WAGMI Pakistan and Simon Game, with source code and links to Abdul Rehman’s hackathon projects.","inLanguage":"en","isPartOf":{"@id":"https://thetradmod.com/#website"},"@type":"CollectionPage","author":{"@type":"Person","@id":"https://thetradmod.com/#person","name":"Abdul Rehman","alternateName":"TradMod","url":"https://thetradmod.com/","jobTitle":"Security Researcher","worksFor":{"@type":"Organization","name":"GregoAI","url":"https://grego.ai/"},"sameAs":["https://www.linkedin.com/in/abdul-rehman-tradmod/","https://github.com/TradMod","https://t.me/tradmodsec","https://x.com/TheTradMod"]},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"PodShip","url":"https://thetradmod.com/projects/#podship"},{"@type":"ListItem","position":2,"name":"WiseHat","url":"https://github.com/TradMod/Wisehat"},{"@type":"ListItem","position":3,"name":"WAGMI Pakistan","url":"https://github.com/TradMod/WagmiPakistan"},{"@type":"ListItem","position":4,"name":"Simon Game","url":"https://github.com/TradMod/Simon-Game"}]}}]}</script>
+<style>
+@font-face{
+ font-family:"Google Sans Flex";font-weight:350 700;font-style:normal;font-display:swap;
+ src:url("/fonts/latin-ext.woff2") format("woff2");
+ unicode-range:U+0100-024F,U+1E00-1EFF
+}
+@font-face{
+ font-family:"Google Sans Flex";font-weight:350 700;font-style:normal;font-display:swap;
+ src:url("/fonts/latin.woff2") format("woff2");
+ unicode-range:U+00A1-00A8,U+00AA-00B6,U+00B8-00D6,U+00D8-00FF,U+0250-1DFF,U+1F00-1FFF,U+2070-20AB,U+20AD-2121,U+2123-2211,U+2213-FFFF
+}
+/* The common characters use the small preloaded subset. The two original
+   faces above remain available for everything outside this range. */
+@font-face{
+ font-family:"Google Sans Flex";font-weight:350 700;font-style:normal;font-display:swap;
+ src:url("/assets/v1/sans.woff2") format("woff2");
+ unicode-range:U+0020-007E,U+00A0,U+00A9,U+00B7,U+00D7,U+2000-206F,U+20AC,U+2122,U+2212
+}
+:root{
+ --paper:#17161a;--ink:#eeeae0;--red:#ff764d;--active:#ff916e;--muted:#bbb8b4;--meta:#adaaa8;
+ --line:#eeeae027;--faint:#eeeae018;--wash:#eeeae00c;
+ --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --width:90%;--column:50rem;--header:4.5rem;
+ color-scheme:dark;background:var(--paper);color:var(--ink);
+ font:400 100%/1.5 "Google Sans Flex","Google Sans",system-ui,sans-serif;
+ scroll-padding-top:calc(var(--header) + 1.75rem);scroll-behavior:smooth;
+ -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale
+}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,ol,ul,figure,blockquote,pre,form{margin:0}
+body{min-height:100svh;display:flex;flex-direction:column}
+body:has(dialog[open]){overflow:hidden}
+::selection{background:var(--red);color:var(--paper)}
+ol{padding:0}
+button,a,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button,a,summary{touch-action:manipulation}
+a,button{transition:color .18s ease,text-decoration-color .18s ease}
+a{text-decoration-line:underline;text-decoration-color:#eeeae057;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover,button:hover{color:var(--active);text-decoration-color:var(--active)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}
+[hidden]{display:none!important}
+.skip{position:fixed;inset:0 auto auto 0;transform:translateY(-150%);background:var(--paper);padding:12px;z-index:15}
+.skip:focus{transform:none}
+main,.bar{
+ --page-width:min(var(--width),var(--column));
+ /* Shift only when there is spare room beyond the normal side margins. */
+ --offset:clamp(0rem,(var(--width) - var(--column)) * .12,4.5rem);
+ width:var(--page-width);
+ margin-inline:calc((100% - var(--page-width)) / 2 - var(--offset)) auto;
+}
+main{flex:1 0 auto;padding-block:clamp(3.25rem,8svh,5rem) clamp(4rem,9svh,7rem);min-width:0}
+h1{font-size:clamp(2.85rem,5.2vw,3.9rem);font-weight:350;letter-spacing:-.022em;line-height:1.055;text-wrap:balance}
+h2{font-size:1.5rem;line-height:1.3;font-weight:400;letter-spacing:-.012em}
+h3{font-size:1.1rem;line-height:1.4;font-weight:600;letter-spacing:-.02em}
+.title p,.intro{font-size:1.1rem;line-height:1.7;color:var(--muted);max-width:36rem;margin-top:1.4rem}
+.title{margin-bottom:clamp(2.25rem,5.5vh,3.5rem)}
+small,.meta{font:400 .82rem/1.6 var(--mono);color:var(--meta)}
+.mast{flex:none;position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--line)}
+.mast .bar{display:grid;grid-template-columns:1fr auto 1fr;height:var(--header);align-items:center}
+.brand{justify-self:start;text-decoration:none;font-size:1.44rem;font-weight:570;line-height:1.25;letter-spacing:-.045em;white-space:nowrap}
+.brand span,.stop{color:var(--red)}
+.sections,.contact{display:flex;align-items:center;font-size:.98rem}
+.sections{gap:clamp(1.25rem,2.1vw,1.75rem);color:var(--muted)}
+.sections a,.contact,#contacts a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.sections a[aria-current]{color:var(--ink);font-weight:530}
+.sections a:hover{color:var(--active)}
+.contact{justify-self:end}
+.site-footer .bar,#contacts{display:flex;align-items:center;justify-content:space-between}
+#contacts{gap:0 1.65rem;font-size:.96rem;flex-wrap:wrap}
+.site-footer{flex:none;border-top:1px solid var(--line);padding:1.25rem 0 calc(1.25rem + env(safe-area-inset-bottom))}
+.site-footer small{font-family:inherit;font-size:.875rem}
+dialog{width:min(90vw,33rem);padding:clamp(1.4rem,3vw,2.25rem);background:#1c1b20;color:var(--ink);border:1px solid #eeeae036;max-height:85svh;box-shadow:0 22px 80px #0005}
+dialog[open]{animation:arrive .18s ease-out}
+dialog::backdrop{background:#060509ab;backdrop-filter:blur(5px)}
+dialog header,.list a{display:flex;justify-content:space-between;align-items:center;gap:.35rem 1rem;flex-wrap:wrap}
+dialog header{color:var(--muted);font-size:.94rem}
+dialog h2{margin:1.8rem 0 1.35rem;font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:360;line-height:1.12;letter-spacing:-.022em}
+dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
+.list a{font-size:1.08rem;text-decoration:none;font-weight:540;border-top:1px solid var(--line);padding:.85em 0}
+.list small{font:400 .95rem/1.5 "Google Sans Flex",system-ui,sans-serif;overflow-wrap:anywhere}
+.list a:hover small{color:inherit}
+@keyframes arrive{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(min-width:731px){
+ .site-footer{padding-block:.875rem}
+}
+@media(max-width:860px){
+ .sections{gap:1rem}
+ #contacts{gap:0 1.2rem}
+}
+@media(max-width:730px){
+ :root{--header:6.6rem}
+ .mast .bar{grid-template-columns:1fr auto;grid-template-rows:3.6rem 1fr;padding:0}
+ .sections{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:.4rem;font-size:clamp(.875rem,3.8vw,1rem)}
+ .brand{font-size:1.36rem}
+ .contact{font-size:.95rem;grid-area:1/2}
+ .site-footer .bar{flex-direction:column;align-items:start;gap:.4rem}
+ #contacts{width:100%;gap:0 .65rem;font-size:.95rem}
+ main{padding-block:2.9rem 4rem}
+ .title p,.intro{font-size:1.055rem;margin-top:1.1rem}
+ .title{margin-bottom:2.2rem}
+ .site-footer small{font-size:.825rem}
+ .site-footer{padding-top:.8rem}
+}
+@media(max-width:370px){
+ :root{--width:92%}
+ #contacts{gap:0 .4rem;font-size:.875rem}
+ .sections{gap:.15rem;font-size:.8125rem}
+}
+@media(max-height:540px){.mast{position:relative}:root{scroll-padding-top:1rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(min-width:861px){:root{scrollbar-gutter:stable both-edges}}
 
-<link rel="stylesheet" href="/site.css">
-<link rel="stylesheet" href="/layout.css">
-<script src="/site.js" defer></script>
+.portfolio .title{margin-bottom:clamp(2rem,4.6vh,3.2rem)}
+.portfolio-intro{margin-top:1.5rem}
+.portfolio-intro strong,#podship strong{font-weight:535;color:var(--ink)}
+.portfolio-intro a{color:var(--ink)}
+.portfolio-intro a:hover{color:var(--active)}
+.portfolio-intro p{max-width:46rem;margin-top:1rem;text-wrap:pretty}
+.collection{border-top:1px solid var(--line)}
+.collection>header{display:flex;gap:1.5rem;justify-content:space-between;align-items:center;padding:1.85rem 0 .9rem}
+.collection>header>a{font-size:.95rem}
+.search{display:flex;align-items:center;gap:.55rem;color:var(--muted);border-bottom:1px solid #eeeae045;padding:.25rem 0;min-width:0}
+.search:focus-within{border-color:var(--red)}
+.search svg{flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.5}
+.search input{padding:0;border:0;background:none;width:11rem;min-width:0;outline:none;color:var(--ink);font-size:1rem;border-radius:0;appearance:none}
+.search input::placeholder{color:var(--meta)}
+.empty{padding:2rem 0;color:var(--muted)}
+.empty button{margin-left:.6rem;color:var(--ink)}
+.entry{display:grid;grid-template-columns:22% minmax(0,1fr);column-gap:2.25%;border-bottom:1px solid var(--line);padding:1.45rem 0 1.52rem;text-decoration:none}
+.entry>small{margin-top:.12rem;white-space:normal;text-wrap:pretty}
+.entry>div{max-width:41.5rem}
+.entry p{font-size:1rem;line-height:1.65;color:var(--muted);margin-top:.4rem;text-wrap:pretty}
+a.entry h3{text-decoration:underline;text-decoration-color:#eeeae057;text-decoration-thickness:1px;text-underline-offset:.22em}
+a.entry:hover h3{text-decoration-color:var(--active)}
+.references{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;margin-top:.9rem;font-size:.94rem}
+#builds .entry p{margin-top:0}
+#builds h3{padding-top:.08rem}
+#podship{scroll-margin-top:26rem}
+#podship header{display:grid;justify-items:start;align-self:start;gap:.22rem}
+#podship small{color:var(--active);font:430 .875rem/1.45 "Google Sans Flex",system-ui,sans-serif}
+#archive .entry h3{text-wrap:balance}
+#archive .entry small b{font-weight:inherit}
+#builds .entry p+p{margin-top:.65rem}
+#podship:target h3 a{text-decoration-color:var(--red)}
+#experience{list-style:none;--logo:44px;--gap:1.05rem}
+#experience details{border-bottom:1px solid var(--line)}
+#experience summary{display:grid;grid-template-columns:var(--logo) minmax(0,1fr) 22px;gap:var(--gap);align-items:start;list-style:none;cursor:pointer;padding-block:1.4rem}
+summary::-webkit-details-marker{display:none}
+.role small{font-family:inherit;font-size:.9125rem;color:var(--meta);line-height:1.55;margin-top:.16rem}
+#experience summary .orgMark{margin-top:.18rem}
+.orgMark{display:flex;align-items:center;justify-content:center;width:var(--logo);height:var(--logo);border-radius:8px;overflow:hidden;background:#101014;box-shadow:inset 0 0 0 1px #ffffff1a}
+.orgMark img{width:100%;height:100%;object-fit:contain}
+.orgMark.independent{font-size:1rem;font-weight:600;letter-spacing:-.03em}
+.independent span{color:var(--red)}
+.orgMark.buildLogo{background:#ddd}
+.role{display:flex;flex-direction:column;gap:.16rem}
+.role strong{font-size:1.12rem;font-weight:580;line-height:1.4;letter-spacing:-.014em;transition:color .18s}
+.role>span{color:var(--muted)}
+.expand{display:grid;align-self:center;place-items:center;width:18px;height:18px;color:var(--muted)}
+.expand:before,.expand:after{content:"";grid-area:1/1;background:currentColor;width:14px;height:1.5px}
+.expand:after{transform:rotate(90deg);transition:transform .24s}
+details[open] .expand:after{transform:none}
+summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--active)}
+.roleInfo{margin-left:calc(var(--logo) + var(--gap));padding-bottom:1.7rem;max-width:43rem;animation:arrive .23s ease}
+.roleInfo ul{padding:0 0 0 1.05em;font-size:1rem;line-height:1.65;color:var(--muted)}
+.roleInfo li{padding-left:.24em;margin-bottom:.68em}
+.roleInfo li::marker{color:var(--red);font-size:.75em}
+.roleInfo strong{font-weight:560;color:var(--ink)}
+.role strong a{display:inline-block;min-height:26px;text-underline-offset:.18em}
+.role strong a:hover{text-decoration-color:currentColor}
+@media(max-width:850px){
+ .entry{grid-template-columns:27% 1fr;gap:1rem}
+}
+@media(max-width:730px){
+ .portfolio-intro{margin-top:1.15rem}
+ .portfolio-intro p{margin-top:.75rem}
+ .role small{font-size:.875rem}
+ .collection>header{padding:1.35rem 0 .5rem}
+ .search input{width:8.25rem}
+ .entry{display:flex;flex-direction:column;gap:.5rem;padding:1.4rem 0}
+ .entry small br{display:none}
+ .entry small span:before{content:" · "}
+ #archive .entry small{font-size:.8rem}
+ #archive .entry small span::before{white-space:pre}
+ #archive .entry small b{display:none}
+ #publications small br{display:initial}
+ #experience{--logo:38px;--gap:.88rem}
+ .roleInfo{margin-left:0}
+ .role>span{font-size:.96rem}
+}
+@media(max-width:395px){
+ .collection>header{gap:.5rem}
+}
 
+</style>
 </head>
 <body class="projects" id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -53,4 +262,70 @@
  <h2 id="detail-title-contact">Connect</h2>
  <div class="list"><a href="mailto:devabdee@gmail.com">Email<small>devabdee@gmail.com</small></a><a href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn<small>Abdul Rehman</small></a><a href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub<small>TradMod</small></a><a href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram<small>@tradmodsec</small></a><a href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X<small>@TheTradMod</small></a></div>
 </dialog>
+<script>
+const $=s=>document.querySelector(s);
+const each=(s,fn)=>document.querySelectorAll(s).forEach(fn);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const contact=$('#detail-contact');
+$('.contact').addEventListener('click',()=>{
+ contact.showModal();
+ contact.scrollTop=0;
+});
+contact.addEventListener('click',e=>{
+ if(e.target!==contact)return;
+ const r=contact.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)contact.close();
+});
+const query=$('#query');
+if(query){
+ const rows=[...document.querySelectorAll('#archive .entry')];
+ const empty=$('#archive .empty');
+ const filter=()=>{
+  const term=query.value.trim().toLowerCase();
+  rows.forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(term));
+  empty.hidden=rows.some(row=>!row.hidden);
+ };
+ query.addEventListener('input',filter);
+ addEventListener('pageshow',filter);
+ empty.querySelector('button').onclick=()=>{query.value='';filter();query.focus()};
+}
+each('details',item=>item.addEventListener('toggle',()=>{
+ if(!item.open)return;
+ const box=item.getBoundingClientRect();
+ if(box.bottom>innerHeight-22)item.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+}));
+
+// A read-only WebMCP tool. Search terms stay in the browser and the index
+// is fetched only when an agent actually invokes the tool.
+if(document.modelContext?.registerTool){
+ const tool={
+  name:'search_tradmod',
+  description:'Search Abdul Rehman’s public portfolio, projects, research and articles. Returns excerpts, source URLs and Markdown links. Omit query to list pages.',
+  inputSchema:{type:'object',properties:{query:{type:'string',maxLength:200}},additionalProperties:false},
+  annotations:{readOnlyHint:true},
+  async execute({query=''},{signal}={}){
+   try{
+    const response=await fetch('/content.json',{signal,credentials:'omit'});
+    if(!response.ok)throw new Error();
+    const pages=await response.json();
+    const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const results=[];
+    for(const {title,description,url,markdown,content} of pages){
+     const text=[title,description,content].join(' ').toLowerCase();
+     if(!terms.every(term=>text.includes(term)))continue;
+     const i=terms.length?content.toLowerCase().indexOf(terms[0]):-1;
+     const excerpt=i<0?description:content.slice(Math.max(0,i-90),i+190).trim();
+     results.push({title,url,markdown,excerpt});
+    }
+    const score=item=>terms.filter(term=>item.title.toLowerCase().includes(term)).length;
+    return {results:results.sort((a,b)=>score(b)-score(a))};
+   }catch{
+    return {error:'Unable to load the search index. See /llms.txt for page links.'};
+   }
+  }
+ };
+ Promise.resolve(document.modelContext.registerTool(tool)).catch(()=>{});
+}
+
+</script>
 </body></html>

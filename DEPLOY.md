@@ -2,6 +2,16 @@
 
 This export includes the source and site files from the approved version 16 of TradMod. The site uses plain HTML, CSS and JavaScript. A small Node.js script assembles the pages. No package install, database or environment variables are required.
 
+## Current site
+
+The live site uses GitHub and Cloudflare Workers Static Assets. Run `node generate.mjs` followed by `node check.mjs` from the repository root. Commit the source and regenerated `dist/` files together. The production branch deploys `dist/` automatically. The Pages instructions below apply to a fresh installation.
+
+The generator creates the canonical HTML, metadata, XML sitemap, RSS feed, robots rules, HTTP headers and Markdown alternatives from the same page list. Use `discovery.mjs` for metadata and `markdown.mjs` for the plain-text templates. Give articles a plain-text description, a date such as `23 May 2025` and, optionally, an image path and imageAlt for a 1200 × 630 sharing card. Remove those image fields when copying an entry without its own card.
+
+All public content can be read without JavaScript. Agents can follow the alternate Markdown links or read `/llms.txt`, `/llms-full.txt` or `/content.json`. The API catalog and OpenAPI document describe this read-only collection. On browsers supporting WebMCP, `search_tradmod` filters this collection locally, fetching it only when called.
+
+The site inlines its CSS and small scripts at build time. The preloaded font subset and resized logos under `dist/assets/v1/` are cached for a year. Give changed assets a new versioned URL and update the preload, CSS, logo references and cache rules together. The original font files and license are kept under `dist/fonts/`. The full-size article images are kept for zooming.
+
 ## 1. Put the files on GitHub
 
 1. Open [New repository](https://github.com/new) under your account. Name it `thetradmod`, set visibility to **Private**, enable **Add README** and create the repository.

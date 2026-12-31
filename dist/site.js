@@ -29,3 +29,35 @@ each('details',item=>item.addEventListener('toggle',()=>{
  const box=item.getBoundingClientRect();
  if(box.bottom>innerHeight-22)item.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
 }));
+
+// A read-only WebMCP tool. Search terms stay in the browser and the index
+// is fetched only when an agent actually invokes the tool.
+if(document.modelContext?.registerTool){
+ const tool={
+  name:'search_tradmod',
+  description:'Search Abdul Rehman’s public portfolio, projects, research and articles. Returns excerpts, source URLs and Markdown links. Omit query to list pages.',
+  inputSchema:{type:'object',properties:{query:{type:'string',maxLength:200}},additionalProperties:false},
+  annotations:{readOnlyHint:true},
+  async execute({query=''},{signal}={}){
+   try{
+    const response=await fetch('/content.json',{signal,credentials:'omit'});
+    if(!response.ok)throw new Error();
+    const pages=await response.json();
+    const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const results=[];
+    for(const {title,description,url,markdown,content} of pages){
+     const text=[title,description,content].join(' ').toLowerCase();
+     if(!terms.every(term=>text.includes(term)))continue;
+     const i=terms.length?content.toLowerCase().indexOf(terms[0]):-1;
+     const excerpt=i<0?description:content.slice(Math.max(0,i-90),i+190).trim();
+     results.push({title,url,markdown,excerpt});
+    }
+    const score=item=>terms.filter(term=>item.title.toLowerCase().includes(term)).length;
+    return {results:results.sort((a,b)=>score(b)-score(a))};
+   }catch{
+    return {error:'Unable to load the search index. See /llms.txt for page links.'};
+   }
+  }
+ };
+ Promise.resolve(document.modelContext.registerTool(tool)).catch(()=>{});
+}

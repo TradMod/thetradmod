@@ -85,11 +85,11 @@ function link(h,t){
 const builds=projects.map(([name,description,href])=>
  '<article class="entry"><h3>'+link(href,name)+'</h3><div><p>'+description+'</p></div></article>'
 ).join('');
-const orgMarks={'GregoAI':'gregoai.png','Immunefi':'immunefi.png','CODESPECT':'codespect.png','BlockApex':'blockapex.png','0xEquity':'0xequity.png','BuildMyDapp':'buildmydapp.png'};
+const orgMarks={'GregoAI':'gregoai.webp','Immunefi':'immunefi.webp','CODESPECT':'codespect.webp','BlockApex':'blockapex.webp','0xEquity':'0xequity.webp','BuildMyDapp':'buildmydapp.webp'};
 function mark(org){
  if(org==='Independent')return '<span aria-hidden="true" class="orgMark independent">TM<span>.</span></span>';
- if(org==='BuildMyDapp')return '<span class="orgMark buildLogo" aria-hidden="true"></span>';
- return '<span aria-hidden="true" class="orgMark"><img src="/marks/'+orgMarks[org]+'" alt="" width="44" height="44"></span>'
+ const extra=org==='BuildMyDapp'?' buildLogo':'';
+ return '<span aria-hidden="true" class="orgMark'+extra+'"><img src="/assets/v1/'+orgMarks[org]+'" alt="" width="44" height="44" loading="lazy" decoding="async"></span>'
 }
 const entries=roles.map(({org,site,title,kind,dates,points})=>
  '<li><details><summary>'+mark(org)+'<span class="role"><strong>'+(site?link(site,org):org)+'</strong><span>'+title+'</span>'+
@@ -100,19 +100,22 @@ const entries=roles.map(({org,site,title,kind,dates,points})=>
 const writing=[
  {
   title:'How I helped someone avoid an MEV bot scam',
+  image:'/writing/mev-bot-scam/card.png', imageAlt:'How I helped someone avoid an MEV bot scam by Abdul Rehman',
+  description:'How a fake Remix site and a YouTube trading bot nearly cost a reader his ETH, and what the contract’s withdrawal function actually did.',
   date:'23 May 2025', slug:'mev-bot-scam', minutes:3, topic:'Scam prevention',
   excerpt:'A while ago, a guy named Lewis reached out to me and asked if I could build him an MEV trading bot. I was in the middle of an audit, so I turned him down.'
  }
 ];
 // Third-party publications go directly to their publishers. Credit is per publication.
 const publications=[
- {title:'Across V3 security checklist',publisher:'windhustler',credit:'Checklist author',url:'https://github.com/windhustler/Interoperability-Protocol-Security-Checklist/blob/main/audit-checklists/Across.md'},
+ {title:'Across V3 security checklist',publisher:'windhustler',credit:'Checklist author',description:'Part of the Interoperability Protocol Security Checklist.',url:'https://github.com/windhustler/Interoperability-Protocol-Security-Checklist/blob/main/audit-checklists/Across.md'},
 ];
-function publicationRow({title,publisher,credit,url}){
- return '<article class="entry"><small>'+publisher+'<br>'+credit+'</small><div><h3>'+link(url,title)+'</h3><p>Part of the Interoperability Protocol Security Checklist.</p></div></article>'
+function publicationRow({title,publisher,credit,url,description}){
+ return '<article class="entry"><small>'+publisher+'<br>'+credit+'</small><div><h3>'+link(url,title)+'</h3><p>'+description+'</p></div></article>'
 }
 function writingRow({title,slug,date,minutes,topic,excerpt}){
- return '<a class="entry" href="/writing/'+slug+'/"><small>'+date+'<br><span><b>'+topic+' · </b>'+minutes+' min read</span></small>'+
+ const published=new Date(date+' 00:00:00 UTC').toISOString().slice(0,10);
+ return '<a class="entry" href="/writing/'+slug+'/"><small><time datetime="'+published+'">'+date+'</time><br><span><b>'+topic+' · </b>'+minutes+' min read</span></small>'+
   '<div><h3>'+title+'</h3><p>'+excerpt+'</p></div></a>'
 }
-export {socials,writing,publications,publicationRow,link,entries,builds,contacts,writingRow};
+export {socials,projects,roles,writing,publications,publicationRow,link,entries,builds,contacts,writingRow};

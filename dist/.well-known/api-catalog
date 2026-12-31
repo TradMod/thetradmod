@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://thetradmod.com/content.json",
+      "service-desc": [
+        {
+          "href": "https://thetradmod.com/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://thetradmod.com/llms.txt",
+          "type": "text/plain"
+        }
+      ]
+    }
+  ]
+}

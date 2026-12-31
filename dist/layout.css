@@ -1,31 +1,3 @@
-.home main{display:flex;align-items:center;padding-block:clamp(3rem,7vh,5rem)}
-#home{width:100%;color:#d2cfcb;font-size:1.155rem;line-height:1.68;letter-spacing:-.004em;text-wrap:pretty}
-#home strong,#home a{font-weight:540;color:var(--ink)}
-#home a{text-decoration-color:#ff825ca6;text-underline-offset:.19em;font-weight:475}
-#home a:hover{color:var(--active)}
-.hello{position:relative;isolation:isolate}
-#name{font-size:clamp(1.86rem,4.15vw,2.65rem);line-height:1.25;font-weight:405;color:var(--ink);letter-spacing:-.033em;margin-bottom:.65rem}
-.hello em{font:italic 1.1em/1 Georgia,serif;color:var(--ink)}
-#home>p{margin-top:1.13em}
-.salutation{white-space:nowrap}
-#aoa{position:relative;letter-spacing:inherit;min-height:44px;cursor:help}
-#aoa svg{position:absolute;bottom:-.025em;left:-3%;width:105%;color:var(--red);transform:rotate(-2deg);transition:transform .25s ease}
-#aoa[aria-expanded=true]{color:var(--active)}
-#aoa[aria-expanded=true] svg{transform:rotate(0deg) translateY(2px)}
-#meaning{position:absolute;z-index:2;top:calc(var(--aoa-bottom) + .85rem);left:0;max-width:100%;font-size:1rem;font-weight:400;letter-spacing:0;line-height:1.55;background:#29272c;box-shadow:0 10px 35px #0005;border:1px solid #eeeae033;padding:.9rem 1.15rem 1rem;border-radius:8px;animation:arrive .16s ease-out}
-#meaning strong{display:block;font-size:1.14rem;margin-bottom:.12rem}
-#meaning::before{content:"";position:absolute;left:2rem;top:-7px;width:12px;height:12px;background:inherit;border:solid #eeeae033;border-width:1px 0 0 1px;transform:rotate(45deg)}
-#meaning::after{content:"";position:absolute;bottom:100%;left:0;width:5.6rem;height:1.1rem}
-#meaning.above::after{bottom:auto;top:100%}
-#meaning.above{top:auto;bottom:calc(100% + 1rem)}
-#meaning.above::before{top:auto;bottom:-7px;transform:rotate(-135deg)}
-@media(max-width:730px){
- .home main{padding-block:2.5rem}
- #home{font-size:1.055rem;line-height:1.62}
- #name{font-size:clamp(1.72rem,7.85vw,2.2rem);text-wrap:initial}
- .salutation{display:block}
- #meaning::before{left:1.45rem}
-}
 .portfolio .title{margin-bottom:clamp(2rem,4.6vh,3.2rem)}
 .portfolio-intro{margin-top:1.5rem}
 .portfolio-intro strong,#podship strong{font-weight:535;color:var(--ink)}
@@ -68,7 +40,7 @@ summary::-webkit-details-marker{display:none}
 .orgMark img{width:100%;height:100%;object-fit:contain}
 .orgMark.independent{font-size:1rem;font-weight:600;letter-spacing:-.03em}
 .independent span{color:var(--red)}
-.orgMark.buildLogo{background:#ddd url('marks/buildmydapp.png') 92.17% 0 / 757.576% auto no-repeat}
+.orgMark.buildLogo{background:#ddd}
 .role{display:flex;flex-direction:column;gap:.16rem}
 .role strong{font-size:1.12rem;font-weight:580;line-height:1.4;letter-spacing:-.014em;transition:color .18s}
 .role>span{color:var(--muted)}
@@ -82,7 +54,7 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
 .roleInfo li{padding-left:.24em;margin-bottom:.68em}
 .roleInfo li::marker{color:var(--red);font-size:.75em}
 .roleInfo strong{font-weight:560;color:var(--ink)}
-.role strong a{text-underline-offset:.18em}
+.role strong a{display:inline-block;min-height:26px;text-underline-offset:.18em}
 .role strong a:hover{text-decoration-color:currentColor}
 @media(max-width:850px){
  .entry{grid-template-columns:27% 1fr;gap:1rem}

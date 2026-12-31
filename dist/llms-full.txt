@@ -1,0 +1,201 @@
+# Abdul Rehman (TradMod)
+
+[Source](https://thetradmod.com/)
+
+You might know me as TradMod. I like to build and break things.
+
+I’m a security researcher at [GregoAI](https://grego.ai/), doing vulnerability research and exploit development with AI agents. I always like to keep learning and improving.
+
+This website is where I [write](https://thetradmod.com/writing/) about anything I find interesting, including thoughts, ideas and stories I find worth sharing. I also share my [research](https://thetradmod.com/research/), technical contributions & discoveries, and security vulnerability disclosures here.
+
+I’m a practicing Muslim, and I love God and my family. Outside work, I like MMA and boxing. These days, I’m learning to box, too.
+
+## Connect
+
+- [Email · devabdee@gmail.com](mailto:devabdee@gmail.com)
+- [LinkedIn · Abdul Rehman](https://www.linkedin.com/in/abdul-rehman-tradmod/)
+- [GitHub · TradMod](https://github.com/TradMod)
+- [Telegram · @tradmodsec](https://t.me/tradmodsec)
+- [X · @TheTradMod](https://x.com/TheTradMod)
+
+---
+
+# Writing — Abdul Rehman (TradMod)
+
+[Source](https://thetradmod.com/writing/)
+
+## [How I helped someone avoid an MEV bot scam](https://thetradmod.com/writing/mev-bot-scam/)
+
+23 May 2025 · Scam prevention
+
+A while ago, a guy named Lewis reached out to me and asked if I could build him an MEV trading bot. I was in the middle of an audit, so I turned him down.
+
+---
+
+# Research — Abdul Rehman (TradMod)
+
+[Source](https://thetradmod.com/research/)
+
+## [Across V3 security checklist](https://github.com/windhustler/Interoperability-Protocol-Security-Checklist/blob/main/audit-checklists/Across.md)
+
+Checklist author · windhustler
+
+Part of the Interoperability Protocol Security Checklist.
+
+---
+
+# Projects — Abdul Rehman (TradMod)
+
+[Source](https://thetradmod.com/projects/)
+
+## [PodShip](https://github.com/PodShip/podship-contracts)
+
+2× hackathon winner
+
+PodShip lets listeners tip podcast creators on-chain and collect episodes as NFTs.
+
+As team lead, project manager and smart contract developer, I oversaw PodShip from concept to delivery. I designed and wrote the Solidity contracts that handle tips and episode ownership.
+
+[Chainlink Fall 2022](https://devpost.com/software/podship)
+[ETHGlobal 2023](https://ethglobal.com/showcase/podship-w87wm)
+
+## [WiseHat](https://github.com/TradMod/Wisehat)
+
+Summarizes a bug bounty program’s rules so researchers can check the scope, rewards and reporting requirements at a glance.
+
+## [WAGMI Pakistan](https://github.com/TradMod/WagmiPakistan)
+
+An NFT fundraiser I built in September 2022 for people affected by the floods in Pakistan.
+
+## [Simon Game](https://github.com/TradMod/Simon-Game)
+
+A browser memory game. Watch the sequence, then play it back as it grows one step at a time.
+
+---
+
+# Portfolio — Abdul Rehman (TradMod)
+
+[Source](https://thetradmod.com/portfolio/)
+
+I’m an AI Security Researcher at GregoAI with over 5 years in development and 4+ years in security research. I specialize in securing protocols and infrastructure with complex business logic.
+
+As an independent researcher, I’ve found and reported 100+ vulnerabilities across Solidity, Cairo, Rust and Golang codebases. Through solo and team audits, I’ve helped secure protocols holding more than $100M. I’ve also reported bugs in live protocols through Immunefi.
+
+As a Security Triager at Immunefi, I triaged 1,550+ vulnerability reports and handled 155+ mediations between researchers and protocol teams.
+
+Before moving into security, I led the team that built [PodShip](https://thetradmod.com/projects/#podship), which won prizes at both the Chainlink and ETHGlobal hackathons.
+
+## Experience
+
+### [GregoAI](https://grego.ai/) — Security Researcher & Exploit Developer
+
+Aug 2026 – Present · Full-time
+
+- I review vulnerability reports from our AI agent and assess the technical evidence behind each finding.
+- I use those reviews to improve the agent’s research workflow.
+- My research covers software vulnerabilities, reverse engineering, binary exploitation and exploit development.
+
+### [Immunefi](https://immunefi.com/) — Security Researcher & Triager
+
+Sep 2025 – May 2026 · Full-time
+
+- Triaged 1,550+ reports across smart contracts and blockchains. I checked submissions for technical accuracy, filtered spam and ruled out false positives.
+- Handled 155+ mediations between researchers and protocol teams. I assessed exploitability and impact to inform payout decisions and walked teams through findings and potential fixes on calls.
+- Served as lead triager and judge for the VeChain and Firedancer audit competitions. I set standards for escalating findings, assigning severity and meeting response deadlines.
+- Worked on 10+ security reviews. At TermMax, I led ongoing security reviews of pull requests for a protocol with over $95M in total value locked.
+- Helped improve how the team ran proofs of concept, ranked researchers and tracked responsibility for reports throughout triage.
+
+### [BlockApex](https://blockapex.io/) — Security Researcher
+
+2025 · Contract
+
+- Reviewed cross-chain bridges and governance for Aragon and LightLink, including the Toucan project.
+- Assessed Meta Pool’s stablecoin, staking contracts and collateralized debt vaults.
+- Combined static analysis with runtime testing and wrote reports outlining the findings and recommended fixes for developers.
+
+### [CODESPECT](https://www.codespect.net/) — Cairo Security Researcher
+
+2024 – 2025 · Contract
+
+- Worked on collaborative Cairo audits for protocols on Starknet, alongside Solidity audits on EVM chains.
+- Reviewed correctness, efficiency and security of order matching and settlement at RemusDEX, a Starknet order book exchange with over $5M in daily trading volume.
+- Audited the Solidity contracts that manage token vesting and distribution for TokenTable.
+
+### [0xEquity](https://app.0xequity.com/) — Security Engineer & Internal Auditor
+
+2024 · Part-time
+
+- Audited the marketplace and passkey wallet, reviewing business logic, upgrade mechanisms and the assumptions behind the protocol.
+- Reviewed contracts for maintainability, gas efficiency and security as the team prepared for external audits.
+- Gave developers ongoing feedback so they could address issues during development.
+
+### [Independent](https://github.com/TradMod/Security-Audits) — Security Researcher
+
+2023 – 2025
+
+- IDriss · Audited tipping and payment contracts used by over 50,000 people and processing thousands of dollars in transactions.
+- Possum Labs · Expanded test coverage with Foundry and identified critical issues in a DeFi protocol with over $500K in total value locked.
+- 0xEquity · Audited marketplace contracts with $30K in total value locked.
+- Responsibly disclosed three vulnerabilities in live protocols through Immunefi, covering Lido, WardenSwap and Hourglass.
+- Finished in the top ten in five audit contests and reported 25+ high- and medium-severity issues across staking, bridges, decentralized exchanges and vaults.
+
+### [BuildMyDapp](https://www.linkedin.com/company/build-my-dapp/) — Blockchain Developer Intern
+
+2022 · Full-time
+
+- Built and tested smart contracts with guidance from developers and mentors.
+- Worked in a shared codebase and learned how the team used version control, coordinated changes and communicated throughout development.
+
+---
+
+# How I helped someone avoid an MEV bot scam
+
+[Source](https://thetradmod.com/writing/mev-bot-scam/)
+
+By [Abdul Rehman (TradMod)](https://thetradmod.com/) · 23 May 2025 · Scam prevention
+
+A while ago, a guy named Lewis reached out to me and asked if I could build him an MEV trading bot. I was in the middle of an audit, so I turned him down.
+
+A few days later, Lewis came back with a bot he’d found on YouTube. He wanted to know if it was safe to run and where his ETH would go if he funded it. I agreed to take a quick look at the contract.
+
+He sent me the code, the Remix IDE link and the YouTube video. I noticed two red flags right away.
+
+The Remix IDE URL looked shady, and the site was clearly a clone. The YouTube video had only bot-generated comments, all praising the uploader. No real technical questions, no discussions about errors.
+
+![Lewis explains that he copied the contract from a YouTuber and is unsure where his ETH will be sent.](https://thetradmod.com/writing/mev-bot-scam/question.webp)
+
+![Lewis shares the code, a lookalike Remix address and the name of the YouTube channel.](https://thetradmod.com/writing/mev-bot-scam/links.webp)
+
+At this point, I was pretty sure that it was a scam, but I decided to dig deeper to understand how it worked.
+
+I watched the video, which instructed viewers to deploy a contract, fund it, and let the “bot” generate profits. Afterward, you were supposed to withdraw those profits using the withdrawal function.
+
+The contract had over 1,000 lines of unnecessary code. It looked like it was interacting with Uniswap V3, scanning the mempool and filtering liquidity. None of it actually worked as advertised.
+
+The answer to Lewis’s question was in the `withdrawal()` function.
+
+![The withdrawal function sends the contract’s full balance to the address returned by the manager.](https://thetradmod.com/writing/mev-bot-scam/withdrawal.webp)
+
+Instead of paying Lewis his profits, the function would send the contract’s entire balance to the address returned by a hardcoded call to `manager.disconnectnodeRetriveProfits()`. That was the scammer’s address.
+
+To confirm this, I deployed the contract off-chain in the real Remix IDE and called the withdrawal function. As expected, the entire test balance went straight to the scammer’s address.
+
+I also did some quick on-chain analysis of the recipient address. Unfortunately, the transaction history showed that many users had already fallen for the trap.
+
+Once I’d confirmed it was a scam, I messaged Lewis right away. I explained how it worked and advised him to stay away from it.
+
+![My message warning Lewis about the contract and pointing out the difference between the two Remix addresses.](https://thetradmod.com/writing/mev-bot-scam/warning.webp)
+
+![Lewis wrote, “Thank you for your time I really appreciate it you probably just saved me 2k.”](https://thetradmod.com/writing/mev-bot-scam/thank-you.webp)
+
+![My reply to Lewis, “No problem mate. Happy to help you save some bucks :) Stay Safe!”](https://thetradmod.com/writing/mev-bot-scam/reply.webp)
+
+A few days after that, I stumbled upon a blog post by [@trust__90](https://x.com/trust__90) about this same scam. It’s worth a read. He explains how the fake Remix site was used, tracks down the manager contract and goes into much more technical detail. [trust-security.xyz/post/beware-of](https://t.co/BSa7hOaqgp)
+
+Trust’s post covers a different video and different contracts, but the scam is the same.
+
+I strongly feel that as security researchers, it’s our responsibility to raise awareness about scams like these. Unfortunately, Web3 is full of scammers, and that makes it harder for newcomers to trust blockchain systems. Let’s keep exposing these scams and educating people about how they work so we can have blockchain adoption on a mass scale.
+
+Thanks! Stay safe, guys :)
+
+[Originally posted on X](https://x.com/TheTradMod/status/1925686910594249177)
