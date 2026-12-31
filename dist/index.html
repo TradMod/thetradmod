@@ -10,26 +10,29 @@
 <link rel="icon" type="image/png" sizes="64x64" href="/tm-64.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/tm.svg">
 <link rel="preload" as="font" type="font/woff2" href="/assets/v1/sans.woff2" crossorigin>
-<title>Abdul Rehman (TradMod) — Security Researcher</title>
-<meta name="description" content="Abdul Rehman, also known as TradMod, is a security researcher at GregoAI. Explore his writing, research, projects and security audit experience.">
+<title>Abdul Rehman (TradMod) — Vulnerability Research</title>
+<meta name="description" content="Abdul Rehman (TradMod) is a security researcher at GregoAI working on vulnerability research and exploit development with AI agents.">
+<meta name="keywords" content="Vulnerability research, Exploit development, AI agents">
 <meta name="author" content="Abdul Rehman">
 <link rel="canonical" href="https://thetradmod.com/">
 <link rel="alternate" type="text/markdown" href="https://thetradmod.com/index.md">
 <link rel="alternate" type="application/rss+xml" title="TradMod Writing" href="/feed.xml">
+<link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="api-catalog" href="/.well-known/api-catalog">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TradMod">
-<meta property="og:title" content="Abdul Rehman (TradMod) — Security Researcher">
+<meta property="og:title" content="Abdul Rehman (TradMod) — Vulnerability Research">
 <meta property="og:url" content="https://thetradmod.com/">
-<meta property="og:description" content="Abdul Rehman, also known as TradMod, is a security researcher at GregoAI. Explore his writing, research, projects and security audit experience.">
+<meta property="og:description" content="Abdul Rehman (TradMod) is a security researcher at GregoAI working on vulnerability research and exploit development with AI agents.">
 <meta property="og:image" content="https://thetradmod.com/tradmod.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Abdul Rehman (TradMod), security researcher">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TheTradMod">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://thetradmod.com/#website","url":"https://thetradmod.com/","name":"TradMod","alternateName":"Abdul Rehman","inLanguage":"en","author":{"@id":"https://thetradmod.com/#person"}},{"name":"Abdul Rehman (TradMod) — Security Researcher","url":"https://thetradmod.com/","description":"Abdul Rehman, also known as TradMod, is a security researcher at GregoAI. Explore his writing, research, projects and security audit experience.","inLanguage":"en","isPartOf":{"@id":"https://thetradmod.com/#website"},"@type":"ProfilePage","mainEntity":{"@type":"Person","@id":"https://thetradmod.com/#person","name":"Abdul Rehman","alternateName":"TradMod","url":"https://thetradmod.com/","jobTitle":"Security Researcher","worksFor":{"@type":"Organization","name":"GregoAI","url":"https://grego.ai/"},"sameAs":["https://www.linkedin.com/in/abdul-rehman-tradmod/","https://github.com/TradMod","https://t.me/tradmodsec","https://x.com/TheTradMod"]}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://thetradmod.com/#person","name":"Abdul Rehman","alternateName":"TradMod","url":"https://thetradmod.com/","jobTitle":"Security Researcher","description":"Abdul Rehman (TradMod) is a security researcher at GregoAI working on vulnerability research and exploit development with AI agents.","knowsAbout":["Vulnerability research","Exploit development","AI agents"],"email":"devabdee@gmail.com","worksFor":{"@type":"Organization","name":"GregoAI","url":"https://grego.ai/"},"sameAs":["https://www.linkedin.com/in/abdul-rehman-tradmod/","https://github.com/TradMod","https://t.me/tradmodsec","https://x.com/TheTradMod"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://thetradmod.com/#website","url":"https://thetradmod.com/","name":"TradMod","alternateName":"Abdul Rehman","inLanguage":"en","author":{"@id":"https://thetradmod.com/#person"}},{"name":"Abdul Rehman (TradMod) — Vulnerability Research","url":"https://thetradmod.com/","description":"Abdul Rehman (TradMod) is a security researcher at GregoAI working on vulnerability research and exploit development with AI agents.","dateModified":"2027-01-01","inLanguage":"en","isPartOf":{"@id":"https://thetradmod.com/#website"},"@type":"ProfilePage","mainEntity":{"@id":"https://thetradmod.com/#person"},"keywords":["Vulnerability research","Exploit development","AI agents"]}]}</script>
 <style>
 @font-face{
  font-family:"Google Sans Flex";font-weight:350 700;font-style:normal;font-display:swap;
@@ -142,6 +145,16 @@ dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
 @media(max-height:540px){.mast{position:relative}:root{scroll-padding-top:1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(min-width:861px){:root{scrollbar-gutter:stable both-edges}}
+.info-links{display:flex;align-items:center;gap:1rem;color:var(--meta);font-size:.875rem}
+.info-links a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none}
+.info-links [aria-current]{color:var(--ink)}
+@media(max-width:860px){.info-links{gap:.75rem}}
+@media(max-width:730px){
+ .site-footer .bar{display:grid;grid-template-columns:1fr auto;gap:0 .5rem;align-items:center}
+ #contacts{grid-column:1/-1}
+ .info-links{font-size:.825rem}
+}
+@media(max-width:370px){.site-footer .bar{grid-template-columns:1fr}.info-links{gap:1.2rem}}
 
 .home main{display:flex;align-items:center;padding-block:clamp(3rem,7vh,5rem)}
 #home{width:100%;color:#d2cfcb;font-size:1.155rem;line-height:1.68;letter-spacing:-.004em;text-wrap:pretty}
@@ -171,6 +184,8 @@ dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
  .salutation{display:block}
  #meaning::before{left:1.45rem}
 }
+#home .work-summary{margin-top:1.13em}
+#home .work-summary h2{display:inline;font:inherit;letter-spacing:inherit}
 
 </style>
 </head>
@@ -191,13 +206,14 @@ dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
   </div>
   <p>You might know me as <strong>TradMod</strong>. I like to <em>build</em> and <em>break</em> things.</p>
 </header>
-<p>I’m a security researcher at <a href="https://grego.ai/" target="_blank" rel="noopener noreferrer">GregoAI</a>, doing vulnerability research and exploit development with AI&nbsp;agents. I always like to keep learning and improving.</p>
+<div class="work-summary"><h2>I’m a security researcher at <a href="https://grego.ai/" target="_blank" rel="noopener noreferrer">GregoAI</a>, doing vulnerability research and exploit development with AI&nbsp;agents.</h2> I always like to keep learning and improving.</div>
 <p>This website is where I <a href="/writing/">write</a> about anything I find interesting, including thoughts, ideas and stories I find worth sharing. I also share my <a href="/research/">research</a>, technical contributions &amp; discoveries, and security vulnerability disclosures here.</p>
 <p>I’m a practicing Muslim, and I love God and my family. Outside work, I like MMA and boxing. These&nbsp;days, I’m learning to box, too.</p>
 
  </section></main>
 <footer class="site-footer"><div class="bar">
  <nav id="contacts" aria-label="Social profiles and email"><a title="devabdee@gmail.com" aria-label="Email · devabdee@gmail.com" href="mailto:devabdee@gmail.com">Email</a><a title="Abdul Rehman" aria-label="LinkedIn · Abdul Rehman" href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a title="TradMod" aria-label="GitHub · TradMod" href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub</a><a title="@tradmodsec" aria-label="Telegram · @tradmodsec" href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram</a><a title="@TheTradMod" aria-label="X · @TheTradMod" href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X</a></nav>
+ <nav class="info-links" aria-label="Site information"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>
  <small>© 2027 Abdul Rehman</small>
 </div></footer>
 <dialog id="detail-contact" aria-labelledby="detail-title-contact">

@@ -10,38 +10,56 @@
 /llms-full.txt
   X-Robots-Tag: noindex
 /
-  Link: <https://thetradmod.com/index.md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
+  Link: <https://thetradmod.com/index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
 /index.md
   Content-Type: text/markdown; charset=utf-8
-  Link: <https://thetradmod.com/>; rel="canonical"
+  Link: <https://thetradmod.com/>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"
   X-Robots-Tag: noindex
 /writing/
-  Link: <https://thetradmod.com/writing/index.md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
+  Link: <https://thetradmod.com/writing/index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
 /writing/index.md
   Content-Type: text/markdown; charset=utf-8
-  Link: <https://thetradmod.com/writing/>; rel="canonical"
+  Link: <https://thetradmod.com/writing/>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"
   X-Robots-Tag: noindex
 /research/
-  Link: <https://thetradmod.com/research/index.md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
+  Link: <https://thetradmod.com/research/index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
 /research/index.md
   Content-Type: text/markdown; charset=utf-8
-  Link: <https://thetradmod.com/research/>; rel="canonical"
+  Link: <https://thetradmod.com/research/>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"
   X-Robots-Tag: noindex
 /projects/
-  Link: <https://thetradmod.com/projects/index.md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
+  Link: <https://thetradmod.com/projects/index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
 /projects/index.md
   Content-Type: text/markdown; charset=utf-8
-  Link: <https://thetradmod.com/projects/>; rel="canonical"
+  Link: <https://thetradmod.com/projects/>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"
   X-Robots-Tag: noindex
 /portfolio/
-  Link: <https://thetradmod.com/portfolio/index.md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
+  Link: <https://thetradmod.com/portfolio/index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
 /portfolio/index.md
   Content-Type: text/markdown; charset=utf-8
-  Link: <https://thetradmod.com/portfolio/>; rel="canonical"
+  Link: <https://thetradmod.com/portfolio/>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"
+  X-Robots-Tag: noindex
+/about
+  Link: <https://thetradmod.com/about.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
+/about.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://thetradmod.com/about>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"
+  X-Robots-Tag: noindex
+/contact
+  Link: <https://thetradmod.com/contact.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
+/contact.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://thetradmod.com/contact>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"
+  X-Robots-Tag: noindex
+/privacy
+  Link: <https://thetradmod.com/privacy.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
+/privacy.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://thetradmod.com/privacy>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"
   X-Robots-Tag: noindex
 /writing/mev-bot-scam/
-  Link: <https://thetradmod.com/writing/mev-bot-scam/index.md>; rel="alternate"; type="text/markdown", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
+  Link: <https://thetradmod.com/writing/mev-bot-scam/index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
 /writing/mev-bot-scam/index.md
   Content-Type: text/markdown; charset=utf-8
-  Link: <https://thetradmod.com/writing/mev-bot-scam/>; rel="canonical"
+  Link: <https://thetradmod.com/writing/mev-bot-scam/>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"
   X-Robots-Tag: noindex

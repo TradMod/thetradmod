@@ -10,6 +10,12 @@ This website is where I [write](https://thetradmod.com/writing/) about anything 
 
 I’m a practicing Muslim, and I love God and my family. Outside work, I like MMA and boxing. These days, I’m learning to box, too.
 
+## Site information
+
+- [About](https://thetradmod.com/about)
+- [Contact](https://thetradmod.com/contact)
+- [Privacy](https://thetradmod.com/privacy)
+
 ## Connect
 
 - [Email · devabdee@gmail.com](mailto:devabdee@gmail.com)
@@ -145,6 +151,64 @@ Sep 2025 – May 2026 · Full-time
 
 - Built and tested smart contracts with guidance from developers and mentors.
 - Worked in a shared codebase and learned how the team used version control, coordinated changes and communicated throughout development.
+
+---
+
+# About — Abdul Rehman (TradMod)
+
+[Source](https://thetradmod.com/about)
+
+I’m Abdul Rehman. I go by TradMod online, and I work as a security researcher at [GregoAI](https://grego.ai/). I review findings from AI agents and check whether the evidence supports what they claim.
+
+## From building to reviewing
+
+Before moving into security, I built [PodShip](https://thetradmod.com/projects/#podship). I led the team and wrote the smart contracts that let listeners tip podcast creators and collect episodes. We won prizes at Chainlink in 2022 and ETHGlobal in 2023.
+
+I later reviewed smart contracts as an independent researcher. At Immunefi, I triaged 1,550+ reports and handled 155+ mediations between researchers and protocol teams. My [portfolio](https://thetradmod.com/portfolio/) has the details of those roles.
+
+## What I write about
+
+I like to explain the decisions behind a finding. In [the story of an MEV bot scam](https://thetradmod.com/writing/mev-bot-scam/), the question was simple. If you fund the bot and then withdraw, who actually gets the money?
+
+---
+
+# Contact — Abdul Rehman (TradMod)
+
+[Source](https://thetradmod.com/contact)
+
+You can reach me, Abdul Rehman, at [devabdee@gmail.com](mailto:devabdee@gmail.com). I use TradMod on GitHub and TheTradMod on X. The links on this page are the profiles I use.
+
+## Questions and corrections
+
+If you spotted a mistake in [an article](https://thetradmod.com/writing/), please send the link and the sentence you’re referring to. A source I can check is especially helpful. For a question about [a project](https://thetradmod.com/projects/), include its name and a link to the relevant public documentation or issue.
+
+## Research enquiries
+
+For a conversation about my [research](https://thetradmod.com/research/) or a collaboration, a short description of the topic and what you’d like to discuss is enough. Please leave out credentials, private keys and confidential reports. If you need to report a vulnerability in somebody else’s product, use that project’s official disclosure channel.
+
+## Public profiles
+
+[LinkedIn](https://www.linkedin.com/in/abdul-rehman-tradmod/) · [GitHub](https://github.com/TradMod) · [Telegram](https://t.me/tradmodsec) · [X](https://x.com/TheTradMod)
+
+---
+
+# Privacy — Abdul Rehman (TradMod)
+
+[Source](https://thetradmod.com/privacy)
+
+You can read this site without signing in. The pages load their fonts and images from this domain. The site’s own code doesn’t set advertising cookies or load third-party analytics scripts.
+
+## Page requests
+
+Cloudflare delivers these pages. When your browser requests a file, Cloudflare can process your IP address, the requested URL and browser information to deliver the response and manage traffic. You can read more in [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/).
+
+## Search and sharing
+
+The agent search tool downloads a public list of pages and filters it in your browser. The site doesn’t send the words you search for to a server. Your browser or AI assistant may handle your query under its own privacy settings. The copy buttons write to your clipboard only when you use them.
+
+## Links and email
+
+When you follow a link to another site, that site’s privacy practices apply. An email link opens your mail app. If you send a message, I receive your address and what you include. For questions about this page, email [devabdee@gmail.com](mailto:devabdee@gmail.com).
 
 ---
 

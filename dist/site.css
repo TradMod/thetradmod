@@ -109,3 +109,13 @@ dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
 @media(max-height:540px){.mast{position:relative}:root{scroll-padding-top:1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(min-width:861px){:root{scrollbar-gutter:stable both-edges}}
+.info-links{display:flex;align-items:center;gap:1rem;color:var(--meta);font-size:.875rem}
+.info-links a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none}
+.info-links [aria-current]{color:var(--ink)}
+@media(max-width:860px){.info-links{gap:.75rem}}
+@media(max-width:730px){
+ .site-footer .bar{display:grid;grid-template-columns:1fr auto;gap:0 .5rem;align-items:center}
+ #contacts{grid-column:1/-1}
+ .info-links{font-size:.825rem}
+}
+@media(max-width:370px){.site-footer .bar{grid-template-columns:1fr}.info-links{gap:1.2rem}}

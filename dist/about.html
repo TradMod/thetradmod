@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17161A">
+<link rel="icon" type="image/png" sizes="16x16" href="/tm-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/tm-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/tm-48.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/tm-64.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/tm.svg">
+<link rel="preload" as="font" type="font/woff2" href="/assets/v1/sans.woff2" crossorigin>
+<title>About Abdul Rehman (TradMod) — Security Researcher</title>
+<meta name="description" content="How Abdul Rehman went from building PodShip to reviewing smart contracts, triaging reports at Immunefi and working on vulnerability research at GregoAI.">
+<meta name="author" content="Abdul Rehman">
+<link rel="canonical" href="https://thetradmod.com/about">
+<link rel="alternate" type="text/markdown" href="https://thetradmod.com/about.md">
+<link rel="alternate" type="application/rss+xml" title="TradMod Writing" href="/feed.xml">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="api-catalog" href="/.well-known/api-catalog">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TradMod">
+<meta property="og:title" content="About Abdul Rehman (TradMod) — Security Researcher">
+<meta property="og:url" content="https://thetradmod.com/about">
+<meta property="og:description" content="How Abdul Rehman went from building PodShip to reviewing smart contracts, triaging reports at Immunefi and working on vulnerability research at GregoAI.">
+<meta property="og:image" content="https://thetradmod.com/tradmod.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Abdul Rehman (TradMod), security researcher">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TheTradMod">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://thetradmod.com/#website","url":"https://thetradmod.com/","name":"TradMod","alternateName":"Abdul Rehman","inLanguage":"en","author":{"@id":"https://thetradmod.com/#person"}},{"name":"About Abdul Rehman (TradMod) — Security Researcher","url":"https://thetradmod.com/about","description":"How Abdul Rehman went from building PodShip to reviewing smart contracts, triaging reports at Immunefi and working on vulnerability research at GregoAI.","dateModified":"2027-01-01","inLanguage":"en","isPartOf":{"@id":"https://thetradmod.com/#website"},"@type":"AboutPage","author":{"@type":"Person","@id":"https://thetradmod.com/#person","name":"Abdul Rehman","alternateName":"TradMod","url":"https://thetradmod.com/","jobTitle":"Security Researcher","description":"Abdul Rehman (TradMod) is a security researcher at GregoAI working on vulnerability research and exploit development with AI agents.","knowsAbout":["Vulnerability research","Exploit development","AI agents"],"email":"devabdee@gmail.com","worksFor":{"@type":"Organization","name":"GregoAI","url":"https://grego.ai/"},"sameAs":["https://www.linkedin.com/in/abdul-rehman-tradmod/","https://github.com/TradMod","https://t.me/tradmodsec","https://x.com/TheTradMod"]},"about":{"@id":"https://thetradmod.com/#person"}}]}</script>
+<style>
+@font-face{
+ font-family:"Google Sans Flex";font-weight:350 700;font-style:normal;font-display:swap;
+ src:url("/fonts/latin-ext.woff2") format("woff2");
+ unicode-range:U+0100-024F,U+1E00-1EFF
+}
+@font-face{
+ font-family:"Google Sans Flex";font-weight:350 700;font-style:normal;font-display:swap;
+ src:url("/fonts/latin.woff2") format("woff2");
+ unicode-range:U+00A1-00A8,U+00AA-00B6,U+00B8-00D6,U+00D8-00FF,U+0250-1DFF,U+1F00-1FFF,U+2070-20AB,U+20AD-2121,U+2123-2211,U+2213-FFFF
+}
+/* The common characters use the small preloaded subset. The two original
+   faces above remain available for everything outside this range. */
+@font-face{
+ font-family:"Google Sans Flex";font-weight:350 700;font-style:normal;font-display:swap;
+ src:url("/assets/v1/sans.woff2") format("woff2");
+ unicode-range:U+0020-007E,U+00A0,U+00A9,U+00B7,U+00D7,U+2000-206F,U+20AC,U+2122,U+2212
+}
+:root{
+ --paper:#17161a;--ink:#eeeae0;--red:#ff764d;--active:#ff916e;--muted:#bbb8b4;--meta:#adaaa8;
+ --line:#eeeae027;--faint:#eeeae018;--wash:#eeeae00c;
+ --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+ --width:90%;--column:50rem;--header:4.5rem;
+ color-scheme:dark;background:var(--paper);color:var(--ink);
+ font:400 100%/1.5 "Google Sans Flex","Google Sans",system-ui,sans-serif;
+ scroll-padding-top:calc(var(--header) + 1.75rem);scroll-behavior:smooth;
+ -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale
+}
+*{box-sizing:border-box}
+body,p,h1,h2,h3,ol,ul,figure,blockquote,pre,form{margin:0}
+body{min-height:100svh;display:flex;flex-direction:column}
+body:has(dialog[open]){overflow:hidden}
+::selection{background:var(--red);color:var(--paper)}
+ol{padding:0}
+button,a,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button,a,summary{touch-action:manipulation}
+a,button{transition:color .18s ease,text-decoration-color .18s ease}
+a{text-decoration-line:underline;text-decoration-color:#eeeae057;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover,button:hover{color:var(--active);text-decoration-color:var(--active)}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:2px}
+[hidden]{display:none!important}
+.skip{position:fixed;inset:0 auto auto 0;transform:translateY(-150%);background:var(--paper);padding:12px;z-index:15}
+.skip:focus{transform:none}
+main,.bar{
+ --page-width:min(var(--width),var(--column));
+ /* Shift only when there is spare room beyond the normal side margins. */
+ --offset:clamp(0rem,(var(--width) - var(--column)) * .12,4.5rem);
+ width:var(--page-width);
+ margin-inline:calc((100% - var(--page-width)) / 2 - var(--offset)) auto;
+}
+main{flex:1 0 auto;padding-block:clamp(3.25rem,8svh,5rem) clamp(4rem,9svh,7rem);min-width:0}
+h1{font-size:clamp(2.85rem,5.2vw,3.9rem);font-weight:350;letter-spacing:-.022em;line-height:1.055;text-wrap:balance}
+h2{font-size:1.5rem;line-height:1.3;font-weight:400;letter-spacing:-.012em}
+h3{font-size:1.1rem;line-height:1.4;font-weight:600;letter-spacing:-.02em}
+.title p,.intro{font-size:1.1rem;line-height:1.7;color:var(--muted);max-width:36rem;margin-top:1.4rem}
+.title{margin-bottom:clamp(2.25rem,5.5vh,3.5rem)}
+small,.meta{font:400 .82rem/1.6 var(--mono);color:var(--meta)}
+.mast{flex:none;position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--line)}
+.mast .bar{display:grid;grid-template-columns:1fr auto 1fr;height:var(--header);align-items:center}
+.brand{justify-self:start;text-decoration:none;font-size:1.44rem;font-weight:570;line-height:1.25;letter-spacing:-.045em;white-space:nowrap}
+.brand span,.stop{color:var(--red)}
+.sections,.contact{display:flex;align-items:center;font-size:.98rem}
+.sections{gap:clamp(1.25rem,2.1vw,1.75rem);color:var(--muted)}
+.sections a,.contact,#contacts a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.sections a[aria-current]{color:var(--ink);font-weight:530}
+.sections a:hover{color:var(--active)}
+.contact{justify-self:end}
+.site-footer .bar,#contacts{display:flex;align-items:center;justify-content:space-between}
+#contacts{gap:0 1.65rem;font-size:.96rem;flex-wrap:wrap}
+.site-footer{flex:none;border-top:1px solid var(--line);padding:1.25rem 0 calc(1.25rem + env(safe-area-inset-bottom))}
+.site-footer small{font-family:inherit;font-size:.875rem}
+dialog{width:min(90vw,33rem);padding:clamp(1.4rem,3vw,2.25rem);background:#1c1b20;color:var(--ink);border:1px solid #eeeae036;max-height:85svh;box-shadow:0 22px 80px #0005}
+dialog[open]{animation:arrive .18s ease-out}
+dialog::backdrop{background:#060509ab;backdrop-filter:blur(5px)}
+dialog header,.list a{display:flex;justify-content:space-between;align-items:center;gap:.35rem 1rem;flex-wrap:wrap}
+dialog header{color:var(--muted);font-size:.94rem}
+dialog h2{margin:1.8rem 0 1.35rem;font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:360;line-height:1.12;letter-spacing:-.022em}
+dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
+.list a{font-size:1.08rem;text-decoration:none;font-weight:540;border-top:1px solid var(--line);padding:.85em 0}
+.list small{font:400 .95rem/1.5 "Google Sans Flex",system-ui,sans-serif;overflow-wrap:anywhere}
+.list a:hover small{color:inherit}
+@keyframes arrive{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(min-width:731px){
+ .site-footer{padding-block:.875rem}
+}
+@media(max-width:860px){
+ .sections{gap:1rem}
+ #contacts{gap:0 1.2rem}
+}
+@media(max-width:730px){
+ :root{--header:6.6rem}
+ .mast .bar{grid-template-columns:1fr auto;grid-template-rows:3.6rem 1fr;padding:0}
+ .sections{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:.4rem;font-size:clamp(.875rem,3.8vw,1rem)}
+ .brand{font-size:1.36rem}
+ .contact{font-size:.95rem;grid-area:1/2}
+ .site-footer .bar{flex-direction:column;align-items:start;gap:.4rem}
+ #contacts{width:100%;gap:0 .65rem;font-size:.95rem}
+ main{padding-block:2.9rem 4rem}
+ .title p,.intro{font-size:1.055rem;margin-top:1.1rem}
+ .title{margin-bottom:2.2rem}
+ .site-footer small{font-size:.825rem}
+ .site-footer{padding-top:.8rem}
+}
+@media(max-width:370px){
+ :root{--width:92%}
+ #contacts{gap:0 .4rem;font-size:.875rem}
+ .sections{gap:.15rem;font-size:.8125rem}
+}
+@media(max-height:540px){.mast{position:relative}:root{scroll-padding-top:1rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(min-width:861px){:root{scrollbar-gutter:stable both-edges}}
+.info-links{display:flex;align-items:center;gap:1rem;color:var(--meta);font-size:.875rem}
+.info-links a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none}
+.info-links [aria-current]{color:var(--ink)}
+@media(max-width:860px){.info-links{gap:.75rem}}
+@media(max-width:730px){
+ .site-footer .bar{display:grid;grid-template-columns:1fr auto;gap:0 .5rem;align-items:center}
+ #contacts{grid-column:1/-1}
+ .info-links{font-size:.825rem}
+}
+@media(max-width:370px){.site-footer .bar{grid-template-columns:1fr}.info-links{gap:1.2rem}}
+
+.info{max-width:43rem;color:#d2cfcb;font-size:1.1rem;line-height:1.72;overflow-wrap:anywhere}
+.info h1,.info h2,.info a{color:var(--ink)}
+.info h1{margin-bottom:1.65rem}
+.info h2{margin-top:1.6em}
+.info p{margin-top:.85em;text-wrap:pretty}
+.info a{text-decoration-color:#ff825ca6}
+.info a:hover{color:var(--active)}
+@media(max-width:730px){.info{font-size:1.055rem;line-height:1.62}}
+
+</style>
+</head>
+<body class="information" id="top">
+<a class="skip" href="#main">Skip to content</a>
+ <header class="mast"><div class="bar">
+  <a href="/" class="brand" aria-label="TradMod home">TradMod<span>.</span></a>
+  <nav class="sections" aria-label="Main"><a href="/">Home</a><a href="/writing/">Writing</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/portfolio/">Portfolio</a></nav>
+  <button class="contact" type="button" aria-controls="detail-contact" aria-haspopup="dialog">Connect</button>
+ </div></header>
+<main id="main"><article class="info"><h1>About</h1>
+<p>I’m Abdul Rehman. I go by TradMod online, and I work as a security researcher at <a href="https://grego.ai/">GregoAI</a>. I review findings from AI agents and check whether the evidence supports what they claim.</p>
+<h2>From building to reviewing</h2>
+<p>Before moving into security, I built <a href="/projects/#podship">PodShip</a>. I led the team and wrote the smart contracts that let listeners tip podcast creators and collect episodes. We won prizes at Chainlink in 2022 and ETHGlobal in 2023.</p>
+<p>I later reviewed smart contracts as an independent researcher. At Immunefi, I triaged 1,550+ reports and handled 155+ mediations between researchers and protocol teams. My <a href="/portfolio/">portfolio</a> has the details of those roles.</p>
+<h2>What I write about</h2>
+<p>I like to explain the decisions behind a finding. In <a href="/writing/mev-bot-scam/">the story of an MEV bot scam</a>, the question was simple. If you fund the bot and then withdraw, who actually gets the money?</p></article></main>
+<footer class="site-footer"><div class="bar">
+ <nav id="contacts" aria-label="Social profiles and email"><a title="devabdee@gmail.com" aria-label="Email · devabdee@gmail.com" href="mailto:devabdee@gmail.com">Email</a><a title="Abdul Rehman" aria-label="LinkedIn · Abdul Rehman" href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a title="TradMod" aria-label="GitHub · TradMod" href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub</a><a title="@tradmodsec" aria-label="Telegram · @tradmodsec" href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram</a><a title="@TheTradMod" aria-label="X · @TheTradMod" href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X</a></nav>
+ <nav class="info-links" aria-label="Site information"><a href="/about" aria-current="page">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>
+ <small>© 2027 Abdul Rehman</small>
+</div></footer>
+<dialog id="detail-contact" aria-labelledby="detail-title-contact">
+ <header><span>Abdul Rehman</span><form method="dialog"><button autofocus>Close</button></form></header>
+ <h2 id="detail-title-contact">Connect</h2>
+ <div class="list"><a href="mailto:devabdee@gmail.com">Email<small>devabdee@gmail.com</small></a><a href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn<small>Abdul Rehman</small></a><a href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub<small>TradMod</small></a><a href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram<small>@tradmodsec</small></a><a href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X<small>@TheTradMod</small></a></div>
+</dialog>
+<script>
+const $=s=>document.querySelector(s);
+const each=(s,fn)=>document.querySelectorAll(s).forEach(fn);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const contact=$('#detail-contact');
+$('.contact').addEventListener('click',()=>{
+ contact.showModal();
+ contact.scrollTop=0;
+});
+contact.addEventListener('click',e=>{
+ if(e.target!==contact)return;
+ const r=contact.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)contact.close();
+});
+const query=$('#query');
+if(query){
+ const rows=[...document.querySelectorAll('#archive .entry')];
+ const empty=$('#archive .empty');
+ const filter=()=>{
+  const term=query.value.trim().toLowerCase();
+  rows.forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(term));
+  empty.hidden=rows.some(row=>!row.hidden);
+ };
+ query.addEventListener('input',filter);
+ addEventListener('pageshow',filter);
+ empty.querySelector('button').onclick=()=>{query.value='';filter();query.focus()};
+}
+each('details',item=>item.addEventListener('toggle',()=>{
+ if(!item.open)return;
+ const box=item.getBoundingClientRect();
+ if(box.bottom>innerHeight-22)item.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+}));
+
+// A read-only WebMCP tool. Search terms stay in the browser and the index
+// is fetched only when an agent actually invokes the tool.
+// Older WebMCP clients expose the same method on navigator.
+const context=document.modelContext ?? navigator.modelContext;
+if(context?.registerTool){
+ const tool={
+  name:'search_tradmod',
+  description:'Search Abdul Rehman’s public portfolio, projects, research and articles. Returns excerpts, source URLs and Markdown links. Omit query to list pages.',
+  inputSchema:{type:'object',properties:{query:{type:'string',maxLength:200}},additionalProperties:false},
+  annotations:{readOnlyHint:true},
+  async execute({query=''},{signal}={}){
+   try{
+    const response=await fetch('/content.json',{signal,credentials:'omit'});
+    if(!response.ok)throw new Error();
+    const pages=await response.json();
+    const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const results=[];
+    for(const {title,description,url,markdown,content} of pages){
+     const text=[title,description,content].join(' ').toLowerCase();
+     if(!terms.every(term=>text.includes(term)))continue;
+     const i=terms.length?content.toLowerCase().indexOf(terms[0]):-1;
+     const excerpt=i<0?description:content.slice(Math.max(0,i-90),i+190).trim();
+     results.push({title,url,markdown,excerpt});
+    }
+    const score=item=>terms.filter(term=>item.title.toLowerCase().includes(term)).length;
+    return {results:results.sort((a,b)=>score(b)-score(a))};
+   }catch{
+    return {error:'Unable to load the search index. See /llms.txt for page links.'};
+   }
+  }
+ };
+ Promise.resolve().then(()=>context.registerTool(tool))
+  .catch(()=>console.warn('WebMCP unavailable. Public pages are listed at /llms.txt.'));
+}
+
+</script>
+</body></html>

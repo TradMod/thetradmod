@@ -16,6 +16,7 @@
 <link rel="canonical" href="https://thetradmod.com/writing/mev-bot-scam/">
 <link rel="alternate" type="text/markdown" href="https://thetradmod.com/writing/mev-bot-scam/index.md">
 <link rel="alternate" type="application/rss+xml" title="TradMod Writing" href="/feed.xml">
+<link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="api-catalog" href="/.well-known/api-catalog">
 <meta property="og:type" content="article">
@@ -30,7 +31,7 @@
 <meta property="article:published_time" content="2025-05-23">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TheTradMod">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://thetradmod.com/#website","url":"https://thetradmod.com/","name":"TradMod","alternateName":"Abdul Rehman","inLanguage":"en","author":{"@id":"https://thetradmod.com/#person"}},{"name":"How I helped someone avoid an MEV bot scam — TradMod","url":"https://thetradmod.com/writing/mev-bot-scam/","description":"How a fake Remix site and a YouTube trading bot nearly cost a reader his ETH, and what the contract’s withdrawal function actually did.","inLanguage":"en","isPartOf":{"@id":"https://thetradmod.com/#website"},"@type":"BlogPosting","headline":"How I helped someone avoid an MEV bot scam","articleSection":"Scam prevention","datePublished":"2025-05-23","author":{"@type":"Person","@id":"https://thetradmod.com/#person","name":"Abdul Rehman","alternateName":"TradMod","url":"https://thetradmod.com/","jobTitle":"Security Researcher","worksFor":{"@type":"Organization","name":"GregoAI","url":"https://grego.ai/"},"sameAs":["https://www.linkedin.com/in/abdul-rehman-tradmod/","https://github.com/TradMod","https://t.me/tradmodsec","https://x.com/TheTradMod"]},"mainEntityOfPage":"https://thetradmod.com/writing/mev-bot-scam/","image":"https://thetradmod.com/writing/mev-bot-scam/card.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://thetradmod.com/#website","url":"https://thetradmod.com/","name":"TradMod","alternateName":"Abdul Rehman","inLanguage":"en","author":{"@id":"https://thetradmod.com/#person"}},{"name":"How I helped someone avoid an MEV bot scam — TradMod","url":"https://thetradmod.com/writing/mev-bot-scam/","description":"How a fake Remix site and a YouTube trading bot nearly cost a reader his ETH, and what the contract’s withdrawal function actually did.","dateModified":"2027-01-01","inLanguage":"en","isPartOf":{"@id":"https://thetradmod.com/#website"},"@type":"BlogPosting","headline":"How I helped someone avoid an MEV bot scam","articleSection":"Scam prevention","datePublished":"2025-05-23","author":{"@type":"Person","@id":"https://thetradmod.com/#person","name":"Abdul Rehman","alternateName":"TradMod","url":"https://thetradmod.com/","jobTitle":"Security Researcher","description":"Abdul Rehman (TradMod) is a security researcher at GregoAI working on vulnerability research and exploit development with AI agents.","knowsAbout":["Vulnerability research","Exploit development","AI agents"],"email":"devabdee@gmail.com","worksFor":{"@type":"Organization","name":"GregoAI","url":"https://grego.ai/"},"sameAs":["https://www.linkedin.com/in/abdul-rehman-tradmod/","https://github.com/TradMod","https://t.me/tradmodsec","https://x.com/TheTradMod"]},"mainEntityOfPage":"https://thetradmod.com/writing/mev-bot-scam/","image":"https://thetradmod.com/writing/mev-bot-scam/card.png"}]}</script>
 <style>
 @font-face{
  font-family:"Google Sans Flex";font-weight:350 700;font-style:normal;font-display:swap;
@@ -143,6 +144,16 @@ dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
 @media(max-height:540px){.mast{position:relative}:root{scroll-padding-top:1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(min-width:861px){:root{scrollbar-gutter:stable both-edges}}
+.info-links{display:flex;align-items:center;gap:1rem;color:var(--meta);font-size:.875rem}
+.info-links a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none}
+.info-links [aria-current]{color:var(--ink)}
+@media(max-width:860px){.info-links{gap:.75rem}}
+@media(max-width:730px){
+ .site-footer .bar{display:grid;grid-template-columns:1fr auto;gap:0 .5rem;align-items:center}
+ #contacts{grid-column:1/-1}
+ .info-links{font-size:.825rem}
+}
+@media(max-width:370px){.site-footer .bar{grid-template-columns:1fr}.info-links{gap:1.2rem}}
 
 main{--article:var(--column)}
 #readingProgress{height:2px;position:fixed;z-index:5;top:var(--header);left:0;width:100%;transform:scaleX(0);transform-origin:left;background:var(--red)}
@@ -301,6 +312,7 @@ article:has(.original-post)+.story-end{margin-top:1.25rem}
  <nav class="story-end" aria-label="Article navigation"><a href="/writing/">Back to Writing</a><a href="#top">Back to top</a></nav></main>
 <footer class="site-footer"><div class="bar">
  <nav id="contacts" aria-label="Social profiles and email"><a title="devabdee@gmail.com" aria-label="Email · devabdee@gmail.com" href="mailto:devabdee@gmail.com">Email</a><a title="Abdul Rehman" aria-label="LinkedIn · Abdul Rehman" href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a title="TradMod" aria-label="GitHub · TradMod" href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub</a><a title="@tradmodsec" aria-label="Telegram · @tradmodsec" href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram</a><a title="@TheTradMod" aria-label="X · @TheTradMod" href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X</a></nav>
+ <nav class="info-links" aria-label="Site information"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>
  <small>© 2027 Abdul Rehman</small>
 </div></footer>
 <dialog id="detail-contact" aria-labelledby="detail-title-contact">

@@ -10,6 +10,12 @@ This website is where I [write](https://thetradmod.com/writing/) about anything 
 
 I’m a practicing Muslim, and I love God and my family. Outside work, I like MMA and boxing. These days, I’m learning to box, too.
 
+## Site information
+
+- [About](https://thetradmod.com/about)
+- [Contact](https://thetradmod.com/contact)
+- [Privacy](https://thetradmod.com/privacy)
+
 ## Connect
 
 - [Email · devabdee@gmail.com](mailto:devabdee@gmail.com)

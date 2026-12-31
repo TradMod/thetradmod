@@ -102,7 +102,7 @@ const writing=[
   title:'How I helped someone avoid an MEV bot scam',
   image:'/writing/mev-bot-scam/card.png', imageAlt:'How I helped someone avoid an MEV bot scam by Abdul Rehman',
   description:'How a fake Remix site and a YouTube trading bot nearly cost a reader his ETH, and what the contract’s withdrawal function actually did.',
-  date:'23 May 2025', slug:'mev-bot-scam', minutes:3, topic:'Scam prevention',
+  date:'23 May 2025', modified:'2027-01-01', slug:'mev-bot-scam', minutes:3, topic:'Scam prevention',
   excerpt:'A while ago, a guy named Lewis reached out to me and asked if I could build him an MEV trading bot. I was in the middle of an audit, so I turned him down.'
  }
 ];

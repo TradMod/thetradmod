@@ -26,3 +26,5 @@
  .salutation{display:block}
  #meaning::before{left:1.45rem}
 }
+#home .work-summary{margin-top:1.13em}
+#home .work-summary h2{display:inline;font:inherit;letter-spacing:inherit}

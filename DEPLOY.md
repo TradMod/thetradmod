@@ -1,45 +1,42 @@
 # TradMod · Publishing guide
 
-This export includes the source and site files from the approved version 16 of TradMod. The site uses plain HTML, CSS and JavaScript. A small Node.js script assembles the pages. No package install, database or environment variables are required.
+[thetradmod.com](https://thetradmod.com/) runs on Cloudflare Workers with Static Assets. GitHub pushes to `main` trigger the production build. The HTML, CSS, fonts and images are static. A small Worker handles HTTP content negotiation and missing pages. No database or application secrets are needed.
 
-## Current site
+## Build and test
 
-The live site uses GitHub and Cloudflare Workers Static Assets. Run `node generate.mjs` followed by `node check.mjs` from the repository root. Commit the source and regenerated `dist/` files together. The production branch deploys `dist/` automatically. The Pages instructions below apply to a fresh installation.
+Use Node.js 24 and run the following from the repository root.
 
-The generator creates the canonical HTML, metadata, XML sitemap, RSS feed, robots rules, HTTP headers and Markdown alternatives from the same page list. Use `discovery.mjs` for metadata and `markdown.mjs` for the plain-text templates. Give articles a plain-text description, a date such as `23 May 2025` and, optionally, an image path and imageAlt for a 1200 × 630 sharing card. Remove those image fields when copying an entry without its own card.
+```sh
+node generate.mjs
+node check.mjs
+npx wrangler dev --local
+```
 
-All public content can be read without JavaScript. Agents can follow the alternate Markdown links or read `/llms.txt`, `/llms-full.txt` or `/content.json`. The API catalog and OpenAPI document describe this read-only collection. On browsers supporting WebMCP, `search_tradmod` filters this collection locally, fetching it only when called.
+While the preview is running, use Python 3 and curl in another terminal.
 
-The site inlines its CSS and small scripts at build time. The preloaded font subset and resized logos under `dist/assets/v1/` are cached for a year. Give changed assets a new versioned URL and update the preload, CSS, logo references and cache rules together. The original font files and license are kept under `dist/fonts/`. The full-size article images are kept for zooming.
+```sh
+python3 verify_http.py http://127.0.0.1:8787
+```
 
-## 1. Put the files on GitHub
+Check the homepage greeting, Connect dialog, footer links, article images and mobile layout. After deployment, verify the live site against the same checkout.
 
-1. Open [New repository](https://github.com/new) under your account. Name it `thetradmod`, set visibility to **Private**, enable **Add README** and create the repository.
-2. Extract the ZIP. Open the folder that contains `generate.mjs`.
-3. On GitHub, choose **Add file**, then **Upload files**. Drag in everything inside the extracted folder, including the entire `dist` directory. Keep the directory structure intact.
-4. Commit to the default branch. Check that `generate.mjs`, `profile.mjs` and `dist/` are visible together at the top level of the repository.
+```sh
+python3 verify_http.py https://thetradmod.com
+```
 
-## 2. Deploy through Cloudflare Pages
+## Deployment
 
-Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com/) using the account that manages thetradmod.com. Open **Workers & Pages**, choose **Create application**, and follow the **Pages** link near the bottom. Import an existing Git repository, connect GitHub and select only the website repository.
+The production build runs `node generate.mjs` at the repository root. Keep the generated `wrangler.json`, `worker.mjs`, `paths.mjs` and `dist/` together. The deploy command is `npx wrangler deploy` with the repository configuration. Uploading only the static directory would omit Markdown negotiation and custom 404 responses.
 
-| Field | Value |
-| --- | --- |
-| Project name | `thetradmod` or another available name |
-| Production branch | `main` or the default branch where you committed the files |
-| Framework preset | None |
-| Build command | `node generate.mjs` |
-| Build output directory | `dist` |
-| Root directory | Leave blank |
-| Environment variables | Leave blank |
+The generator writes the list of canonical routes to `assets.run_worker_first`. On those URLs, clients can request `Accept: text/markdown` or `Accept: text/html`. Both responses vary on Accept. Existing static assets bypass the Worker. Cloudflare sends requests for missing files to the Worker for a 404 in the requested format.
 
-Select **Save and Deploy**. Open the generated `pages.dev` URL. Check the homepage, the AOA explanation, the article and its images, and the Connect dialog.
+## Search and agent resources
 
-## 3. Connect the domain
+Use `discovery.mjs` for metadata, the sitemap, RSS, robots rules and HTTP headers. Keep the `updated` map and each article’s optional `modified` date in YYYY-MM-DD format. Change a date when the corresponding page changes substantially. Articles default to their original publication date. A social sharing image should be 1200 × 630 pixels with an `imageAlt` description.
 
-Open the Pages project and choose **Custom domains**, then **Set up a custom domain**. Enter `thetradmod.com`. Review the proposed DNS change and confirm it. If the dashboard shows an existing website record, check what it serves before replacing it. Leave your mail records alone.
+The public pages work without JavaScript. `markdown.mjs` supplies the plain-text templates. Agents can read `/llms.txt`, `/llms-full.txt` or `/content.json`. The API catalog and OpenAPI description document this read-only collection. In browsers with WebMCP, `search_tradmod` fetches the index only when called and filters it locally.
 
-Wait for the domain to become active. Check [thetradmod.com](https://thetradmod.com/) and [the article](https://thetradmod.com/writing/mev-bot-scam/) over HTTPS. If you want `www.thetradmod.com` to work too, use the [Cloudflare www redirect guide](https://developers.cloudflare.com/pages/how-to/www-redirect/).
+CSS and small scripts are inlined during the build. The preloaded font subset and resized logos under `dist/assets/v1/` are cached for a year. Give changed assets a new versioned URL and update preload, CSS, logo references and cache rules together. The original font files and license are in `dist/fonts/`. Full-size article images remain available for zooming.
 
 ## Edit and publish
 
@@ -52,6 +49,7 @@ The website follows the GitHub production branch once connected. Changes to the 
 | Portfolio introduction | `portfolio.html` |
 | Featured project | `podship.html` |
 | Existing article | `mev-bot-scam.html` |
+| About, Contact and Privacy | `information.mjs` |
 | Page templates and navigation | `generate.mjs` |
 | Styles, JavaScript, fonts, images and icons | `dist/` |
 
@@ -61,18 +59,5 @@ Keep `dist/` in Git. It contains original assets as well as generated pages. Edi
 
 1. Create a branch for the article. Copy the format of `mev-bot-scam.html` into a new file at the repository root, for example `my-story.html`. Replace the content with your article. Keep the article body markup and omit the site header and footer.
 2. Put any images in `dist/writing/my-story/` and use paths like `/writing/my-story/image.webp` in the article.
-3. Add an entry at the start of the `writing` array in `profile.mjs`. Copy the current entry, set `slug` to `my-story` and update the title, date, minutes, topic and excerpt. The slug must match the HTML filename without the extension.
-4. Commit all files on the same branch, check the Cloudflare preview, then merge into the production branch. The post will appear at `/writing/my-story/`.
-
-For a local preview, open a terminal in the repository root with Node.js and Python 3 installed. Run these commands and open [localhost](http://127.0.0.1:8000/).
-
-```sh
-node generate.mjs
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
-```
-
-## Reference
-
-- [GitHub file uploads](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)
-- [Connect Git to Cloudflare Pages](https://developers.cloudflare.com/pages/get-started/git-integration/)
-- [Cloudflare Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+3. Add an entry at the start of the `writing` array in `profile.mjs`. Copy the current entry, set `slug` to `my-story` and update the title, date, minutes, topic, description and excerpt. Remove the previous post’s `modified`, `image` and `imageAlt` fields unless you supply new values. The slug must match the HTML filename without the extension.
+4. Update the Writing page date, rebuild, test and commit the source and generated files together. Check the preview before merging into production. The post will appear at `/writing/my-story/`.
