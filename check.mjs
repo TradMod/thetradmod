@@ -41,6 +41,11 @@ for(const {url,markdown,content} of pages){
   assert.match(html,/<html lang="en">/);
   assert.equal((html.match(/class="contact"/g)||[]).length,1,'Only the Connect button should open the dialog');
   assert.match(html,/<button class="contact" type="button" aria-controls="detail-contact"/);
+  const navigation = [...html.matchAll(/<nav class="(?:sections|info-links)"[^>]*>(.*?)<\/nav>/gs)]
+    .map(match=>match[1]).join('');
+  const selected = [...navigation.matchAll(/<a href="([^"]+)" aria-current="page"/g)];
+  assert.deepEqual(selected.map(m=>m[1]),[path.startsWith('/writing/')?'/writing/':path],path);
+  assert.match(html,/<nav id="contacts"[^>]*>.*?href="https:\/\/x\.com\/[^"]+"[^>]*>X<\/a>/);
   assert.ok(html.includes('rel="describedby" type="text/plain" href="/llms.txt"'));
   assert.ok(html.includes('property="og:url" content="'+url+'"'));
   for(const name of Object.keys(information)){
@@ -80,6 +85,16 @@ for(const {url,markdown,content} of pages){
     assert.match(html,/<meta name="keywords" content="Vulnerability research,/);
     assert.ok(html.includes('id="aoa"') && html.includes('id="detail-contact"'));
   }
+  if(path==='/portfolio/'){
+    const intro=html.match(/<div class="portfolio-intro">([\s\S]*?)<\/div>/)[1];
+    const paragraphs=[...intro.matchAll(/<p>(.*?)<\/p>/g)].map(m=>m[1].replace(/<[^>]+>/g,''));
+    assert.ok(paragraphs.length>=3 && paragraphs.every(p=>p.split(/\s+/).length<=32),
+      'Keep each Portfolio paragraph short enough for a phone');
+    for(const detail of ['100+ vulnerabilities','over $100M','1,550+ reports','155+ mediations']){
+      assert.ok(intro.includes('<strong>'+detail+'</strong>') && content.includes(detail),detail);
+    }
+    assert.match(intro,/<a href="\/projects\/#podship">PodShip<\/a>/);
+  }
   if(['/about','/contact','/privacy'].includes(path)){
     const article=html.match(/<article class="info">([\s\S]+?)<\/article>/)[1];
     const visible=article.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
@@ -106,6 +121,11 @@ for(const {url,markdown,content} of pages){
   assert.ok(existsSync('dist'+new URL(card).pathname),card);
 }
 const home=read('/index.html');
+const shared=read('/site.css');
+assert.match(shared,/#contacts a\{[^}]*min-height:44px/);
+assert.match(shared,/#contacts a\[href\^="https:\/\/x\.com\/"\]\{[^}]*min-width:44px/);
+assert.match(shared,/\.sections a\[aria-current\]::after,\.info-links a\[aria-current\]::after\{[^}]*background:var\(--red\)/);
+assert.match(shared,/@media\(prefers-reduced-motion:reduce\)/);
 assert.doesNotMatch(home,/<script src=|rel="stylesheet"|<img\b/);
 const font=home.match(/rel="preload" as="font"[^>]*href="([^"]+)"/)[1];
 const bytes=brotliCompressSync(home,{params:{[constants.BROTLI_PARAM_QUALITY]:5}}).length+

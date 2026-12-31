@@ -97,10 +97,17 @@ small,.meta{font:400 .82rem/1.6 var(--mono);color:var(--meta)}
 .sections{gap:clamp(1.25rem,2.1vw,1.75rem);color:var(--muted)}
 .sections a,.contact,#contacts a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .sections a[aria-current]{color:var(--ink);font-weight:530}
+.sections a[aria-current],.info-links a[aria-current]{position:relative}
+.sections a[aria-current]::after,.info-links a[aria-current]::after{
+ content:"";position:absolute;inset:auto 0 calc(50% - .96em);height:2px;
+ background:var(--red);border-radius:50%;transform:rotate(-1deg)
+}
 .sections a:hover{color:var(--active)}
 .contact{justify-self:end}
 .site-footer .bar,#contacts{display:flex;align-items:center;justify-content:space-between}
 #contacts{gap:0 1.65rem;font-size:.96rem;flex-wrap:wrap}
+/* Keep the short label aligned with its neighbours while widening its tap area. */
+#contacts a[href^="https://x.com/"]{min-width:44px;justify-content:center;margin-inline:-12px}
 .site-footer{flex:none;border-top:1px solid var(--line);padding:1.25rem 0 calc(1.25rem + env(safe-area-inset-bottom))}
 .site-footer small{font-family:inherit;font-size:.875rem}
 dialog{width:min(90vw,33rem);padding:clamp(1.4rem,3vw,2.25rem);background:#1c1b20;color:var(--ink);border:1px solid #eeeae036;max-height:85svh;box-shadow:0 22px 80px #0005}
@@ -138,7 +145,7 @@ dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:370px){
  :root{--width:92%}
  #contacts{gap:0 .4rem;font-size:.875rem}
- .sections{gap:.15rem;font-size:.8125rem}
+ .sections{gap:.15rem;font-size:clamp(.8125rem,3.9vw,.875rem)}
 }
 @media(max-height:540px){.mast{position:relative}:root{scroll-padding-top:1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -156,7 +163,8 @@ dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
 
 .portfolio .title{margin-bottom:clamp(2rem,4.6vh,3.2rem)}
 .portfolio-intro{margin-top:1.5rem}
-.portfolio-intro strong,#podship strong{font-weight:535;color:var(--ink)}
+.portfolio-intro strong{font-weight:570;color:var(--ink)}
+#podship strong{font-weight:535;color:var(--ink)}
 .portfolio-intro a{color:var(--ink)}
 .portfolio-intro a:hover{color:var(--active)}
 .portfolio-intro p{max-width:46rem;margin-top:1rem;text-wrap:pretty}
@@ -217,7 +225,7 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
 }
 @media(max-width:730px){
  .portfolio-intro{margin-top:1.15rem}
- .portfolio-intro p{margin-top:.75rem}
+ .portfolio-intro p{margin-top:.85rem;line-height:1.62}
  .role small{font-size:.875rem}
  .collection>header{padding:1.35rem 0 .5rem}
  .search input{width:8.25rem}
@@ -247,10 +255,10 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
  </div></header>
 <main id="main"><header class="title"><h1>Portfolio</h1>
   <div class="portfolio-intro">
-    <p>I’m an <strong>AI Security Researcher at GregoAI</strong> with <strong>over 5 years in development</strong> and <strong>4+ years in security research</strong>. I specialize in securing protocols and infrastructure with complex business logic.</p>
-    <p>As an independent researcher, I’ve found and reported <strong>100+ vulnerabilities</strong> across <strong>Solidity, Cairo, Rust and Golang</strong> codebases. Through solo and team audits, I’ve helped secure protocols holding <strong>more than $100M</strong>. I’ve also reported bugs in live protocols through Immunefi.</p>
-    <p>As a <strong>Security Triager at Immunefi</strong>, I triaged <strong>1,550+ vulnerability reports</strong> and handled <strong>155+ mediations</strong> between researchers and protocol teams.</p>
-    <p>Before moving into security, I <strong>led the team</strong> that built <a href="/projects/#podship">PodShip</a>, which won prizes at both the <strong>Chainlink</strong> and <strong>ETHGlobal</strong> hackathons.</p>
+    <p>I’m an <strong>AI Security Researcher at GregoAI</strong> with over 5 years in development and 4+ years in security research. I focus on complex business logic in protocols and infrastructure.</p>
+    <p>I’ve reported <strong>100+ vulnerabilities</strong> in Solidity, Cairo, Rust and Go. My solo and team audits covered protocols holding <strong>over $100M</strong>.</p>
+    <p>At Immunefi, I triaged <strong>1,550+ reports</strong> and handled <strong>155+ mediations</strong> between researchers and protocol teams.</p>
+    <p>Before moving into security, I led the <a href="/projects/#podship">PodShip</a> team to prizes at the Chainlink and ETHGlobal hackathons.</p>
   </div>
 </header>
 

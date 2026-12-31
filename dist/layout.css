@@ -1,6 +1,7 @@
 .portfolio .title{margin-bottom:clamp(2rem,4.6vh,3.2rem)}
 .portfolio-intro{margin-top:1.5rem}
-.portfolio-intro strong,#podship strong{font-weight:535;color:var(--ink)}
+.portfolio-intro strong{font-weight:570;color:var(--ink)}
+#podship strong{font-weight:535;color:var(--ink)}
 .portfolio-intro a{color:var(--ink)}
 .portfolio-intro a:hover{color:var(--active)}
 .portfolio-intro p{max-width:46rem;margin-top:1rem;text-wrap:pretty}
@@ -61,7 +62,7 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
 }
 @media(max-width:730px){
  .portfolio-intro{margin-top:1.15rem}
- .portfolio-intro p{margin-top:.75rem}
+ .portfolio-intro p{margin-top:.85rem;line-height:1.62}
  .role small{font-size:.875rem}
  .collection>header{padding:1.35rem 0 .5rem}
  .search input{width:8.25rem}

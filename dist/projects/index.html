@@ -97,10 +97,17 @@ small,.meta{font:400 .82rem/1.6 var(--mono);color:var(--meta)}
 .sections{gap:clamp(1.25rem,2.1vw,1.75rem);color:var(--muted)}
 .sections a,.contact,#contacts a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .sections a[aria-current]{color:var(--ink);font-weight:530}
+.sections a[aria-current],.info-links a[aria-current]{position:relative}
+.sections a[aria-current]::after,.info-links a[aria-current]::after{
+ content:"";position:absolute;inset:auto 0 calc(50% - .96em);height:2px;
+ background:var(--red);border-radius:50%;transform:rotate(-1deg)
+}
 .sections a:hover{color:var(--active)}
 .contact{justify-self:end}
 .site-footer .bar,#contacts{display:flex;align-items:center;justify-content:space-between}
 #contacts{gap:0 1.65rem;font-size:.96rem;flex-wrap:wrap}
+/* Keep the short label aligned with its neighbours while widening its tap area. */
+#contacts a[href^="https://x.com/"]{min-width:44px;justify-content:center;margin-inline:-12px}
 .site-footer{flex:none;border-top:1px solid var(--line);padding:1.25rem 0 calc(1.25rem + env(safe-area-inset-bottom))}
 .site-footer small{font-family:inherit;font-size:.875rem}
 dialog{width:min(90vw,33rem);padding:clamp(1.4rem,3vw,2.25rem);background:#1c1b20;color:var(--ink);border:1px solid #eeeae036;max-height:85svh;box-shadow:0 22px 80px #0005}
@@ -138,7 +145,7 @@ dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:370px){
  :root{--width:92%}
  #contacts{gap:0 .4rem;font-size:.875rem}
- .sections{gap:.15rem;font-size:.8125rem}
+ .sections{gap:.15rem;font-size:clamp(.8125rem,3.9vw,.875rem)}
 }
 @media(max-height:540px){.mast{position:relative}:root{scroll-padding-top:1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -156,7 +163,8 @@ dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
 
 .portfolio .title{margin-bottom:clamp(2rem,4.6vh,3.2rem)}
 .portfolio-intro{margin-top:1.5rem}
-.portfolio-intro strong,#podship strong{font-weight:535;color:var(--ink)}
+.portfolio-intro strong{font-weight:570;color:var(--ink)}
+#podship strong{font-weight:535;color:var(--ink)}
 .portfolio-intro a{color:var(--ink)}
 .portfolio-intro a:hover{color:var(--active)}
 .portfolio-intro p{max-width:46rem;margin-top:1rem;text-wrap:pretty}
@@ -217,7 +225,7 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
 }
 @media(max-width:730px){
  .portfolio-intro{margin-top:1.15rem}
- .portfolio-intro p{margin-top:.75rem}
+ .portfolio-intro p{margin-top:.85rem;line-height:1.62}
  .role small{font-size:.875rem}
  .collection>header{padding:1.35rem 0 .5rem}
  .search input{width:8.25rem}

@@ -2,13 +2,13 @@
 
 [Source](https://thetradmod.com/portfolio/)
 
-I’m an AI Security Researcher at GregoAI with over 5 years in development and 4+ years in security research. I specialize in securing protocols and infrastructure with complex business logic.
+I’m an AI Security Researcher at GregoAI with over 5 years in development and 4+ years in security research. I focus on complex business logic in protocols and infrastructure.
 
-As an independent researcher, I’ve found and reported 100+ vulnerabilities across Solidity, Cairo, Rust and Golang codebases. Through solo and team audits, I’ve helped secure protocols holding more than $100M. I’ve also reported bugs in live protocols through Immunefi.
+I’ve reported 100+ vulnerabilities in Solidity, Cairo, Rust and Go. My solo and team audits covered protocols holding over $100M.
 
-As a Security Triager at Immunefi, I triaged 1,550+ vulnerability reports and handled 155+ mediations between researchers and protocol teams.
+At Immunefi, I triaged 1,550+ reports and handled 155+ mediations between researchers and protocol teams.
 
-Before moving into security, I led the team that built [PodShip](https://thetradmod.com/projects/#podship), which won prizes at both the Chainlink and ETHGlobal hackathons.
+Before moving into security, I led the [PodShip](https://thetradmod.com/projects/#podship) team to prizes at the Chainlink and ETHGlobal hackathons.
 
 ## Experience
 
