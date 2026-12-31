@@ -23,6 +23,14 @@ for item in sitemap:
     date.fromisoformat(item.findtext(ns + "lastmod"))
 assert ElementTree.parse(root / "feed.xml").getroot().tag == "rss"
 
+# Cloudflare may append its Web Analytics module just before </body>.
+# Only allow a single instance in that position. Check every other byte.
+analytics = re.compile(
+    rb'<script type="module" src="https://static\.cloudflareinsights\.com/beacon\.min\.js/v[a-z0-9]+" '
+    rb'integrity="sha512-[a-zA-Z0-9+/=]+" data-cf-beacon=\'\{[^<>\n\']+\}\' '
+    rb'crossorigin="anonymous"></script>\n(?=</body></html>\s*\Z)'
+)
+
 
 def get(path, accept, head=False):
     with TemporaryDirectory() as folder:
@@ -63,7 +71,7 @@ def check_page(path, accept, expected, head=False):
         if not head:
             filename = urlsplit(path).path.lstrip("/")
             filename += "index.html" if path.split("?")[0].endswith("/") else ".html"
-            assert body == (root / filename).read_bytes(), (path, "HTML mismatch")
+            assert analytics.sub(b"", body, count=1) == (root / filename).read_bytes(), (path, "HTML mismatch")
     elif not head:
         assert body.strip() and body.decode().strip() == page["content"].strip(), (path, "Markdown mismatch")
 

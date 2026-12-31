@@ -70,7 +70,7 @@ for(const path of ['/missing','/writing/absent/','/missing.svg']){
     const body=await result.text();
     assert.ok(body.length>20);
     if(type==='text/markdown')assert.match(body,/\[.*?\]\(https:\/\/thetradmod\.com\/llms\.txt\)/);
-    else assert.match(body,/<h1>Page not found<\/h1>/);
+    else assert.match(body,/<body><main><h1>Page not found<\/h1>.*<\/body><\/html>$/);
     assert.equal(await (await get(path,type,'HEAD')).text(),'');
   }
 }

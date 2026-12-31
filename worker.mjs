@@ -6,11 +6,11 @@ const pages = new Set(config.assets.run_worker_first);
 const home = 'https://thetradmod.com';
 const missing = '# 404 — Page not found\n\nThe requested page does not exist. Browse the [site guide]('+
   home+'/llms.txt) or the [sitemap]('+home+'/sitemap.xml) to find a published page.\n';
-const missingHTML = '<!doctype html><html lang="en"><meta charset="utf-8">'+
+const missingHTML = '<!doctype html><html lang="en"><head><meta charset="utf-8">'+
   '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — TradMod</title>'+
   '<style>body{margin:15vh auto;padding:0 5%;max-width:48rem;background:#17161a;color:#eeeae0;font:1.1rem/1.6 system-ui}a{color:#ff916e}</style>'+
-  '<main><h1>Page not found</h1><p>This link doesn’t point to a published page. '+
-  '<a href="/">Return home</a> or <a href="/writing/">browse the writing archive</a>.</p></main></html>';
+  '</head><body><main><h1>Page not found</h1><p>This link doesn’t point to a published page. '+
+  '<a href="/">Return home</a> or <a href="/writing/">browse the writing archive</a>.</p></main></body></html>';
 
 // RFC 9110 §12.5.1. A specific exclusion takes precedence over a wildcard.
 // Among equal weights, prefer an explicit Markdown request. Browsers and

@@ -86,7 +86,7 @@ for(const {url,markdown,content} of pages){
     assert.ok(visible.length>=500,path+' is too short');
     assert.equal(page['@type'],{'/about':'AboutPage','/contact':'ContactPage','/privacy':'WebPage'}[path]);
     assert.ok(html.includes('href="'+path+'" aria-current="page"'));
-    if(path==='/privacy')assert.match(visible,/Cloudflare/);
+    if(path==='/privacy')assert.match(visible,/Cloudflare may also add a Web Analytics script/);
     if(path!=='/about')assert.match(article,/href="mailto:/);
     if(path==='/about')assert.match(visible,/GregoAI/);
   }

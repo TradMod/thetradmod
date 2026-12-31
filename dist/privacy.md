@@ -2,11 +2,13 @@
 
 [Source](https://thetradmod.com/privacy)
 
-You can read this site without signing in. The pages load their fonts and images from this domain. The site’s own code doesn’t set advertising cookies or load third-party analytics scripts.
+You can read this site without signing in. The pages load their fonts and images from this domain. I don’t use advertising cookies.
 
 ## Page requests
 
 Cloudflare delivers these pages. When your browser requests a file, Cloudflare can process your IP address, the requested URL and browser information to deliver the response and manage traffic. You can read more in [Cloudflare’s privacy policy](https://www.cloudflare.com/privacypolicy/).
+
+Cloudflare may also add a [Web Analytics](https://developers.cloudflare.com/web-analytics/) script to the page. It reports page views and performance measurements, such as how quickly the page loads, to Cloudflare.
 
 ## Search and sharing
 

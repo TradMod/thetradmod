@@ -31,9 +31,10 @@ export const information={
     type:'WebPage',
     title:'Privacy on thetradmod.com — TradMod',
     description:'What happens when you read a page, use the search tool, follow an external link or contact Abdul Rehman through this site.',
-    body:`<p>You can read this site without signing in. The pages load their fonts and images from this domain. The site’s own code doesn’t set advertising cookies or load third-party analytics scripts.</p>
+    body:`<p>You can read this site without signing in. The pages load their fonts and images from this domain. I don’t use advertising cookies.</p>
 <h2>Page requests</h2>
 <p>Cloudflare delivers these pages. When your browser requests a file, Cloudflare can process your IP address, the requested URL and browser information to deliver the response and manage traffic. You can read more in <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>.</p>
+<p>Cloudflare may also add a <a href="https://developers.cloudflare.com/web-analytics/">Web Analytics</a> script to the page. It reports page views and performance measurements, such as how quickly the page loads, to Cloudflare.</p>
 <h2>Search and sharing</h2>
 <p>The agent search tool downloads a public list of pages and filters it in your browser. The site doesn’t send the words you search for to a server. Your browser or AI assistant may handle your query under its own privacy settings. The copy buttons write to your clipboard only when you use them.</p>
 <h2>Links and email</h2>
