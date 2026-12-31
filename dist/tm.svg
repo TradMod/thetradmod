@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>TM.</title>
+  <style>@media (prefers-color-scheme: light) { .letters {fill:#17161a} .period {fill:#df481b} }</style>
+  <path class="letters" fill="#eeeae0" d="M0 14H24V22H16V50H8V22H0ZM26 50V14H34L41 29L48 14H56V50H48V31L43 42H39L34 31V50Z"/>
+  <circle class="period" fill="#ff764d" cx="60.5" cy="46.5" r="3.5"/>
+</svg>

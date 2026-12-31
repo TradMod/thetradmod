@@ -1,0 +1,50 @@
+<div class="prose">
+  <p>A while ago, a guy named Lewis reached out to me and asked if I could build him an MEV trading bot. I was in the middle of an audit, so I turned him down.</p>
+
+  <p>A few days later, Lewis came back with a bot he’d found on YouTube. He wanted to know if it was safe to run and where his ETH would go if he funded it. I agreed to take a quick look at the contract.</p>
+
+  <p>He sent me the code, the Remix IDE link and the YouTube video. I noticed two red flags right away.</p>
+  <p>The Remix IDE URL looked shady, and the site was clearly a clone. The YouTube video had only bot-generated comments, all praising the uploader. No real technical questions, no discussions about errors.</p>
+
+  <div class="messages">
+    <figure>
+    <a class="evidence" href="/writing/mev-bot-scam/question.webp"><img src="/writing/mev-bot-scam/question.webp" alt="Lewis explains that he copied the contract from a YouTuber and is unsure where his ETH will be sent." width="720" height="747" loading="lazy"></a>
+  </figure>
+    <figure>
+    <a class="evidence" href="/writing/mev-bot-scam/links.webp"><img src="/writing/mev-bot-scam/links.webp" alt="Lewis shares the code, a lookalike Remix address and the name of the YouTube channel." width="720" height="448" loading="lazy"></a>
+  </figure>
+  </div>
+
+  <p>At this point, I was pretty sure that it was a scam, but I decided to dig deeper to understand how it worked.</p>
+  <p>I watched the video, which instructed viewers to deploy a contract, fund it, and let the “bot” generate profits. Afterward, you were supposed to withdraw those profits using the withdrawal function.</p>
+
+  <p>The contract had over 1,000 lines of unnecessary code. It looked like it was interacting with Uniswap V3, scanning the mempool and filtering liquidity. None of it actually worked as advertised.</p>
+  <p>The answer to Lewis’s question was in the <code>withdrawal()</code> function.</p>
+
+  <figure class="excerpt">
+    <a class="evidence" href="/writing/mev-bot-scam/withdrawal.webp"><img src="/writing/mev-bot-scam/withdrawal.webp" alt="The withdrawal function sends the contract’s full balance to the address returned by the manager." width="1060" height="192" loading="lazy"></a>
+  </figure>
+
+  <p>Instead of paying Lewis his profits, the function would send the contract’s entire balance to the address returned by a hardcoded call to <code>manager.disconnectnodeRetriveProfits()</code>. That was the scammer’s address.</p>
+  <p>To confirm this, I deployed the contract off-chain in the real Remix IDE and called the withdrawal function. As expected, the entire test balance went straight to the scammer’s address.</p>
+  <p>I also did some quick on-chain analysis of the recipient address. Unfortunately, the transaction history showed that many users had already fallen for the trap.</p>
+
+  <p>Once I’d confirmed it was a scam, I messaged Lewis right away. I explained how it worked and advised him to stay away from it.</p>
+
+  <figure class="portrait">
+    <a class="evidence" href="/writing/mev-bot-scam/warning.webp"><img src="/writing/mev-bot-scam/warning.webp" alt="My message warning Lewis about the contract and pointing out the difference between the two Remix addresses." width="649" height="649" loading="lazy"></a>
+  </figure>
+  <figure>
+    <a class="evidence" href="/writing/mev-bot-scam/thank-you.webp"><img src="/writing/mev-bot-scam/thank-you.webp" alt="Lewis wrote, “Thank you for your time I really appreciate it you probably just saved me 2k.”" width="654" height="238" loading="lazy"></a>
+  </figure>
+  <figure>
+    <a class="evidence" href="/writing/mev-bot-scam/reply.webp"><img src="/writing/mev-bot-scam/reply.webp" alt="My reply to Lewis, “No problem mate. Happy to help you save some bucks :) Stay Safe!”" width="1120" height="290" loading="lazy"></a>
+  </figure>
+
+  <p>A few days after that, I stumbled upon a blog post by <a href="https://x.com/trust__90" target="_blank" rel="noopener noreferrer">@trust__90</a> about this same scam. It’s worth a read. He explains how the fake Remix site was used, tracks down the manager contract and goes into much more technical detail. <a href="https://t.co/BSa7hOaqgp" target="_blank" rel="noopener noreferrer">trust-security.xyz/post/beware-of</a></p>
+  <p>Trust’s post covers a different video and different contracts, but the scam is the same.</p>
+
+  <p>I strongly feel that as security researchers, it’s our responsibility to raise awareness about scams like these. Unfortunately, Web3 is full of scammers, and that makes it harder for newcomers to trust blockchain systems. Let’s keep exposing these scams and educating people about how they work so we can have blockchain adoption on a mass scale.</p>
+  <p>Thanks! Stay safe, guys :)</p>
+</div>
+<footer class="original-post"><a href="https://x.com/TheTradMod/status/1925686910594249177" target="_blank" rel="noopener noreferrer">Originally posted on X</a></footer>
