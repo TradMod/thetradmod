@@ -343,7 +343,9 @@ each('details',item=>item.addEventListener('toggle',()=>{
 
 // A read-only WebMCP tool. Search terms stay in the browser and the index
 // is fetched only when an agent actually invokes the tool.
-if(document.modelContext?.registerTool){
+// Older WebMCP clients expose the same method on navigator.
+const context=document.modelContext ?? navigator.modelContext;
+if(context?.registerTool){
  const tool={
   name:'search_tradmod',
   description:'Search Abdul Rehman’s public portfolio, projects, research and articles. Returns excerpts, source URLs and Markdown links. Omit query to list pages.',
@@ -370,7 +372,8 @@ if(document.modelContext?.registerTool){
    }
   }
  };
- Promise.resolve(document.modelContext.registerTool(tool)).catch(()=>{});
+ Promise.resolve().then(()=>context.registerTool(tool))
+  .catch(()=>console.warn('WebMCP unavailable. Public pages are listed at /llms.txt.'));
 }
 
 (() => {

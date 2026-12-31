@@ -60,11 +60,13 @@ const document={
   querySelector:s=>s==='#query'?null:{addEventListener(){}},querySelectorAll:()=>[],
   modelContext:{registerTool(t){tool=t}}
 };
-runInNewContext(read('/site.js'),{document,matchMedia:()=>({}),fetch:async path=>{
+const testBrowser={document,matchMedia:()=>({}),fetch:async path=>{
   requests++;
   assert.equal(path,'/content.json');
   return {ok:true,json:async()=>pages};
-}});
+}};
+runInNewContext(read('/site.js'),testBrowser);
+await Promise.resolve();
 assert.equal(requests,0);
 assert.equal(tool.annotations.readOnlyHint,true);
 assert.equal((await tool.execute({})).results.length,pages.length);
@@ -73,4 +75,10 @@ for(const {url,title} of pages){
   assert.ok(results.some(r=>r.url===url),url);
 }
 assert.equal((await tool.execute({query:'unmatched-term-91250'})).results.length,0);
+tool=undefined;
+const {modelContext,...legacyDocument}=document;
+runInNewContext(read('/site.js'),{...testBrowser,document:legacyDocument,navigator:{modelContext}});
+await Promise.resolve();
+assert.equal((await tool.execute({})).results.length,pages.length);
+runInNewContext(read('/site.js'),{...testBrowser,document:legacyDocument,navigator:{}});
 console.log(pages.length+' pages verified, '+bytes+' bytes for compressed home HTML plus font.');
