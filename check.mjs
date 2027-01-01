@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {brotliCompressSync,constants} from 'node:zlib';
 import {runInNewContext} from 'node:vm';
-import {writing,socials} from './profile.mjs';
+import {writing,socials,roles} from './profile.mjs';
+import {voices} from './voices.mjs';
+import {escape} from './discovery.mjs';
 import {fileFor} from './paths.mjs';
 import './worker.test.mjs';
 
@@ -127,7 +129,23 @@ for(const {url,markdown,content,title} of pages){
     assert.match(paragraphs[0],/^Five years into my career, every opportunity/);
     assert.match(paragraphs[1],/^I’m grateful for every one of them/);
     assert.ok(paragraphs.every(p=>p.split(/\s+/).length<=32),'Keep paragraphs short enough for a phone');
-    assert.ok(content.includes(paragraphs.join('\n\n')+'\n\n## Experience\n\n### [GregoAI]'));
+    assert.ok(content.includes(paragraphs.join('\n\n')+'\n\n## Journey\n\n### [GregoAI]'));
+    assert.ok(html.includes('href="#journey">Journey <small>'+roles.length+'</small>'));
+    assert.ok(html.includes('href="#voices">Voices from My Journey <small>'+voices.length+'</small>'));
+    assert.match(html,/<section id="journey"[\s\S]*?<h2 id="work">Journey<\/h2>[\s\S]*?<section id="voices"[\s\S]*?<h2 id="voices-heading">Voices from My Journey<\/h2>/);
+    const notes=[...html.matchAll(/<details class="voice">([\s\S]*?)<\/details>/g)].map(m=>m[1]);
+    assert.equal(notes.length,voices.length);
+    assert.deepEqual(voices.map(v=>v.name),['Travin Keith','Daniele Mariani','Ihtisham Ullah','Rudra Singh']);
+    for(const [i,{name,text,excerpt,date}] of voices.entries()){
+      assert.ok(text.includes(excerpt) && notes[i].includes(escape(excerpt)),name);
+      assert.ok(notes[i].includes('<strong>'+escape(name)+'</strong>'));
+      assert.ok(notes[i].includes('datetime="'+date+'"'));
+      const quote=notes[i].match(/<blockquote [^>]+>([\s\S]*?)<\/blockquote>/)[1];
+      const plain=quote.replaceAll('</strong>','\n').replaceAll('</p>\n<p>','\n\n').replace(/<[^>]+>/g,'');
+      assert.equal(plain,escape(text));
+      assert.ok(content.includes("### "+name+"\n") && content.includes(excerpt));
+    }
+    assert.doesNotMatch(html,/<script src=|rel="stylesheet"/);
     assert.doesNotMatch(intro,/100\+ vulnerabilities|\$100M|Immunefi|PodShip|<button/);
     assert.match(page.description,/Five years of Abdul Rehman’s work/);
   }

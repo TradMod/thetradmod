@@ -47,6 +47,8 @@ The website follows the GitHub production branch once connected. Changes to the 
 | Homepage letter and greeting | `bio.html` |
 | Social links, jobs, projects and the list of posts | `profile.mjs` |
 | Portfolio introduction | `portfolio.html` |
+| LinkedIn recommendations in display order | `voices.mjs` |
+| Portfolio navigation and recommendation styles | `dist/portfolio.css` |
 | Featured project | `podship.html` |
 | Existing article | `mev-bot-scam.html` |
 | Page templates and navigation | `generate.mjs` |

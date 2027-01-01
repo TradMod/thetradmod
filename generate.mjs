@@ -1,6 +1,7 @@
 // Run node generate.mjs to rebuild the static pages.
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
-import {dialogLinks,writing,publications,publicationRow,link,entries,builds,contacts,writingRow} from './profile.mjs';
+import {dialogLinks,writing,publications,publicationRow,link,entries,builds,contacts,writingRow,roles,linkedin} from './profile.mjs';
+import {voices,voiceDate} from './voices.mjs';
 import {metadata,publish,article,isoDate,escape} from './discovery.mjs';
 import {markdown} from './markdown.mjs';
 import {dirname} from 'node:path';
@@ -40,7 +41,7 @@ function output(route,current,body,source='',post=null){
 <style>
 ${read('dist/site.css')}
 ${read('dist/connect.css')}
-${read('dist/'+style+'.css')}
+${read('dist/'+style+'.css')}${current==='Portfolio'?read('dist/portfolio.css'):''}
 </style>
 </head>
 <body class="${reader?'reader':slug(current)}" id="top">
@@ -79,10 +80,41 @@ section('Research','Technical Research &amp; Contributions and vulnerability dis
  `<div id="publications">${publications.map(publicationRow).join('')}</div>`);
 section('Projects','I’m always building something. Here’s what I’ve shipped.','Selected projects','',
  `<div id="builds">${featured}${builds}</div>`,featured);
-output(page('Portfolio'),'Portfolio',portfolio+`
- <section class="collection jobs" aria-labelledby="work">
-  <header><h2 id="work">Experience</h2></header>
+function voiceRow({name,role,date,excerpt,text}){
+ const paragraphs=escape(text).split('\n\n').map(block=>{
+  const lines=block.split('\n');
+  const heading=lines.length>1?'<strong>'+lines.shift()+'</strong>':'';
+  return '<p>'+heading+lines.join('<br>')+'</p>';
+ }).join('\n');
+ return `<details class="voice">
+  <summary>
+   <span class="excerpt">${escape(excerpt)}</span>
+   <strong>${escape(name)}</strong>
+   <time datetime="${date}">${voiceDate(date)}</time>
+   <span class="position">${escape(role)}</span>
+   <span class="toggle"><span>Read in full</span><span>Show less</span><span class="expand" aria-hidden="true"></span></span>
+  </summary>
+  <blockquote cite="${linkedin}">${paragraphs}</blockquote>
+ </details>`;
+}
+output(page('Portfolio'),'Portfolio',`<header class="title">
+  <div class="portfolio-heading">
+   <h1>Portfolio</h1>
+   <nav class="jumps" aria-label="On this page">
+    <a href="#journey">Journey <small>${roles.length}</small></a>
+    <a href="#voices">Voices from My Journey <small>${voices.length}</small></a>
+   </nav>
+  </div>
+  <div class="portfolio-intro">${portfolio}</div>
+ </header>
+ <section id="journey" class="collection jobs" aria-labelledby="work">
+  <header><h2 id="work">Journey</h2></header>
   <ol id="experience">${entries}</ol>
+ </section>
+ <section id="voices" class="collection" aria-labelledby="voices-heading">
+  <header><h2 id="voices-heading">Voices from My Journey</h2>${link(linkedin,'LinkedIn')}</header>
+  ${voices.map(voiceRow).join('\n')}
+  <a class="back" href="#journey">Back to Journey</a>
  </section>`,portfolio);
 
 for(const post of writing){

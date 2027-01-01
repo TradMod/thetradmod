@@ -120,4 +120,4 @@ function writingRow({title,slug,date,minutes,topic,excerpt}){
  return '<a class="entry" href="/writing/'+slug+'/"><small><time datetime="'+published+'">'+date+'</time><br><span><b>'+topic+' · </b>'+minutes+' min read</span></small>'+
   '<div><h3>'+title+'</h3><p>'+excerpt+'</p></div></a>'
 }
-export {socials,projects,roles,writing,publications,publicationRow,link,entries,builds,contacts,writingRow};
+export {li as linkedin,socials,projects,roles,writing,publications,publicationRow,link,entries,builds,contacts,writingRow};

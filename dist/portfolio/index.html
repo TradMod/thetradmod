@@ -245,6 +245,60 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
 @media(max-width:395px){
  .collection>header{gap:.5rem}
 }
+.portfolio-heading,.jumps,.jumps a{display:flex;align-items:center;flex-wrap:wrap}
+.portfolio-heading{justify-content:space-between;gap:.75rem 1.5rem}
+.jumps{column-gap:clamp(1rem,5vw,2.25rem)}
+.jumps a{gap:.45rem;min-height:44px;position:relative;text-decoration:none;color:var(--muted)}
+.jumps a:hover{color:var(--active)}
+.portfolio:not(:has(#voices:target)) .jumps a:first-child,
+.portfolio:has(#voices:target) .jumps a:last-child{color:var(--ink);font-weight:500;--accent:var(--red)}
+.jumps a::after{content:"";position:absolute;inset:auto 0 .3rem;height:2px;background:var(--accent,transparent)}
+.jumps small{color:var(--accent,var(--meta))}
+#voices{border-top:0}
+#voices header{flex-wrap:wrap;padding-top:2.6rem;padding-bottom:.55rem}
+#voices header a,.back{display:inline-flex;align-items:center;min-height:44px}
+.voice{--indent:3.8rem;border-bottom:1px solid var(--line)}
+.voice summary{
+ display:grid;position:relative;list-style:none;cursor:pointer;align-items:center;
+ grid-template-columns:auto 1fr auto;gap:.22rem .75rem;
+ padding:1.55rem 0 1.55rem var(--indent)
+}
+.voice summary::before{content:"“";position:absolute;top:1.25rem;left:.35rem;color:var(--red);font:500 3.8rem/1 "Google Sans Flex",sans-serif}
+.excerpt{grid-column:1/-1;max-width:43rem;font-size:1.18rem;line-height:1.55;margin-bottom:.72rem;text-wrap:pretty}
+.voice strong{font-weight:570}
+.voice time,.position,.toggle{color:var(--meta);font-size:.93rem}
+.voice time{font-size:.87rem}
+.voice time::before{content:"·";margin-right:.75rem}
+.position{grid-column:1/3}
+.toggle{grid-column:3;grid-row:2/4;display:flex;align-items:center;gap:.75rem;color:var(--muted)}
+.toggle .expand{color:var(--red)}
+summary:hover .toggle{color:var(--active)}
+.voice:not([open]) .toggle span:nth-child(2),.voice[open] .toggle span:first-child,.voice[open] .excerpt{display:none}
+.voice[open] .toggle{grid-row:1/3}
+.voice[open] summary{padding-bottom:.85rem;margin-bottom:.55rem}
+.voice blockquote{margin:0 0 1.6rem var(--indent);max-width:43rem;line-height:1.68}
+.voice p+p{margin-top:1em}
+.voice p strong{display:block}
+.back{font-size:.94rem;margin-top:1.2rem;color:var(--muted)}
+@media(max-width:730px){
+ .portfolio-heading{display:block}
+ .jumps{margin-top:.55rem;font-size:clamp(.875rem,4vw,.96rem);column-gap:clamp(1rem,7vw,2.2rem)}
+ .portfolio-intro{margin-top:.92rem}
+ #voices header{gap:.25rem .6rem;padding-top:1.7rem;padding-bottom:.25rem}
+ #voices h2{font-size:clamp(1.18rem,6vw,1.5rem)}
+ #voices header a{font-size:.875rem}
+ .voice{--indent:1.85rem}
+ .voice summary{grid-template-columns:1fr auto;padding-block:1.35rem;gap:.25rem .5rem}
+ .voice summary::before{font-size:2.5rem;top:1.2rem;left:0}
+ .excerpt{font-size:1.03rem;margin-bottom:.65rem}
+ .voice summary strong{font-size:.96rem}
+ .voice time,.position,.toggle{font-size:.87rem}
+ .voice:not([open]) time,.voice time::before{display:none}
+ .toggle,.voice[open] .toggle{grid-area:auto/2;gap:.32rem}
+ .voice time,.position{grid-row:3;grid-column:1/-1}
+ .voice[open] .position{grid-row:2}
+ .voice blockquote{margin-left:0}
+}
 
 </style>
 </head>
@@ -256,16 +310,72 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
   <button class="contact" type="button" aria-controls="detail-contact" aria-haspopup="dialog">Connect</button>
  </div></header>
 <main id="main"><header class="title">
-  <h1>Portfolio</h1>
-  <div class="portfolio-intro">
-    <p>Five years into my career, every opportunity I’ve had, big or small, has taught me something. I wouldn’t be who I am today without these experiences.</p>
-    <p>I’m grateful for every one of them, and especially for the people who believed in me, took a chance on me and helped me grow along the way.</p>
+  <div class="portfolio-heading">
+   <h1>Portfolio</h1>
+   <nav class="jumps" aria-label="On this page">
+    <a href="#journey">Journey <small>7</small></a>
+    <a href="#voices">Voices from My Journey <small>4</small></a>
+   </nav>
   </div>
-</header>
-
- <section class="collection jobs" aria-labelledby="work">
-  <header><h2 id="work">Experience</h2></header>
+  <div class="portfolio-intro"><p>Five years into my career, every opportunity I’ve had, big or small, has taught me something. I wouldn’t be who I am today without these experiences.</p>
+<p>I’m grateful for every one of them, and especially for the people who believed in me, took a chance on me and helped me grow along the way.</p>
+</div>
+ </header>
+ <section id="journey" class="collection jobs" aria-labelledby="work">
+  <header><h2 id="work">Journey</h2></header>
   <ol id="experience"><li><details><summary><span aria-hidden="true" class="orgMark"><img src="/assets/v1/gregoai.webp" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="role"><strong><a href="https://grego.ai/" target="_blank" rel="noopener noreferrer">GregoAI</a></strong><span>Security Researcher & Exploit Developer</span><small>Aug 2026 – Present · Full-time</small></span><span class="expand" aria-hidden="true"></span></summary><div class="roleInfo"><ul><li>I review vulnerability reports from our AI agent and assess the technical evidence behind each finding.</li><li>I use those reviews to improve the agent’s research workflow.</li><li>My research covers software vulnerabilities, reverse engineering, binary exploitation and exploit development.</li></ul></div></details></li><li><details><summary><span aria-hidden="true" class="orgMark"><img src="/assets/v1/immunefi.webp" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="role"><strong><a href="https://immunefi.com/" target="_blank" rel="noopener noreferrer">Immunefi</a></strong><span>Security Researcher & Triager</span><small>Sep 2025 – May 2026 · Full-time</small></span><span class="expand" aria-hidden="true"></span></summary><div class="roleInfo"><ul><li>Triaged <strong>1,550+ reports</strong> across smart contracts and blockchains. I checked submissions for technical accuracy, filtered spam and ruled out false positives.</li><li>Handled <strong>155+ mediations</strong> between researchers and protocol teams. I assessed exploitability and impact to inform payout decisions and walked teams through findings and potential fixes on calls.</li><li>Served as lead triager and judge for the VeChain and Firedancer audit competitions. I set standards for escalating findings, assigning severity and meeting response deadlines.</li><li>Worked on <strong>10+ security reviews</strong>. At TermMax, I led ongoing security reviews of pull requests for a protocol with over $95M in total value locked.</li><li>Helped improve how the team ran proofs of concept, ranked researchers and tracked responsibility for reports throughout triage.</li></ul></div></details></li><li><details><summary><span aria-hidden="true" class="orgMark"><img src="/assets/v1/blockapex.webp" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="role"><strong><a href="https://blockapex.io/" target="_blank" rel="noopener noreferrer">BlockApex</a></strong><span>Security Researcher</span><small>2025 · Contract</small></span><span class="expand" aria-hidden="true"></span></summary><div class="roleInfo"><ul><li>Reviewed cross-chain bridges and governance for Aragon and LightLink, including the Toucan project.</li><li>Assessed Meta Pool’s stablecoin, staking contracts and collateralized debt vaults.</li><li>Combined static analysis with runtime testing and wrote reports outlining the findings and recommended fixes for developers.</li></ul></div></details></li><li><details><summary><span aria-hidden="true" class="orgMark"><img src="/assets/v1/codespect.webp" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="role"><strong><a href="https://www.codespect.net/" target="_blank" rel="noopener noreferrer">CODESPECT</a></strong><span>Cairo Security Researcher</span><small>2024 – 2025 · Contract</small></span><span class="expand" aria-hidden="true"></span></summary><div class="roleInfo"><ul><li>Worked on collaborative Cairo audits for protocols on Starknet, alongside Solidity audits on EVM chains.</li><li>Reviewed correctness, efficiency and security of order matching and settlement at <strong>RemusDEX</strong>, a Starknet order book exchange with over $5M in daily trading volume.</li><li>Audited the Solidity contracts that manage token vesting and distribution for TokenTable.</li></ul></div></details></li><li><details><summary><span aria-hidden="true" class="orgMark"><img src="/assets/v1/0xequity.webp" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="role"><strong><a href="https://app.0xequity.com/" target="_blank" rel="noopener noreferrer">0xEquity</a></strong><span>Security Engineer & Internal Auditor</span><small>2024 · Part-time</small></span><span class="expand" aria-hidden="true"></span></summary><div class="roleInfo"><ul><li>Audited the marketplace and passkey wallet, reviewing business logic, upgrade mechanisms and the assumptions behind the protocol.</li><li>Reviewed contracts for maintainability, gas efficiency and security as the team prepared for external audits.</li><li>Gave developers ongoing feedback so they could address issues during development.</li></ul></div></details></li><li><details><summary><span aria-hidden="true" class="orgMark independent">TM<span>.</span></span><span class="role"><strong><a href="https://github.com/TradMod/Security-Audits" target="_blank" rel="noopener noreferrer">Independent</a></strong><span>Security Researcher</span><small>2023 – 2025</small></span><span class="expand" aria-hidden="true"></span></summary><div class="roleInfo"><ul><li><strong>IDriss</strong> · Audited tipping and payment contracts used by over 50,000 people and processing thousands of dollars in transactions.</li><li><strong>Possum Labs</strong> · Expanded test coverage with Foundry and identified critical issues in a DeFi protocol with over $500K in total value locked.</li><li><strong>0xEquity</strong> · Audited marketplace contracts with $30K in total value locked.</li><li>Responsibly disclosed three vulnerabilities in live protocols through Immunefi, covering Lido, WardenSwap and Hourglass.</li><li>Finished in the top ten in <strong>five audit contests</strong> and reported 25+ high- and medium-severity issues across staking, bridges, decentralized exchanges and vaults.</li></ul></div></details></li><li><details><summary><span aria-hidden="true" class="orgMark buildLogo"><img src="/assets/v1/buildmydapp.webp" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="role"><strong><a href="https://www.linkedin.com/company/build-my-dapp/" target="_blank" rel="noopener noreferrer">BuildMyDapp</a></strong><span>Blockchain Developer Intern</span><small>2022 · Full-time</small></span><span class="expand" aria-hidden="true"></span></summary><div class="roleInfo"><ul><li>Built and tested smart contracts with guidance from developers and mentors.</li><li>Worked in a shared codebase and learned how the team used version control, coordinated changes and communicated throughout development.</li></ul></div></details></li></ol>
+ </section>
+ <section id="voices" class="collection" aria-labelledby="voices-heading">
+  <header><h2 id="voices-heading">Voices from My Journey</h2><a href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn</a></header>
+  <details class="voice">
+  <summary>
+   <span class="excerpt">His initiative to learn more was also very much appreciated as it improved efficiency over time.</span>
+   <strong>Travin Keith</strong>
+   <time datetime="2026-07-13">July 13, 2026</time>
+   <span class="position">Entrepreneur, Consultant, and Advisor</span>
+   <span class="toggle"><span>Read in full</span><span>Show less</span><span class="expand" aria-hidden="true"></span></span>
+  </summary>
+  <blockquote cite="https://www.linkedin.com/in/abdul-rehman-tradmod/"><p>During my time advising and working with the mediation team, which handled disputes between security researchers and clients of Immunefi, I had worked significantly with Abdul who provided technical consultation expertise. I was always impressed with his dedication to detail and work ethic with regards to providing me with the information I needed in order to be able to give the mediation team the necessary advice to take cases, especially the most difficult ones, forward. His initiative to learn more was also very much appreciated as it improved efficiency over time.</p></blockquote>
+ </details>
+<details class="voice">
+  <summary>
+   <span class="excerpt">I'd confidently work with Abdul again and recommend him to any team looking for a sharp, dependable, and proactive security professional.</span>
+   <strong>Daniele Mariani</strong>
+   <time datetime="2026-07-05">July 5, 2026</time>
+   <span class="position">Lead Technical Project Manager at Immunefi</span>
+   <span class="toggle"><span>Read in full</span><span>Show less</span><span class="expand" aria-hidden="true"></span></span>
+  </summary>
+  <blockquote cite="https://www.linkedin.com/in/abdul-rehman-tradmod/"><p>I had the pleasure of working with Abdul during his time at Immunefi where we collaborated closely on security code reviews.</p>
+<p><strong>Technical Proficiency</strong>Abdul's work as a security reviewer was thorough and high quality. He delivered well-structured reports with clear findings and recommendations, even when dealing with extended code bases and dependencies, he went beyond the obvious to surface meaningful security insights.</p>
+<p><strong>Teamwork &amp; Collaboration</strong>Abdul was genuinely easy to work with. He communicated proactively, looped in the right people at the right time, and never left you guessing on status. When a security request came in on a weekend, he flagged his availability upfront and followed through the next day, a small thing, but it speaks to his reliability.</p>
+<p><strong>Ownership &amp; Initiative</strong>What stood out most was Abdul's ownership mentality. He didn't just execute tasks, he thought ahead, flagged edge cases, and proposed process improvements unprompted. He was a great partner for iterating on new ideas and finding better ways to do things.</p>
+<p>I'd confidently work with Abdul again and recommend him to any team looking for a sharp, dependable, and proactive security professional.</p></blockquote>
+ </details>
+<details class="voice">
+  <summary>
+   <span class="excerpt">Working with Abdul Rehman for the past three years has been really inspiring, insightful and amazing.</span>
+   <strong>Ihtisham Ullah</strong>
+   <time datetime="2026-06-30">June 30, 2026</time>
+   <span class="position">Blockchain Security Triager at Pashov Audit Group</span>
+   <span class="toggle"><span>Read in full</span><span>Show less</span><span class="expand" aria-hidden="true"></span></span>
+  </summary>
+  <blockquote cite="https://www.linkedin.com/in/abdul-rehman-tradmod/"><p>Working with Abdul Rehman for the past three years has been really inspiring, insightful and amazing.</p>
+<p>Learned so many things while collaborating with you him various projects either it's hackathon or any audit engagement.</p>
+<p>Wishing you all the best for your next journey and I believe you will excel at new things you are doing.</p>
+<p>Best of Luck Ser!</p>
+<p>Kind Regards.</p></blockquote>
+ </details>
+<details class="voice">
+  <summary>
+   <span class="excerpt">I highly recommend Abdul as he is one of the most technically skilled people I've worked with in smart contract security.</span>
+   <strong>Rudra Singh</strong>
+   <time datetime="2026-06-28">June 28, 2026</time>
+   <span class="position">Previously Security Engineer @ Immunefi</span>
+   <span class="toggle"><span>Read in full</span><span>Show less</span><span class="expand" aria-hidden="true"></span></span>
+  </summary>
+  <blockquote cite="https://www.linkedin.com/in/abdul-rehman-tradmod/"><p>I had the opportunity to work with Abdul on some of the most challenging security reports on Immunefi, where he led the technical assessments that resulted in multiple four-figure payouts. I highly recommend Abdul as he is one of the most technically skilled people I've worked with in smart contract security.</p></blockquote>
+ </details>
+  <a class="back" href="#journey">Back to Journey</a>
  </section></main>
 <footer class="site-footer"><div class="bar">
  <nav id="contacts" aria-label="Social profiles and email"><a title="abdee@thetradmod.com" aria-label="Email · abdee@thetradmod.com" href="mailto:abdee@thetradmod.com">Email</a><a title="Abdul Rehman" aria-label="LinkedIn · Abdul Rehman" href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a title="TradMod" aria-label="GitHub · TradMod" href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub</a><a title="@tradmodsec" aria-label="Telegram · @tradmodsec" href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram</a><a title="@TheTradMod" aria-label="X · @TheTradMod" href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X</a></nav>

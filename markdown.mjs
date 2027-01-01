@@ -1,5 +1,6 @@
 import {absolute,article} from './discovery.mjs';
 import {roles,writing,publications,socials,projects} from './profile.mjs';
+import {voices,voiceDate} from './voices.mjs';
 
 // Convert the small set of tags used in the site's hand-written prose fragments.
 // Navigation, search controls, copy buttons and dialogs are excluded by design.
@@ -40,9 +41,12 @@ export function markdown(route,section,source,post){
   }else if(section==='Projects'){
     body=[prose(source).replace(/^### /,'## '),...projects.map(([name,desc,url])=>'## '+link(name,url)+'\n\n'+desc)];
   }else if(section==='Portfolio'){
-    body=[prose(source.replace(/<h1>.*?<\/h1>/,'')), '## Experience',
+    body=[prose(source), '## Journey',
       ...roles.map(r=>'### '+link(r.org,r.site)+' — '+r.title+'\n\n'+r.dates+(r.kind?' · '+r.kind:'')+
-        '\n\n'+r.points.map(text=>'- '+prose(text)).join('\n'))];
+        '\n\n'+r.points.map(text=>'- '+prose(text)).join('\n')),
+      '## Voices from My Journey',
+      ...voices.map(v=>'### '+v.name+'\n\n'+v.role+' · LinkedIn · '+voiceDate(v.date)+'\n\n'+
+        v.text.split('\n').map(line=>line?'> '+line:'>').join('\n'))];
   }else throw new Error('Missing Markdown template for '+section);
   return [heading,sourceLink,...body].join('\n\n');
 }
