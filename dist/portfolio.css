@@ -1,12 +1,11 @@
 .portfolio-heading,.jumps,.jumps a{display:flex;align-items:center;flex-wrap:wrap}
 .portfolio-heading{justify-content:space-between;gap:.75rem 1.5rem}
 .jumps{column-gap:clamp(1rem,5vw,2.25rem)}
-.jumps a{gap:.45rem;min-height:44px;position:relative;text-decoration:none;color:var(--muted)}
+.jumps a{min-height:44px;position:relative;text-decoration:none;color:var(--muted)}
 .jumps a:hover{color:var(--active)}
 .portfolio:not(:has(#voices:target)) .jumps a:first-child,
 .portfolio:has(#voices:target) .jumps a:last-child{color:var(--ink);font-weight:500;--accent:var(--red)}
 .jumps a::after{content:"";position:absolute;inset:auto 0 .3rem;height:2px;background:var(--accent,transparent)}
-.jumps small{color:var(--accent,var(--meta))}
 #voices{border-top:0}
 #voices header{flex-wrap:wrap;padding-top:2.6rem;padding-bottom:.55rem}
 #voices header a,.back{display:inline-flex;align-items:center;min-height:44px}

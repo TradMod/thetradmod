@@ -53,6 +53,7 @@ for(const {url,markdown,content,title} of pages){
   assert.match(html,/<html lang="en">/);
   const mast=html.match(/<header class="mast">([\s\S]*?)<\/header>/)[1];
   const footer=html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)[1];
+  assert.ok(footer.includes('<small>© <span id="copyright-year">'+new Date().getFullYear()+'</span> Abdul Rehman</small>'));
   assert.match(mast,/<button class="contact" type="button" aria-controls="detail-contact" aria-haspopup="dialog">Connect<\/button>/);
   assert.doesNotMatch(html,retired);
   assert.doesNotMatch(html,/@gmail\.com|Connect with me|portfolio-title/i);
@@ -130,8 +131,9 @@ for(const {url,markdown,content,title} of pages){
     assert.match(paragraphs[1],/^I’m grateful for every one of them/);
     assert.ok(paragraphs.every(p=>p.split(/\s+/).length<=32),'Keep paragraphs short enough for a phone');
     assert.ok(content.includes(paragraphs.join('\n\n')+'\n\n## Journey\n\n### [GregoAI]'));
-    assert.ok(html.includes('href="#journey">Journey <small>'+roles.length+'</small>'));
-    assert.ok(html.includes('href="#voices">Voices from My Journey <small>'+voices.length+'</small>'));
+    const jumps=html.match(/<nav class="jumps"[^>]*>([\s\S]*?)<\/nav>/)[1];
+    assert.match(jumps,/^\s*<a href="#journey">Journey<\/a>\s*<a href="#voices">Voices from My Journey<\/a>\s*$/);
+    assert.equal(html.match(/<ol id="experience">([\s\S]*?)<\/ol>/)[1].split('<li><details>').length-1,roles.length);
     assert.match(html,/<section id="journey"[\s\S]*?<h2 id="work">Journey<\/h2>[\s\S]*?<section id="voices"[\s\S]*?<h2 id="voices-heading">Voices from My Journey<\/h2>/);
     const notes=[...html.matchAll(/<details class="voice">([\s\S]*?)<\/details>/g)].map(m=>m[1]);
     assert.equal(notes.length,voices.length);
@@ -192,6 +194,15 @@ const font=home.match(/rel="preload" as="font"[^>]*href="([^"]+)"/)[1];
 const bytes=brotliCompressSync(home,{params:{[constants.BROTLI_PARAM_QUALITY]:5}}).length+
   readFileSync('dist'+font).length;
 assert.ok(bytes<33*1024,'Review homepage weight: '+bytes+' bytes');
+
+// A cached build should show the visitor's year, even after New Year's Day.
+const yearNode={};
+runInNewContext(read('/site.js'),{
+  Date:class {getFullYear(){return 2035}},
+  document:{querySelector:s=>s==='#copyright-year'?yearNode:null,querySelectorAll:()=>[]},
+  navigator:{},matchMedia:()=>({})
+});
+assert.equal(String(yearNode.textContent),'2035');
 
 // Exercise the registered tool with the same data served to agent clients.
 let tool,requests=0;

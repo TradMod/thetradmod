@@ -1,4 +1,5 @@
 const $=s=>document.querySelector(s);
+$('#copyright-year').textContent=new Date().getFullYear();
 const each=(s,fn)=>document.querySelectorAll(s).forEach(fn);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const query=$('#query');

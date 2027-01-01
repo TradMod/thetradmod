@@ -1,6 +1,6 @@
 // Run node generate.mjs to rebuild the static pages.
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
-import {dialogLinks,writing,publications,publicationRow,link,entries,builds,contacts,writingRow,roles,linkedin} from './profile.mjs';
+import {dialogLinks,writing,publications,publicationRow,link,entries,builds,contacts,writingRow,linkedin} from './profile.mjs';
 import {voices,voiceDate} from './voices.mjs';
 import {metadata,publish,article,isoDate,escape} from './discovery.mjs';
 import {markdown} from './markdown.mjs';
@@ -49,7 +49,7 @@ ${header(current)}
 <main id="main">${body}</main>
 <footer class="site-footer"><div class="bar">
  <nav id="contacts" aria-label="Social profiles and email">${contacts}</nav>
- <small>© 2027 Abdul Rehman</small>
+ <small>© <span id="copyright-year">${new Date().getFullYear()}</span> Abdul Rehman</small>
 </div></footer>
 ${contactDialog}
 <script>
@@ -101,8 +101,8 @@ output(page('Portfolio'),'Portfolio',`<header class="title">
   <div class="portfolio-heading">
    <h1>Portfolio</h1>
    <nav class="jumps" aria-label="On this page">
-    <a href="#journey">Journey <small>${roles.length}</small></a>
-    <a href="#voices">Voices from My Journey <small>${voices.length}</small></a>
+    <a href="#journey">Journey</a>
+    <a href="#voices">Voices from My Journey</a>
    </nav>
   </div>
   <div class="portfolio-intro">${portfolio}</div>

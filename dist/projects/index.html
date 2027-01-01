@@ -275,7 +275,7 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
 <article class="entry"><h3><a href="https://github.com/TradMod/Wisehat" target="_blank" rel="noopener noreferrer">WiseHat</a></h3><div><p>Summarizes a bug bounty program’s rules so researchers can check the scope, rewards and reporting requirements at a glance.</p></div></article><article class="entry"><h3><a href="https://github.com/TradMod/WagmiPakistan" target="_blank" rel="noopener noreferrer">WAGMI Pakistan</a></h3><div><p>An NFT fundraiser I built in September 2022 for people affected by the floods in Pakistan.</p></div></article><article class="entry"><h3><a href="https://github.com/TradMod/Simon-Game" target="_blank" rel="noopener noreferrer">Simon Game</a></h3><div><p>A browser memory game. Watch the sequence, then play it back as it grows one step at a time.</p></div></article></div></section></main>
 <footer class="site-footer"><div class="bar">
  <nav id="contacts" aria-label="Social profiles and email"><a title="abdee@thetradmod.com" aria-label="Email · abdee@thetradmod.com" href="mailto:abdee@thetradmod.com">Email</a><a title="Abdul Rehman" aria-label="LinkedIn · Abdul Rehman" href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a title="TradMod" aria-label="GitHub · TradMod" href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub</a><a title="@tradmodsec" aria-label="Telegram · @tradmodsec" href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram</a><a title="@TheTradMod" aria-label="X · @TheTradMod" href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X</a></nav>
- <small>© 2027 Abdul Rehman</small>
+ <small>© <span id="copyright-year">2027</span> Abdul Rehman</small>
 </div></footer>
 <dialog id="detail-contact" aria-labelledby="detail-title-contact" aria-describedby="contact-note">
  <header><span>Abdul Rehman</span><form method="dialog"><button autofocus>Close</button></form></header>
@@ -285,6 +285,7 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
 </dialog>
 <script>
 const $=s=>document.querySelector(s);
+$('#copyright-year').textContent=new Date().getFullYear();
 const each=(s,fn)=>document.querySelectorAll(s).forEach(fn);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const query=$('#query');

@@ -262,7 +262,7 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
   <div id="publications"><article class="entry"><small><strong>B612 Security</strong><br>Checklist author</small><div><h3><a href="https://github.com/windhustler/Interoperability-Protocol-Security-Checklist/blob/main/audit-checklists/Across.md" target="_blank" rel="noopener noreferrer">AcrossV3 Security Integration Guide</a></h3><p>Part of the Interoperability Protocol Security Checklist.</p></div></article></div></section></main>
 <footer class="site-footer"><div class="bar">
  <nav id="contacts" aria-label="Social profiles and email"><a title="abdee@thetradmod.com" aria-label="Email · abdee@thetradmod.com" href="mailto:abdee@thetradmod.com">Email</a><a title="Abdul Rehman" aria-label="LinkedIn · Abdul Rehman" href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a title="TradMod" aria-label="GitHub · TradMod" href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub</a><a title="@tradmodsec" aria-label="Telegram · @tradmodsec" href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram</a><a title="@TheTradMod" aria-label="X · @TheTradMod" href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X</a></nav>
- <small>© 2027 Abdul Rehman</small>
+ <small>© <span id="copyright-year">2027</span> Abdul Rehman</small>
 </div></footer>
 <dialog id="detail-contact" aria-labelledby="detail-title-contact" aria-describedby="contact-note">
  <header><span>Abdul Rehman</span><form method="dialog"><button autofocus>Close</button></form></header>
@@ -272,6 +272,7 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
 </dialog>
 <script>
 const $=s=>document.querySelector(s);
+$('#copyright-year').textContent=new Date().getFullYear();
 const each=(s,fn)=>document.querySelectorAll(s).forEach(fn);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const query=$('#query');

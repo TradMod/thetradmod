@@ -248,12 +248,11 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
 .portfolio-heading,.jumps,.jumps a{display:flex;align-items:center;flex-wrap:wrap}
 .portfolio-heading{justify-content:space-between;gap:.75rem 1.5rem}
 .jumps{column-gap:clamp(1rem,5vw,2.25rem)}
-.jumps a{gap:.45rem;min-height:44px;position:relative;text-decoration:none;color:var(--muted)}
+.jumps a{min-height:44px;position:relative;text-decoration:none;color:var(--muted)}
 .jumps a:hover{color:var(--active)}
 .portfolio:not(:has(#voices:target)) .jumps a:first-child,
 .portfolio:has(#voices:target) .jumps a:last-child{color:var(--ink);font-weight:500;--accent:var(--red)}
 .jumps a::after{content:"";position:absolute;inset:auto 0 .3rem;height:2px;background:var(--accent,transparent)}
-.jumps small{color:var(--accent,var(--meta))}
 #voices{border-top:0}
 #voices header{flex-wrap:wrap;padding-top:2.6rem;padding-bottom:.55rem}
 #voices header a,.back{display:inline-flex;align-items:center;min-height:44px}
@@ -313,8 +312,8 @@ summary:hover .toggle{color:var(--active)}
   <div class="portfolio-heading">
    <h1>Portfolio</h1>
    <nav class="jumps" aria-label="On this page">
-    <a href="#journey">Journey <small>7</small></a>
-    <a href="#voices">Voices from My Journey <small>4</small></a>
+    <a href="#journey">Journey</a>
+    <a href="#voices">Voices from My Journey</a>
    </nav>
   </div>
   <div class="portfolio-intro"><p>Five years into my career, every opportunity I’ve had, big or small, has taught me something. I wouldn’t be who I am today without these experiences.</p>
@@ -379,7 +378,7 @@ summary:hover .toggle{color:var(--active)}
  </section></main>
 <footer class="site-footer"><div class="bar">
  <nav id="contacts" aria-label="Social profiles and email"><a title="abdee@thetradmod.com" aria-label="Email · abdee@thetradmod.com" href="mailto:abdee@thetradmod.com">Email</a><a title="Abdul Rehman" aria-label="LinkedIn · Abdul Rehman" href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a title="TradMod" aria-label="GitHub · TradMod" href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub</a><a title="@tradmodsec" aria-label="Telegram · @tradmodsec" href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram</a><a title="@TheTradMod" aria-label="X · @TheTradMod" href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X</a></nav>
- <small>© 2027 Abdul Rehman</small>
+ <small>© <span id="copyright-year">2027</span> Abdul Rehman</small>
 </div></footer>
 <dialog id="detail-contact" aria-labelledby="detail-title-contact" aria-describedby="contact-note">
  <header><span>Abdul Rehman</span><form method="dialog"><button autofocus>Close</button></form></header>
@@ -389,6 +388,7 @@ summary:hover .toggle{color:var(--active)}
 </dialog>
 <script>
 const $=s=>document.querySelector(s);
+$('#copyright-year').textContent=new Date().getFullYear();
 const each=(s,fn)=>document.querySelectorAll(s).forEach(fn);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const query=$('#query');
