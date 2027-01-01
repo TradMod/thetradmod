@@ -25,7 +25,7 @@ const site = {'@type':'WebSite','@id':absolute('/#website'),url:absolute('/'),na
 
 const sections = {
   Home: ['Abdul Rehman (TradMod) — Vulnerability Research',
-    person.description],
+    'Abdul Rehman (TradMod) is a security researcher at GregoAI and a former indie developer. He works on vulnerability research and exploit development with AI agents.'],
   Writing: ['Writing by Abdul Rehman — TradMod',
     'Read Abdul Rehman’s articles and personal stories about security research, Web3 scams and the lessons he learns along the way.'],
   Research: ['Security Research & Contributions — TradMod',
@@ -33,7 +33,7 @@ const sections = {
   Projects: ['Software & Blockchain Projects — TradMod',
     'Explore PodShip, WiseHat, WAGMI Pakistan and Simon Game, with source code and links to Abdul Rehman’s hackathon projects.'],
   Portfolio: ['Abdul Rehman’s Security Portfolio — TradMod',
-    'Abdul Rehman’s work at GregoAI and Immunefi, independent audits, smart contract security reviews, bug reports and hackathon awards.']
+    'Five years of Abdul Rehman’s work in software development and security research, including his roles at GregoAI and Immunefi and his independent audits.']
 };
 // Dates track published changes to the pages, never the time a build runs.
 const updated={
@@ -151,7 +151,7 @@ export function publish(){
     '- [Portfolio]('+absolute('/portfolio/index.md')+'): Check roles, dates, audit work and experience at Immunefi.\n'+
     '- [Research]('+absolute('/research/index.md')+'): Find the AcrossV3 Security Integration Guide and its B612 Security credit.\n'+
     '- [Projects]('+absolute('/projects/index.md')+'): Locate the PodShip repository and hackathon entries.\n'+
-    '- [Home]('+absolute('/index.md')+'): Find the public email address and social profiles under Connect with me.',
+    '- [Home]('+absolute('/index.md')+'): Find Abdul Rehman’s background, public email address and social profiles.',
     '## Pages',links(sections),'## Articles',links(posts),
     '## Search',
     'In a WebMCP browser, call `search_tradmod` with `{"query":"PodShip"}`. Otherwise GET the JSON index and filter locally. The index is public and read-only.',

@@ -1,7 +1,14 @@
-.portfolio-title{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
-.contact{min-height:44px;font-size:1rem}
-#detail-contact button{min-height:44px}
-dialog h2{margin:1.8rem 0 1.35rem;font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:360;line-height:1.12;letter-spacing:-.022em}
+#detail-contact{overscroll-behavior:contain}
+#detail-contact button{min-height:44px;min-width:44px}
+#detail-title-contact{margin-top:1.5rem;font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:360;line-height:1.12;letter-spacing:-.022em}
+#contact-note{margin:.45rem 0 1.35rem;font-size:1rem;color:var(--muted)}
 .list a{display:flex;justify-content:space-between;align-items:center;gap:.35rem 1rem;flex-wrap:wrap;font-size:1.08rem;text-decoration:none;font-weight:540;border-top:1px solid var(--line);padding:.85em 0}
 .list small{font:400 .95rem/1.5 "Google Sans Flex",system-ui,sans-serif;overflow-wrap:anywhere}
 .list a:hover small{color:inherit}
+@media(max-width:430px),(max-height:680px){
+ #detail-contact{padding:.8rem 1rem}
+ #detail-title-contact{margin-top:.5rem}
+ #contact-note{margin-bottom:1rem}
+ .list a{font-size:1rem;padding:.75rem 0;gap:.2rem .6rem}
+ .list small{font-size:.9rem}
+}

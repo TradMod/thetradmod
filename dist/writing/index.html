@@ -95,7 +95,7 @@ small,.meta{font:400 .82rem/1.6 var(--mono);color:var(--meta)}
  --gutter:clamp(1.25rem,2.2vw,2.5rem);
  display:flex;align-items:center;height:var(--header);width:auto;
  /* Align Home with the reading column whenever the logo fits beside it. */
- margin-inline:max(var(--start),calc(var(--gutter) + 8.5rem)) 0
+ margin-inline:max(var(--start),calc(var(--gutter) + 8.5rem)) var(--gutter)
 }
 .brand{position:absolute;left:var(--gutter);display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:1.44rem;font-weight:570;line-height:1.25;letter-spacing:-.045em;white-space:nowrap}
 .brand span,.stop{color:var(--red)}
@@ -107,9 +107,9 @@ small,.meta{font:400 .82rem/1.6 var(--mono);color:var(--meta)}
  background:var(--red);border-radius:50%;transform:rotate(-1deg)
 }
 .sections a:hover{color:var(--active)}
+.contact{margin-inline-start:auto;min-height:44px;font-size:1rem}
 .site-footer .bar,#contacts{display:flex;align-items:center;justify-content:space-between}
 #contacts{gap:0 1.55rem;font-size:.96rem;flex-wrap:wrap}
-#connect-label{font-size:1rem;font-weight:520}
 /* Keep the short label aligned with its neighbours while widening its tap area. */
 #contacts a[href^="https://x.com/"]{min-width:44px;justify-content:center;margin-inline:-12px}
 .site-footer{flex:none;border-top:1px solid var(--line);padding:1.25rem 0 calc(1.25rem + env(safe-area-inset-bottom))}
@@ -129,11 +129,11 @@ dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
 }
 @media(max-width:730px){
  :root{--header:6rem}
- .mast .bar{margin-inline:var(--start) auto;width:var(--page-width);flex-direction:column;align-items:start;justify-content:space-evenly}
- .sections{width:100%;justify-content:space-between;gap:.4rem;font-size:clamp(.875rem,3.8vw,1rem)}
- .brand{position:static;font-size:1.36rem}
+ .mast .bar{margin-inline:var(--start) auto;width:var(--page-width);display:grid;grid-template-columns:1fr auto;align-content:space-evenly}
+ .sections{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:.4rem;font-size:clamp(.875rem,3.8vw,1rem)}
+ .brand{position:static;justify-self:start;font-size:1.36rem}
+ .contact{grid-area:1/2;font-size:.95rem}
  .site-footer .bar{flex-direction:column;align-items:start;gap:.4rem}
- #connect-label{flex-basis:100%}
  #contacts{width:100%;gap:0 .65rem;font-size:.95rem}
  main{padding-block:2.9rem 4rem}
  .title p,.intro{font-size:1.055rem;margin-top:1.1rem}
@@ -150,12 +150,24 @@ dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(min-width:861px){:root{scrollbar-gutter:stable both-edges}}
 
+#detail-contact{overscroll-behavior:contain}
+#detail-contact button{min-height:44px;min-width:44px}
+#detail-title-contact{margin-top:1.5rem;font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:360;line-height:1.12;letter-spacing:-.022em}
+#contact-note{margin:.45rem 0 1.35rem;font-size:1rem;color:var(--muted)}
+.list a{display:flex;justify-content:space-between;align-items:center;gap:.35rem 1rem;flex-wrap:wrap;font-size:1.08rem;text-decoration:none;font-weight:540;border-top:1px solid var(--line);padding:.85em 0}
+.list small{font:400 .95rem/1.5 "Google Sans Flex",system-ui,sans-serif;overflow-wrap:anywhere}
+.list a:hover small{color:inherit}
+@media(max-width:430px),(max-height:680px){
+ #detail-contact{padding:.8rem 1rem}
+ #detail-title-contact{margin-top:.5rem}
+ #contact-note{margin-bottom:1rem}
+ .list a{font-size:1rem;padding:.75rem 0;gap:.2rem .6rem}
+ .list small{font-size:.9rem}
+}
+
 .portfolio .title{margin-bottom:clamp(2rem,4.6vh,3.2rem)}
 .portfolio-intro{margin-top:1.5rem}
-.portfolio-intro strong{font-weight:570;color:var(--ink)}
 #podship strong{font-weight:535;color:var(--ink)}
-.portfolio-intro a{color:var(--ink)}
-.portfolio-intro a:hover{color:var(--active)}
 .portfolio-intro p{max-width:46rem;margin-top:1rem;text-wrap:pretty}
 .collection{border-top:1px solid var(--line)}
 .collection>header{display:flex;gap:1.5rem;justify-content:space-between;align-items:center;padding:1.85rem 0 .9rem}
@@ -241,6 +253,7 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
  <header class="mast"><div class="bar">
   <a href="/" class="brand" aria-label="TradMod home">TradMod<span>.</span></a>
   <nav class="sections" aria-label="Main"><a href="/">Home</a><a href="/writing/" aria-current="page">Writing</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/portfolio/">Portfolio</a></nav>
+  <button class="contact" type="button" aria-controls="detail-contact" aria-haspopup="dialog">Connect</button>
  </div></header>
 <main id="main"><header class="title">
   <h1>Writing</h1><p>Thoughts, ideas and stories I find worth sharing.</p></header>
@@ -248,10 +261,15 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
   <header><h2 id="subhead">Posts</h2></header>
   <div id="archive"><a class="entry" href="/writing/mev-bot-scam/"><small><time datetime="2025-05-23">23 May 2025</time><br><span><b>Scam prevention · </b>3 min read</span></small><div><h3>How I helped someone avoid an MEV bot scam</h3><p>A while ago, a guy named Lewis reached out to me and asked if I could build him an MEV trading bot. I was in the middle of an audit, so I turned him down.</p></div></a></div></section></main>
 <footer class="site-footer"><div class="bar">
- <nav id="contacts" aria-labelledby="connect-label"><span id="connect-label">Connect with me</span><a title="abdee@thetradmod.com" aria-label="Email · abdee@thetradmod.com" href="mailto:abdee@thetradmod.com">Email</a><a title="Abdul Rehman" aria-label="LinkedIn · Abdul Rehman" href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a title="TradMod" aria-label="GitHub · TradMod" href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub</a><a title="@tradmodsec" aria-label="Telegram · @tradmodsec" href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram</a><a title="@TheTradMod" aria-label="X · @TheTradMod" href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X</a></nav>
+ <nav id="contacts" aria-label="Social profiles and email"><a title="abdee@thetradmod.com" aria-label="Email · abdee@thetradmod.com" href="mailto:abdee@thetradmod.com">Email</a><a title="Abdul Rehman" aria-label="LinkedIn · Abdul Rehman" href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a title="TradMod" aria-label="GitHub · TradMod" href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub</a><a title="@tradmodsec" aria-label="Telegram · @tradmodsec" href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram</a><a title="@TheTradMod" aria-label="X · @TheTradMod" href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X</a></nav>
  <small>© 2027 Abdul Rehman</small>
 </div></footer>
-
+<dialog id="detail-contact" aria-labelledby="detail-title-contact" aria-describedby="contact-note">
+ <header><span>Abdul Rehman</span><form method="dialog"><button autofocus>Close</button></form></header>
+ <h2 id="detail-title-contact">Connect</h2>
+ <p id="contact-note">feel free to reach out to me :)</p>
+ <div class="list"><a href="mailto:abdee@thetradmod.com">Email<small>abdee@thetradmod.com</small></a><a href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn<small>Abdul Rehman</small></a><a href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub<small>TradMod</small></a><a href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram<small>@tradmodsec</small></a><a href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X<small>@TheTradMod</small></a><a href="https://www.instagram.com/thetradmod/" target="_blank" rel="noopener noreferrer">Instagram<small>@thetradmod</small></a></div>
+</dialog>
 <script>
 const $=s=>document.querySelector(s);
 const each=(s,fn)=>document.querySelectorAll(s).forEach(fn);
@@ -309,6 +327,17 @@ if(context?.registerTool){
  Promise.resolve().then(()=>context.registerTool(tool))
   .catch(()=>console.warn('WebMCP unavailable. Public pages are listed at /llms.txt.'));
 }
+
+const contact=$('#detail-contact');
+$('.contact').addEventListener('click',()=>{
+ contact.showModal();
+ contact.scrollTop=0;
+});
+contact.addEventListener('click',e=>{
+ if(e.target!==contact)return;
+ const r=contact.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)contact.close();
+});
 
 </script>
 </body></html>

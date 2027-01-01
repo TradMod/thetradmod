@@ -33,6 +33,7 @@ assert.equal(full.trim(),pages.map(p=>p.content).join('\n\n---\n\n'));
 const retired=/\/(?:about|contact|privacy)(?:\b|\.)/;
 for(const data of [sitemap,index,full,headers,JSON.stringify(config),read('/content.json')]){
   assert.doesNotMatch(data,retired);
+  assert.doesNotMatch(data,/instagram\.com|Connect with me|feel free to reach out to me/i);
   assert.doesNotMatch(data,/@gmail\.com/i);
 }
 assert.ok(Buffer.byteLength(sitemap)<50*1024*1024);
@@ -50,21 +51,23 @@ for(const {url,markdown,content} of pages){
   assert.match(html,/<html lang="en">/);
   const mast=html.match(/<header class="mast">([\s\S]*?)<\/header>/)[1];
   const footer=html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)[1];
-  assert.doesNotMatch(mast,/Connect|contact/);
+  assert.match(mast,/<button class="contact" type="button" aria-controls="detail-contact" aria-haspopup="dialog">Connect<\/button>/);
   assert.doesNotMatch(html,retired);
-  assert.doesNotMatch(html,/@gmail\.com/i);
+  assert.doesNotMatch(html,/@gmail\.com|Connect with me|portfolio-title/i);
   assert.ok(html.includes('"email":"'+email+'"'));
-  assert.match(footer,/<span id="connect-label">Connect with me<\/span><a /);
+  assert.match(footer,/<nav id="contacts" aria-label="Social profiles and email"><a /);
   assert.deepEqual([...footer.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),socials.map(s=>s[2]));
-  const portfolio=path==='/portfolio/';
   for(const selector of ['class="contact"','id="detail-contact"','contact.showModal()']){
-    assert.equal(html.split(selector).length-1,Number(portfolio),selector+' '+path);
+    assert.equal(html.split(selector).length-1,1,selector+' '+path);
   }
-  if(portfolio){
-    assert.match(html,/<div class="portfolio-title">\s*<h1>Portfolio<\/h1>\s*<button class="contact" type="button" aria-controls="detail-contact"/);
-    const panel=html.match(/<dialog id="detail-contact"([\s\S]*?)<\/dialog>/)[1];
-    for(const [,handle,href] of socials)assert.ok(panel.includes(handle) && panel.includes('href="'+href+'"'));
-  }
+  const panel=html.match(/<dialog id="detail-contact"[\s\S]*?<\/dialog>/)[0];
+  assert.match(panel,/aria-describedby="contact-note"/);
+  assert.ok(panel.includes('<p id="contact-note">feel free to reach out to me :)</p>'));
+  const instagram='https://www.instagram.com/thetradmod/';
+  assert.ok(panel.includes('>Instagram<small>@thetradmod</small>'));
+  assert.deepEqual([...panel.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),[...socials.map(s=>s[2]),instagram]);
+  for(const [,handle] of socials)assert.ok(panel.includes('<small>'+handle+'</small>'));
+  assert.doesNotMatch(html.replace(panel,''),/instagram\.com|contact-note">feel free/i);
   const navigation=mast.match(/<nav class="sections"[^>]*>(.*?)<\/nav>/s)[1];
   assert.deepEqual([...navigation.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['/','/writing/','/research/','/projects/','/portfolio/']);
   const selected = [...navigation.matchAll(/<a href="([^"]+)" aria-current="page"/g)];
@@ -104,17 +107,26 @@ for(const {url,markdown,content} of pages){
     assert.match(html,/<title>[^<]*TradMod[^<]*Vulnerability Research<\/title>/);
     assert.match(html,/<h2>.*vulnerability research.*<\/h2>/);
     assert.match(html,/<meta name="keywords" content="Vulnerability research,/);
-    assert.ok(html.includes('id="aoa"') && content.includes('## Connect with me') && content.includes('mailto:'+email));
+    assert.ok(html.includes('id="aoa"') && content.includes('## Social profiles and email') && content.includes('mailto:'+email));
+    assert.match(page.description,/GregoAI and a former indie developer/);
+    assert.ok(content.includes('[GregoAI](https://grego.ai/), working on vulnerability research'));
+    assert.ok(content.includes('[write](https://thetradmod.com/writing/)') && content.includes('[research](https://thetradmod.com/research/)'));
+    for(const text of ['You might know me as TradMod','Since 2023, I’ve found numerous bugs and helped protect more than $100 million in funds',
+      'indie software developer and led my team to two hackathon wins','including my thoughts, ideas and stories',
+      'Other than that, I’m a practicing Muslim','I’m always trying to learn and improve.']){
+      assert.ok(main.includes(text.toLowerCase()) && content.includes(text),text);
+    }
   }
   if(path==='/portfolio/'){
     const intro=html.match(/<div class="portfolio-intro">([\s\S]*?)<\/div>/)[1];
-    const paragraphs=[...intro.matchAll(/<p>(.*?)<\/p>/g)].map(m=>m[1].replace(/<[^>]+>/g,''));
-    assert.ok(paragraphs.length>=3 && paragraphs.every(p=>p.split(/\s+/).length<=32),
-      'Keep each Portfolio paragraph short enough for a phone');
-    for(const detail of ['100+ vulnerabilities','over $100M','1,550+ reports','155+ mediations']){
-      assert.ok(intro.includes('<strong>'+detail+'</strong>') && content.includes(detail),detail);
-    }
-    assert.match(intro,/<a href="\/projects\/#podship">PodShip<\/a>/);
+    const paragraphs=[...intro.matchAll(/<p>(.*?)<\/p>/g)].map(m=>m[1]);
+    assert.equal(paragraphs.length,2);
+    assert.match(paragraphs[0],/^Five years into my career, every opportunity/);
+    assert.match(paragraphs[1],/^I’m grateful for every one of them/);
+    assert.ok(paragraphs.every(p=>p.split(/\s+/).length<=32),'Keep paragraphs short enough for a phone');
+    assert.ok(content.includes(paragraphs.join('\n\n')+'\n\n## Experience\n\n### [GregoAI]'));
+    assert.doesNotMatch(intro,/100\+ vulnerabilities|\$100M|Immunefi|PodShip|<button/);
+    assert.match(page.description,/Five years of Abdul Rehman’s work/);
   }
   if(path==='/research/'){
     assert.match(html,/<small><strong>B612 Security<\/strong><br>Checklist author<\/small>/);
@@ -147,7 +159,9 @@ const shared=read('/site.css');
 assert.match(shared,/\.brand\{position:absolute;left:var\(--gutter\)/);
 assert.match(shared,/\.mast \.bar\{[^}]*margin-inline:max\(var\(--start\)/);
 assert.match(shared,/@media\(max-width:730px\)[\s\S]*?\.brand\{position:static/);
-assert.match(read('/connect.css'),/\.portfolio-title\{display:flex;align-items:center;justify-content:space-between/);
+assert.match(shared,/\.contact\{margin-inline-start:auto;min-height:44px/);
+assert.match(shared,/@media\(max-width:730px\)[\s\S]*?\.contact\{[^}]*grid-area:1\/2/);
+assert.match(shared,/\.sections\{grid-row:2;grid-column:1\/-1/);
 assert.match(shared,/#contacts a\{[^}]*min-height:44px/);
 assert.match(shared,/#contacts a\[href\^="https:\/\/x\.com\/"\]\{[^}]*min-width:44px/);
 assert.match(shared,/\.sections a\[aria-current\]::after\{[^}]*background:var\(--red\)/);

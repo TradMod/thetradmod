@@ -18,7 +18,7 @@ While the preview is running, use Python 3 and curl in another terminal.
 python3 verify_http.py http://127.0.0.1:8787
 ```
 
-Check the homepage greeting, Portfolio Connect dialog, footer links, article images and mobile layout. After deployment, verify the live site against the same checkout.
+Check the homepage greeting, the header’s Connect dialog on each page, footer links, article images and mobile layout. Instagram appears only in the dialog. After deployment, verify the live site against the same checkout.
 
 ```sh
 python3 verify_http.py https://thetradmod.com

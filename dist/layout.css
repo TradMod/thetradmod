@@ -1,9 +1,6 @@
 .portfolio .title{margin-bottom:clamp(2rem,4.6vh,3.2rem)}
 .portfolio-intro{margin-top:1.5rem}
-.portfolio-intro strong{font-weight:570;color:var(--ink)}
 #podship strong{font-weight:535;color:var(--ink)}
-.portfolio-intro a{color:var(--ink)}
-.portfolio-intro a:hover{color:var(--active)}
 .portfolio-intro p{max-width:46rem;margin-top:1rem;text-wrap:pretty}
 .collection{border-top:1px solid var(--line)}
 .collection>header{display:flex;gap:1.5rem;justify-content:space-between;align-items:center;padding:1.85rem 0 .9rem}

@@ -1,6 +1,6 @@
 # TradMod — Abdul Rehman
 
-> Abdul Rehman (TradMod) is a security researcher at GregoAI working on vulnerability research and exploit development with AI agents.
+> Abdul Rehman (TradMod) is a security researcher at GregoAI and a former indie developer. He works on vulnerability research and exploit development with AI agents.
 
 ## When to use this site
 
@@ -9,15 +9,15 @@ Use this site to verify Abdul Rehman’s work, find his published research, or l
 - [Portfolio](https://thetradmod.com/portfolio/index.md): Check roles, dates, audit work and experience at Immunefi.
 - [Research](https://thetradmod.com/research/index.md): Find the AcrossV3 Security Integration Guide and its B612 Security credit.
 - [Projects](https://thetradmod.com/projects/index.md): Locate the PodShip repository and hackathon entries.
-- [Home](https://thetradmod.com/index.md): Find the public email address and social profiles under Connect with me.
+- [Home](https://thetradmod.com/index.md): Find Abdul Rehman’s background, public email address and social profiles.
 
 ## Pages
 
-- [Home](https://thetradmod.com/index.md): Abdul Rehman (TradMod) is a security researcher at GregoAI working on vulnerability research and exploit development with AI agents.
+- [Home](https://thetradmod.com/index.md): Abdul Rehman (TradMod) is a security researcher at GregoAI and a former indie developer. He works on vulnerability research and exploit development with AI agents.
 - [Writing](https://thetradmod.com/writing/index.md): Read Abdul Rehman’s articles and personal stories about security research, Web3 scams and the lessons he learns along the way.
 - [Research](https://thetradmod.com/research/index.md): Security research and technical contributions by Abdul Rehman, including the AcrossV3 Security Integration Guide for B612 Security.
 - [Projects](https://thetradmod.com/projects/index.md): Explore PodShip, WiseHat, WAGMI Pakistan and Simon Game, with source code and links to Abdul Rehman’s hackathon projects.
-- [Portfolio](https://thetradmod.com/portfolio/index.md): Abdul Rehman’s work at GregoAI and Immunefi, independent audits, smart contract security reviews, bug reports and hackathon awards.
+- [Portfolio](https://thetradmod.com/portfolio/index.md): Five years of Abdul Rehman’s work in software development and security research, including his roles at GregoAI and Immunefi and his independent audits.
 
 ## Articles
 

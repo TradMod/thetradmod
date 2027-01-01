@@ -32,7 +32,7 @@ export function markdown(route,section,source,post){
     body=['By '+link('Abdul Rehman (TradMod)','/')+' · '+post.date+' · '+post.topic,prose(source)];
   }else if(section==='Home'){
     body=[prose(source.replace(/^[\s\S]*?<\/div>/,'').replace(/<\/?h2>/g,'')),
-      '## Connect with me',socials.map(([name,handle,url])=>'- '+link(name+' · '+handle,url)).join('\n')];
+      '## Social profiles and email',socials.map(([name,handle,url])=>'- '+link(name+' · '+handle,url)).join('\n')];
   }else if(section==='Writing'){
     body=writing.map(p=>'## '+link(p.title,article(p))+'\n\n'+p.date+' · '+p.topic+'\n\n'+p.excerpt);
   }else if(section==='Research'){

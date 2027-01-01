@@ -9,6 +9,8 @@ const socials=[
  ['Telegram','@tradmodsec',telegram],
  ['X','@TheTradMod',x]
 ];
+// Keep Instagram exclusive to the dialog, outside the footer and public indexes.
+export const dialogLinks=[...socials,['Instagram','@thetradmod','https://www.instagram.com/thetradmod/']];
 const contacts=socials.map(([label,handle,href])=>
  link(href,label).replace('<a ','<a title="'+handle+'" aria-label="'+label+' · '+handle+'" ')
 ).join('');

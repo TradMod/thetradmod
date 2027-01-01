@@ -1,6 +1,6 @@
 // Run node generate.mjs to rebuild the static pages.
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
-import {socials,writing,publications,publicationRow,link,entries,builds,contacts,writingRow} from './profile.mjs';
+import {dialogLinks,writing,publications,publicationRow,link,entries,builds,contacts,writingRow} from './profile.mjs';
 import {metadata,publish,article,isoDate,escape} from './discovery.mjs';
 import {markdown} from './markdown.mjs';
 import {dirname} from 'node:path';
@@ -17,12 +17,14 @@ function header(current){
  <header class="mast"><div class="bar">
   ${brand}
   <nav class="sections" aria-label="Main">${anchors}</nav>
+  <button class="contact" type="button" aria-controls="detail-contact" aria-haspopup="dialog">Connect</button>
  </div></header>`
 }
-const contactDialog = `<dialog id="detail-contact" aria-labelledby="detail-title-contact">
+const contactDialog = `<dialog id="detail-contact" aria-labelledby="detail-title-contact" aria-describedby="contact-note">
  <header><span>Abdul Rehman</span><form method="dialog"><button autofocus>Close</button></form></header>
  <h2 id="detail-title-contact">Connect</h2>
- <div class="list">${socials.map(([label,handle,url])=>link(url,label+'<small>'+handle+'</small>')).join('')}</div>
+ <p id="contact-note">feel free to reach out to me :)</p>
+ <div class="list">${dialogLinks.map(([label,handle,url])=>link(url,label+'<small>'+handle+'</small>')).join('')}</div>
 </dialog>`;
 // Keep the critical path to HTML and the preloaded font. Only inline the
 // stylesheet and behavior used by this route, with no client-side rendering.
@@ -32,23 +34,23 @@ function output(route,current,body,source='',post=null){
  mkdirSync(dirname(file),{recursive:true});
  const meta=metadata(route,current,post,markdown(route,current,source,post));
  const style=reader?'reader':current==='Home'?'home':'layout';
- const isPortfolio=current==='Portfolio';
- const extra=reader?'reader':current==='Home'?'greeting':isPortfolio?'connect':null;
- const script=read('dist/site.js')+(extra?'\n'+read('dist/'+extra+'.js'):'');
+ const extra=reader?'reader':current==='Home'?'greeting':null;
+ const script=read('dist/site.js')+'\n'+read('dist/connect.js')+(extra?'\n'+read('dist/'+extra+'.js'):'');
  writeFileSync(file,`${read('head.html')}${meta}
 <style>
 ${read('dist/site.css')}
-${read('dist/'+style+'.css')}${isPortfolio?'\n'+read('dist/connect.css'):''}
+${read('dist/connect.css')}
+${read('dist/'+style+'.css')}
 </style>
 </head>
 <body class="${reader?'reader':slug(current)}" id="top">
 ${header(current)}
 <main id="main">${body}</main>
 <footer class="site-footer"><div class="bar">
- <nav id="contacts" aria-labelledby="connect-label"><span id="connect-label">Connect with me</span>${contacts}</nav>
+ <nav id="contacts" aria-label="Social profiles and email">${contacts}</nav>
  <small>© 2027 Abdul Rehman</small>
 </div></footer>
-${isPortfolio?contactDialog:''}
+${contactDialog}
 <script>
 ${script}
 </script>
