@@ -45,7 +45,7 @@ assert.equal(new Set(pages.map(p=>p.description)).size,pages.length);
 assert.ok(read('/robots.txt').includes('Sitemap: https://thetradmod.com/sitemap.xml'));
 assert.equal(JSON.parse(read('/.well-known/api-catalog')).linkset[0].anchor,'https://thetradmod.com/content.json');
 assert.ok(JSON.parse(read('/openapi.json')).paths['/content.json'].get);
-for(const {url,markdown,content} of pages){
+for(const {url,markdown,content,title} of pages){
   const path=new URL(url).pathname;
   const html=read(fileFor(path,'html'));
   assert.match(html,/<html lang="en">/);
@@ -104,7 +104,10 @@ for(const {url,markdown,content} of pages){
     assert.ok(!person.address && !data.some(p=>p['@type']==='Organization'));
     const main=html.split('<main')[1].split('</main>')[0].replace(/<[^>]*>/g,'').replaceAll('&nbsp;',' ').toLowerCase();
     for(const term of person.knowsAbout)assert.ok(main.includes(term.toLowerCase()),term);
-    assert.match(html,/<title>[^<]*TradMod[^<]*Vulnerability Research<\/title>/);
+    assert.equal(title,'Abdul Rehman - TradMod');
+    assert.equal(page.name,title);
+    assert.ok(html.includes('<title>'+title+'</title>'));
+    assert.ok(html.includes('property="og:title" content="'+title+'"'));
     assert.match(html,/<h2>.*vulnerability research.*<\/h2>/);
     assert.match(html,/<meta name="keywords" content="Vulnerability research,/);
     assert.ok(html.includes('id="aoa"') && content.includes('## Social profiles and email') && content.includes('mailto:'+email));

@@ -24,7 +24,7 @@ const site = {'@type':'WebSite','@id':absolute('/#website'),url:absolute('/'),na
   alternateName:author, inLanguage:'en', author:{'@id':person['@id']}};
 
 const sections = {
-  Home: ['Abdul Rehman (TradMod) — Vulnerability Research',
+  Home: [author+' - '+brand,
     'Abdul Rehman (TradMod) is a security researcher at GregoAI and a former indie developer. He works on vulnerability research and exploit development with AI agents.'],
   Writing: ['Writing by Abdul Rehman — TradMod',
     'Read Abdul Rehman’s articles and personal stories about security research, Web3 scams and the lessons he learns along the way.'],
