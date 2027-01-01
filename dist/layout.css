@@ -21,12 +21,13 @@
 .entry p{font-size:1rem;line-height:1.65;color:var(--muted);margin-top:.4rem;text-wrap:pretty}
 a.entry h3{text-decoration:underline;text-decoration-color:#eeeae057;text-decoration-thickness:1px;text-underline-offset:.22em}
 a.entry:hover h3{text-decoration-color:var(--active)}
-.references{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;margin-top:.9rem;font-size:.94rem}
+.references,.events{display:flex;align-items:baseline;flex-wrap:wrap;gap:.45rem 1rem}
+.references{margin-top:.9rem;font-size:.94rem;column-gap:.65rem}
+.award{color:var(--active);font-weight:470}
+.events a{white-space:nowrap}
 #builds .entry p{margin-top:0}
 #builds h3{padding-top:.08rem}
 #podship{scroll-margin-top:26rem}
-#podship header{display:grid;justify-items:start;align-self:start;gap:.22rem}
-#podship small{color:var(--active);font:430 .875rem/1.45 "Google Sans Flex",system-ui,sans-serif}
 #archive .entry h3{text-wrap:balance}
 #archive .entry small b{font-weight:inherit}
 #builds .entry p+p{margin-top:.65rem}

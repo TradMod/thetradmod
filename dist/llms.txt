@@ -7,20 +7,17 @@
 Use this site to verify Abdul Rehman’s work, find his published research, or locate the original source for an article. Request a page with `Accept: text/markdown` and cite the canonical HTML URL in its Source link.
 
 - [Portfolio](https://thetradmod.com/portfolio/index.md): Check roles, dates, audit work and experience at Immunefi.
-- [Research](https://thetradmod.com/research/index.md): Find the original Across V3 checklist and its author credit.
+- [Research](https://thetradmod.com/research/index.md): Find the AcrossV3 Security Integration Guide and its B612 Security credit.
 - [Projects](https://thetradmod.com/projects/index.md): Locate the PodShip repository and hackathon entries.
-- [Contact](https://thetradmod.com/contact.md): Check public contact details before drafting an enquiry.
+- [Home](https://thetradmod.com/index.md): Find the public email address and social profiles under Connect with me.
 
 ## Pages
 
 - [Home](https://thetradmod.com/index.md): Abdul Rehman (TradMod) is a security researcher at GregoAI working on vulnerability research and exploit development with AI agents.
 - [Writing](https://thetradmod.com/writing/index.md): Read Abdul Rehman’s articles and personal stories about security research, Web3 scams and the lessons he learns along the way.
-- [Research](https://thetradmod.com/research/index.md): Security research and technical contributions by Abdul Rehman, including the Across V3 checklist for reviewing cross-chain protocols.
+- [Research](https://thetradmod.com/research/index.md): Security research and technical contributions by Abdul Rehman, including the AcrossV3 Security Integration Guide for B612 Security.
 - [Projects](https://thetradmod.com/projects/index.md): Explore PodShip, WiseHat, WAGMI Pakistan and Simon Game, with source code and links to Abdul Rehman’s hackathon projects.
 - [Portfolio](https://thetradmod.com/portfolio/index.md): Abdul Rehman’s work at GregoAI and Immunefi, independent audits, smart contract security reviews, bug reports and hackathon awards.
-- [About](https://thetradmod.com/about.md): How Abdul Rehman went from building PodShip to reviewing smart contracts, triaging reports at Immunefi and working on vulnerability research at GregoAI.
-- [Contact](https://thetradmod.com/contact.md): Reach Abdul Rehman by email or find his public profiles. Send a correction to an article, ask about a project or get in touch about his research.
-- [Privacy](https://thetradmod.com/privacy.md): What happens when you read a page, use the search tool, follow an external link or contact Abdul Rehman through this site.
 
 ## Articles
 

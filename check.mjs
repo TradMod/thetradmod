@@ -3,9 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {brotliCompressSync,constants} from 'node:zlib';
 import {runInNewContext} from 'node:vm';
-import {writing} from './profile.mjs';
+import {writing,socials} from './profile.mjs';
 import {fileFor} from './paths.mjs';
-import {information} from './information.mjs';
 import './worker.test.mjs';
 
 const read=path=>readFileSync('dist'+path,'utf8');
@@ -14,18 +13,28 @@ const sitemap=read('/sitemap.xml');
 const index=read('/llms.txt');
 const feed=read('/feed.xml');
 const headers=read('/_headers');
-assert.equal(pages.length,5+writing.length+Object.keys(information).length);
+assert.equal(pages.length,5+writing.length);
+const email='abdee@thetradmod.com';
+assert.equal(socials[0][2],'mailto:'+email);
+for(const name of ['about','contact','privacy']){
+  for(const ext of ['html','md'])assert.ok(!existsSync('dist/'+name+'.'+ext));
+}
 const config=JSON.parse(readFileSync('wrangler.json','utf8'));
 assert.equal(config.assets.binding,'ASSETS');
 assert.deepEqual(config.assets.run_worker_first,pages.map(p=>new URL(p.url).pathname));
 assert.ok(config.assets.run_worker_first.length<=100);
 assert.match(index,/^# TradMod — Abdul Rehman\n\n> /);
 assert.match(index,/^## When to use this site$/m);
-for(const expected of ['Accept: text/markdown','search_tradmod','PodShip','Immunefi','Across V3','/content.json']){
+for(const expected of ['Accept: text/markdown','search_tradmod','PodShip','Immunefi','AcrossV3 Security Integration Guide','/content.json']){
   assert.ok(index.includes(expected),expected);
 }
 const full=read('/llms-full.txt');
 assert.equal(full.trim(),pages.map(p=>p.content).join('\n\n---\n\n'));
+const retired=/\/(?:about|contact|privacy)(?:\b|\.)/;
+for(const data of [sitemap,index,full,headers,JSON.stringify(config),read('/content.json')]){
+  assert.doesNotMatch(data,retired);
+  assert.doesNotMatch(data,/@gmail\.com/i);
+}
 assert.ok(Buffer.byteLength(sitemap)<50*1024*1024);
 assert.equal((sitemap.match(/<url>/g)||[]).length,pages.length);
 assert.match(sitemap,/<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap\/0.9">/);
@@ -39,18 +48,30 @@ for(const {url,markdown,content} of pages){
   const path=new URL(url).pathname;
   const html=read(fileFor(path,'html'));
   assert.match(html,/<html lang="en">/);
-  assert.equal((html.match(/class="contact"/g)||[]).length,1,'Only the Connect button should open the dialog');
-  assert.match(html,/<button class="contact" type="button" aria-controls="detail-contact"/);
-  const navigation = [...html.matchAll(/<nav class="(?:sections|info-links)"[^>]*>(.*?)<\/nav>/gs)]
-    .map(match=>match[1]).join('');
+  const mast=html.match(/<header class="mast">([\s\S]*?)<\/header>/)[1];
+  const footer=html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)[1];
+  assert.doesNotMatch(mast,/Connect|contact/);
+  assert.doesNotMatch(html,retired);
+  assert.doesNotMatch(html,/@gmail\.com/i);
+  assert.ok(html.includes('"email":"'+email+'"'));
+  assert.match(footer,/<span id="connect-label">Connect with me<\/span><a /);
+  assert.deepEqual([...footer.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),socials.map(s=>s[2]));
+  const portfolio=path==='/portfolio/';
+  for(const selector of ['class="contact"','id="detail-contact"','contact.showModal()']){
+    assert.equal(html.split(selector).length-1,Number(portfolio),selector+' '+path);
+  }
+  if(portfolio){
+    assert.match(html,/<div class="portfolio-title">\s*<h1>Portfolio<\/h1>\s*<button class="contact" type="button" aria-controls="detail-contact"/);
+    const panel=html.match(/<dialog id="detail-contact"([\s\S]*?)<\/dialog>/)[1];
+    for(const [,handle,href] of socials)assert.ok(panel.includes(handle) && panel.includes('href="'+href+'"'));
+  }
+  const navigation=mast.match(/<nav class="sections"[^>]*>(.*?)<\/nav>/s)[1];
+  assert.deepEqual([...navigation.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['/','/writing/','/research/','/projects/','/portfolio/']);
   const selected = [...navigation.matchAll(/<a href="([^"]+)" aria-current="page"/g)];
   assert.deepEqual(selected.map(m=>m[1]),[path.startsWith('/writing/')?'/writing/':path],path);
   assert.match(html,/<nav id="contacts"[^>]*>.*?href="https:\/\/x\.com\/[^"]+"[^>]*>X<\/a>/);
   assert.ok(html.includes('rel="describedby" type="text/plain" href="/llms.txt"'));
   assert.ok(html.includes('property="og:url" content="'+url+'"'));
-  for(const name of Object.keys(information)){
-    assert.ok(html.includes('href="/'+name.toLowerCase()+'"'),name);
-  }
   assert.equal(new URL(url).origin,'https://thetradmod.com');
   assert.equal((html.match(/<h1\b/g)||[]).length,1,path);
   assert.equal((html.match(/rel="canonical"/g)||[]).length,1,path);
@@ -83,7 +104,7 @@ for(const {url,markdown,content} of pages){
     assert.match(html,/<title>[^<]*TradMod[^<]*Vulnerability Research<\/title>/);
     assert.match(html,/<h2>.*vulnerability research.*<\/h2>/);
     assert.match(html,/<meta name="keywords" content="Vulnerability research,/);
-    assert.ok(html.includes('id="aoa"') && html.includes('id="detail-contact"'));
+    assert.ok(html.includes('id="aoa"') && content.includes('## Connect with me') && content.includes('mailto:'+email));
   }
   if(path==='/portfolio/'){
     const intro=html.match(/<div class="portfolio-intro">([\s\S]*?)<\/div>/)[1];
@@ -95,15 +116,16 @@ for(const {url,markdown,content} of pages){
     }
     assert.match(intro,/<a href="\/projects\/#podship">PodShip<\/a>/);
   }
-  if(['/about','/contact','/privacy'].includes(path)){
-    const article=html.match(/<article class="info">([\s\S]+?)<\/article>/)[1];
-    const visible=article.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
-    assert.ok(visible.length>=500,path+' is too short');
-    assert.equal(page['@type'],{'/about':'AboutPage','/contact':'ContactPage','/privacy':'WebPage'}[path]);
-    assert.ok(html.includes('href="'+path+'" aria-current="page"'));
-    if(path==='/privacy')assert.match(visible,/Cloudflare may also add a Web Analytics script/);
-    if(path!=='/about')assert.match(article,/href="mailto:/);
-    if(path==='/about')assert.match(visible,/GregoAI/);
+  if(path==='/research/'){
+    assert.match(html,/<small><strong>B612 Security<\/strong><br>Checklist author<\/small>/);
+    assert.ok(html.includes('>AcrossV3 Security Integration Guide</a>'));
+    assert.ok(content.includes('AcrossV3 Security Integration Guide') && content.includes('B612 Security'));
+  }
+  if(path==='/projects/'){
+    const project=html.match(/<article id="podship"[\s\S]*?<\/article>/)[0];
+    assert.equal(project.split('2× hackathon Winner:').length,2);
+    assert.match(project,/<div class="references">\s*<span class="award">2× hackathon Winner:<\/span>\s*<span class="events"><a href="https:\/\/devpost.com\/software\/podship"[^>]*>Chainlink Fall 2022<\/a> <a href="https:\/\/ethglobal.com\/showcase\/podship-w87wm"[^>]*>ETHGlobal 2023<\/a>/);
+    assert.match(content,/episode ownership[\s\S]+2× hackathon Winner:\s+\[Chainlink Fall 2022\]/);
   }
   assert.ok(page?.description,path);
   if(page['@type']==='BlogPosting'){
@@ -122,9 +144,13 @@ for(const {url,markdown,content} of pages){
 }
 const home=read('/index.html');
 const shared=read('/site.css');
+assert.match(shared,/\.brand\{position:absolute;left:var\(--gutter\)/);
+assert.match(shared,/\.mast \.bar\{[^}]*margin-inline:max\(var\(--start\)/);
+assert.match(shared,/@media\(max-width:730px\)[\s\S]*?\.brand\{position:static/);
+assert.match(read('/connect.css'),/\.portfolio-title\{display:flex;align-items:center;justify-content:space-between/);
 assert.match(shared,/#contacts a\{[^}]*min-height:44px/);
 assert.match(shared,/#contacts a\[href\^="https:\/\/x\.com\/"\]\{[^}]*min-width:44px/);
-assert.match(shared,/\.sections a\[aria-current\]::after,\.info-links a\[aria-current\]::after\{[^}]*background:var\(--red\)/);
+assert.match(shared,/\.sections a\[aria-current\]::after\{[^}]*background:var\(--red\)/);
 assert.match(shared,/@media\(prefers-reduced-motion:reduce\)/);
 assert.doesNotMatch(home,/<script src=|rel="stylesheet"|<img\b/);
 const font=home.match(/rel="preload" as="font"[^>]*href="([^"]+)"/)[1];
@@ -153,7 +179,8 @@ for(const {url,title} of pages){
   assert.ok(results.some(r=>r.url===url),url);
 }
 assert.ok((await tool.execute({query:'PodShip'})).results.some(r=>r.url.endsWith('/projects/')));
-assert.ok((await tool.execute({query:'Privacy'})).results.some(r=>r.url.endsWith('/privacy')));
+assert.ok((await tool.execute({query:'B612 Security'})).results.some(r=>r.url.endsWith('/research/')));
+assert.ok((await tool.execute({query:email})).results.some(r=>r.url==='https://thetradmod.com/'));
 assert.equal((await tool.execute({query:'unmatched-term-91250'})).results.length,0);
 tool=undefined;
 const {modelContext,...legacyDocument}=document;

@@ -5,7 +5,6 @@ import {metadata,publish,article,isoDate,escape} from './discovery.mjs';
 import {markdown} from './markdown.mjs';
 import {dirname} from 'node:path';
 import {fileFor} from './paths.mjs';
-import {information} from './information.mjs';
 const read = path=>readFileSync(path,'utf8');
 const groups = ['Home','Writing','Research','Projects','Portfolio'];
 const slug = name=>name.toLowerCase();
@@ -18,7 +17,6 @@ function header(current){
  <header class="mast"><div class="bar">
   ${brand}
   <nav class="sections" aria-label="Main">${anchors}</nav>
-  <button class="contact" type="button" aria-controls="detail-contact" aria-haspopup="dialog">Connect</button>
  </div></header>`
 }
 const contactDialog = `<dialog id="detail-contact" aria-labelledby="detail-title-contact">
@@ -33,26 +31,24 @@ function output(route,current,body,source='',post=null){
  const file='dist'+fileFor(route,'html');
  mkdirSync(dirname(file),{recursive:true});
  const meta=metadata(route,current,post,markdown(route,current,source,post));
- const style=reader?'reader':information[current]?'information':current==='Home'?'home':'layout';
- const more=Object.keys(information).map(name=>
-   `<a href="/${slug(name)}"${current===name?' aria-current="page"':''}>${name}</a>`).join('');
- const extra=reader?'reader':current==='Home'?'greeting':null;
+ const style=reader?'reader':current==='Home'?'home':'layout';
+ const isPortfolio=current==='Portfolio';
+ const extra=reader?'reader':current==='Home'?'greeting':isPortfolio?'connect':null;
  const script=read('dist/site.js')+(extra?'\n'+read('dist/'+extra+'.js'):'');
  writeFileSync(file,`${read('head.html')}${meta}
 <style>
 ${read('dist/site.css')}
-${read('dist/'+style+'.css')}
+${read('dist/'+style+'.css')}${isPortfolio?'\n'+read('dist/connect.css'):''}
 </style>
 </head>
-<body class="${reader?'reader':information[current]?'information':slug(current)}" id="top">
+<body class="${reader?'reader':slug(current)}" id="top">
 ${header(current)}
 <main id="main">${body}</main>
 <footer class="site-footer"><div class="bar">
- <nav id="contacts" aria-label="Social profiles and email">${contacts}</nav>
- <nav class="info-links" aria-label="Site information">${more}</nav>
+ <nav id="contacts" aria-labelledby="connect-label"><span id="connect-label">Connect with me</span>${contacts}</nav>
  <small>© 2027 Abdul Rehman</small>
 </div></footer>
-${contactDialog}
+${isPortfolio?contactDialog:''}
 <script>
 ${script}
 </script>
@@ -86,11 +82,6 @@ output(page('Portfolio'),'Portfolio',portfolio+`
   <header><h2 id="work">Experience</h2></header>
   <ol id="experience">${entries}</ol>
  </section>`,portfolio);
-
-for(const [name,{body}] of Object.entries(information)){
- output('/'+slug(name),name,`<article class="info"><h1>${name}</h1>
-${body}</article>`,body);
-}
 
 for(const post of writing){
  const back='<a href="/writing/">Back to Writing</a>';

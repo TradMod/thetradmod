@@ -60,7 +60,7 @@ for(const {url,markdown} of pages){
     assert.equal(conditional.headers.get('Vary'),'Accept-Encoding, Accept');
   }
 }
-for(const path of ['/missing','/writing/absent/','/missing.svg']){
+for(const path of ['/missing','/writing/absent/','/missing.svg','/about','/privacy','/contact']){
   for(const type of ['text/html','text/markdown']){
     const result=await get(path,type);
     assert.equal(result.status,404);
@@ -70,7 +70,10 @@ for(const path of ['/missing','/writing/absent/','/missing.svg']){
     const body=await result.text();
     assert.ok(body.length>20);
     if(type==='text/markdown')assert.match(body,/\[.*?\]\(https:\/\/thetradmod\.com\/llms\.txt\)/);
-    else assert.match(body,/<body><main><h1>Page not found<\/h1>.*<\/body><\/html>$/);
+    else {
+      assert.match(body,/<h1><a href="\/"[^>]+>404<\/a><\/h1>/);
+      assert.equal(body.split('<body>')[1].replace(/<[^>]+>/g,'').trim(),'404');
+    }
     assert.equal(await (await get(path,type,'HEAD')).text(),'');
   }
 }

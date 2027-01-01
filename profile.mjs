@@ -1,7 +1,7 @@
 // Project repositories and published reports.
 const gh='https://github.com/TradMod',audit=gh+'/Security-Audits';
 const x='https://x.com/TheTradMod',li='https://www.linkedin.com/in/abdul-rehman-tradmod/';
-const telegram='https://t.me/tradmodsec',email='devabdee@gmail.com';
+const telegram='https://t.me/tradmodsec',email='abdee@thetradmod.com';
 const socials=[
  ['Email',email,'mailto:'+email],
  ['LinkedIn','Abdul Rehman',li],
@@ -108,10 +108,10 @@ const writing=[
 ];
 // Third-party publications go directly to their publishers. Credit is per publication.
 const publications=[
- {title:'Across V3 security checklist',publisher:'windhustler',credit:'Checklist author',description:'Part of the Interoperability Protocol Security Checklist.',url:'https://github.com/windhustler/Interoperability-Protocol-Security-Checklist/blob/main/audit-checklists/Across.md'},
+ {title:'AcrossV3 Security Integration Guide',publisher:'B612 Security',credit:'Checklist author',description:'Part of the Interoperability Protocol Security Checklist.',url:'https://github.com/windhustler/Interoperability-Protocol-Security-Checklist/blob/main/audit-checklists/Across.md'},
 ];
 function publicationRow({title,publisher,credit,url,description}){
- return '<article class="entry"><small>'+publisher+'<br>'+credit+'</small><div><h3>'+link(url,title)+'</h3><p>'+description+'</p></div></article>'
+ return '<article class="entry"><small><strong>'+publisher+'</strong><br>'+credit+'</small><div><h3>'+link(url,title)+'</h3><p>'+description+'</p></div></article>'
 }
 function writingRow({title,slug,date,minutes,topic,excerpt}){
  const published=new Date(date+' 00:00:00 UTC').toISOString().slice(0,10);

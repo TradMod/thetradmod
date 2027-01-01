@@ -48,16 +48,23 @@ def get(path, accept, head=False):
         return int(status), h, b"" if head else body.read_bytes()
 
 
+removed = {"/"+name+suffix for name in ("about","privacy","contact") for suffix in ("","/",".html",".md")}
+
+
 def check_page(path, accept, expected, head=False):
     status, headers, body = get(path, accept, head)
     assert "accept" in {s.strip().lower() for s in headers.get("Vary", "").split(",")}, (path, "Vary")
     assert headers.get_content_type() == expected, (path, accept, headers.get("Content-Type"))
     if expected == "text/markdown":
         assert headers.get_content_charset() == "utf-8"
-    if path.startswith("/__ora-404"):
+    if path in removed or path.startswith("/__ora-404"):
         assert status == 404, (path, status)
         if not head:
-            assert len(body) > 20 and b"not found" in body.lower()
+            assert len(body) > 20 and b"404" in body
+            if expected == "text/html":
+                assert b'>404</a></h1>' in body and b'<title>404' in body
+            else:
+                assert b"not found" in body.lower()
             if expected == "text/markdown":
                 assert re.search(rb"\[.+?\]\(https://thetradmod.com/(llms.txt|sitemap.xml)\)", body)
         return
@@ -101,6 +108,8 @@ for path in routes:
         jobs.append((check_page, path, kind, kind))
 for kind in ("text/html", "text/markdown"):
     jobs.append((check_page, "/", kind, kind, True))
+    for path in sorted(removed):
+        jobs.append((check_page, path, kind, kind))
     jobs.append((check_page, "/__ora-404-probe-rjr4xhy1", kind, kind))
     jobs.append((check_page, "/__ora-404-missing/child", kind, kind))
 for accept, expected in [("*/*", "text/html"), ("application/json", "text/plain"),

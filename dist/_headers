@@ -39,24 +39,6 @@
   Content-Type: text/markdown; charset=utf-8
   Link: <https://thetradmod.com/portfolio/>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"
   X-Robots-Tag: noindex
-/about
-  Link: <https://thetradmod.com/about.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
-/about.md
-  Content-Type: text/markdown; charset=utf-8
-  Link: <https://thetradmod.com/about>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"
-  X-Robots-Tag: noindex
-/contact
-  Link: <https://thetradmod.com/contact.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
-/contact.md
-  Content-Type: text/markdown; charset=utf-8
-  Link: <https://thetradmod.com/contact>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"
-  X-Robots-Tag: noindex
-/privacy
-  Link: <https://thetradmod.com/privacy.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
-/privacy.md
-  Content-Type: text/markdown; charset=utf-8
-  Link: <https://thetradmod.com/privacy>; rel="canonical", </llms.txt>; rel="describedby"; type="text/plain"
-  X-Robots-Tag: noindex
 /writing/mev-bot-scam/
   Link: <https://thetradmod.com/writing/mev-bot-scam/index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"; type="application/xml", </.well-known/api-catalog>; rel="api-catalog", </feed.xml>; rel="alternate"; type="application/rss+xml"
 /writing/mev-bot-scam/index.md

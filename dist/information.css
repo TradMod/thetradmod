@@ -1,8 +1,0 @@
-.info{max-width:43rem;color:#d2cfcb;font-size:1.1rem;line-height:1.72;overflow-wrap:anywhere}
-.info h1,.info h2,.info a{color:var(--ink)}
-.info h1{margin-bottom:1.65rem}
-.info h2{margin-top:1.6em}
-.info p{margin-top:.85em;text-wrap:pretty}
-.info a{text-decoration-color:#ff825ca6}
-.info a:hover{color:var(--active)}
-@media(max-width:730px){.info{font-size:1.055rem;line-height:1.62}}

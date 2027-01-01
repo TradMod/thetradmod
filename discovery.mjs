@@ -1,7 +1,6 @@
 // All search and agent resources are built from the public pages, never fetched by visitors.
 import {mkdirSync, writeFileSync} from 'node:fs';
 import {fileFor} from './paths.mjs';
-import {information} from './information.mjs';
 import {socials, projects, roles, writing, publications} from './profile.mjs';
 
 export const origin = 'https://thetradmod.com';
@@ -30,7 +29,7 @@ const sections = {
   Writing: ['Writing by Abdul Rehman — TradMod',
     'Read Abdul Rehman’s articles and personal stories about security research, Web3 scams and the lessons he learns along the way.'],
   Research: ['Security Research & Contributions — TradMod',
-    'Security research and technical contributions by Abdul Rehman, including the Across V3 checklist for reviewing cross-chain protocols.'],
+    'Security research and technical contributions by Abdul Rehman, including the AcrossV3 Security Integration Guide for B612 Security.'],
   Projects: ['Software & Blockchain Projects — TradMod',
     'Explore PodShip, WiseHat, WAGMI Pakistan and Simon Game, with source code and links to Abdul Rehman’s hackathon projects.'],
   Portfolio: ['Abdul Rehman’s Security Portfolio — TradMod',
@@ -39,8 +38,7 @@ const sections = {
 // Dates track published changes to the pages, never the time a build runs.
 const updated={
   Home:'2027-01-01', Writing:'2027-01-01', Research:'2027-01-01',
-  Projects:'2027-01-01', Portfolio:'2027-01-01', About:'2027-01-01',
-  Contact:'2027-01-01', Privacy:'2027-01-01'
+  Projects:'2027-01-01', Portfolio:'2027-01-01'
 };
 const listings = {
   Writing:writing.map(post=>[post.title,absolute(article(post))]),
@@ -56,9 +54,6 @@ function schema({url,title,description,section,post,image,modified}){
     page={...base,'@type':'BlogPosting',headline:post.title,articleSection:post.topic,
       datePublished:isoDate(post),author:person,mainEntityOfPage:url};
     if(post.image) page.image=image;
-  }else if(information[section]){
-    page={...base,'@type':information[section].type,author:person};
-    if(section!=='Privacy')page.about={'@id':person['@id']};
   }else if(listings[section]){
     page={...base,'@type':'CollectionPage',author:person,
       mainEntity:{'@type':'ItemList',itemListElement:listings[section].map(([name,url],i)=>
@@ -71,9 +66,8 @@ function schema({url,title,description,section,post,image,modified}){
 }
 
 export function metadata(route,section,post,content){
-  const info=information[section];
   const modified=post?(post.modified||isoDate(post)):updated[section];
-  const [title,description]=info?[info.title,info.description]:post ? [post.title+' — '+brand,post.description||post.excerpt] : sections[section];
+  const [title,description]=post ? [post.title+' — '+brand,post.description||post.excerpt] : sections[section];
   const url=absolute(route), markdown=absolute(fileFor(route,'md'));
   const image=absolute(post?.image||'/tradmod.png');
   const name=post?.title||section;
@@ -155,9 +149,9 @@ export function publish(){
     '## When to use this site',
     'Use this site to verify Abdul Rehman’s work, find his published research, or locate the original source for an article. Request a page with `Accept: text/markdown` and cite the canonical HTML URL in its Source link.',
     '- [Portfolio]('+absolute('/portfolio/index.md')+'): Check roles, dates, audit work and experience at Immunefi.\n'+
-    '- [Research]('+absolute('/research/index.md')+'): Find the original Across V3 checklist and its author credit.\n'+
+    '- [Research]('+absolute('/research/index.md')+'): Find the AcrossV3 Security Integration Guide and its B612 Security credit.\n'+
     '- [Projects]('+absolute('/projects/index.md')+'): Locate the PodShip repository and hackathon entries.\n'+
-    '- [Contact]('+absolute('/contact.md')+'): Check public contact details before drafting an enquiry.',
+    '- [Home]('+absolute('/index.md')+'): Find the public email address and social profiles under Connect with me.',
     '## Pages',links(sections),'## Articles',links(posts),
     '## Search',
     'In a WebMCP browser, call `search_tradmod` with `{"query":"PodShip"}`. Otherwise GET the JSON index and filter locally. The index is public and read-only.',

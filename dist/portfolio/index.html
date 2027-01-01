@@ -30,7 +30,7 @@
 <meta property="og:image:alt" content="Abdul Rehman (TradMod), security researcher">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TheTradMod">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://thetradmod.com/#website","url":"https://thetradmod.com/","name":"TradMod","alternateName":"Abdul Rehman","inLanguage":"en","author":{"@id":"https://thetradmod.com/#person"}},{"name":"Abdul Rehman’s Security Portfolio — TradMod","url":"https://thetradmod.com/portfolio/","description":"Abdul Rehman’s work at GregoAI and Immunefi, independent audits, smart contract security reviews, bug reports and hackathon awards.","dateModified":"2027-01-01","inLanguage":"en","isPartOf":{"@id":"https://thetradmod.com/#website"},"@type":"ProfilePage","mainEntity":{"@type":"Person","@id":"https://thetradmod.com/#person","name":"Abdul Rehman","alternateName":"TradMod","url":"https://thetradmod.com/","jobTitle":"Security Researcher","description":"Abdul Rehman (TradMod) is a security researcher at GregoAI working on vulnerability research and exploit development with AI agents.","knowsAbout":["Vulnerability research","Exploit development","AI agents"],"email":"devabdee@gmail.com","worksFor":{"@type":"Organization","name":"GregoAI","url":"https://grego.ai/"},"sameAs":["https://www.linkedin.com/in/abdul-rehman-tradmod/","https://github.com/TradMod","https://t.me/tradmodsec","https://x.com/TheTradMod"]}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://thetradmod.com/#website","url":"https://thetradmod.com/","name":"TradMod","alternateName":"Abdul Rehman","inLanguage":"en","author":{"@id":"https://thetradmod.com/#person"}},{"name":"Abdul Rehman’s Security Portfolio — TradMod","url":"https://thetradmod.com/portfolio/","description":"Abdul Rehman’s work at GregoAI and Immunefi, independent audits, smart contract security reviews, bug reports and hackathon awards.","dateModified":"2027-01-01","inLanguage":"en","isPartOf":{"@id":"https://thetradmod.com/#website"},"@type":"ProfilePage","mainEntity":{"@type":"Person","@id":"https://thetradmod.com/#person","name":"Abdul Rehman","alternateName":"TradMod","url":"https://thetradmod.com/","jobTitle":"Security Researcher","description":"Abdul Rehman (TradMod) is a security researcher at GregoAI working on vulnerability research and exploit development with AI agents.","knowsAbout":["Vulnerability research","Exploit development","AI agents"],"email":"abdee@thetradmod.com","worksFor":{"@type":"Organization","name":"GregoAI","url":"https://grego.ai/"},"sameAs":["https://www.linkedin.com/in/abdul-rehman-tradmod/","https://github.com/TradMod","https://t.me/tradmodsec","https://x.com/TheTradMod"]}}]}</script>
 <style>
 @font-face{
  font-family:"Google Sans Flex";font-weight:350 700;font-style:normal;font-display:swap;
@@ -79,8 +79,9 @@ main,.bar{
  --page-width:min(var(--width),var(--column));
  /* Shift only when there is spare room beyond the normal side margins. */
  --offset:clamp(0rem,(var(--width) - var(--column)) * .12,4.5rem);
+ --start:calc((100% - var(--page-width)) / 2 - var(--offset));
  width:var(--page-width);
- margin-inline:calc((100% - var(--page-width)) / 2 - var(--offset)) auto;
+ margin-inline:var(--start) auto;
 }
 main{flex:1 0 auto;padding-block:clamp(3.25rem,8svh,5rem) clamp(4rem,9svh,7rem);min-width:0}
 h1{font-size:clamp(2.85rem,5.2vw,3.9rem);font-weight:350;letter-spacing:-.022em;line-height:1.055;text-wrap:balance}
@@ -90,22 +91,25 @@ h3{font-size:1.1rem;line-height:1.4;font-weight:600;letter-spacing:-.02em}
 .title{margin-bottom:clamp(2.25rem,5.5vh,3.5rem)}
 small,.meta{font:400 .82rem/1.6 var(--mono);color:var(--meta)}
 .mast{flex:none;position:sticky;top:0;z-index:4;background:var(--paper);border-bottom:1px solid var(--line)}
-.mast .bar{display:grid;grid-template-columns:1fr auto 1fr;height:var(--header);align-items:center}
-.brand{justify-self:start;text-decoration:none;font-size:1.44rem;font-weight:570;line-height:1.25;letter-spacing:-.045em;white-space:nowrap}
+.mast .bar{
+ --gutter:clamp(1.25rem,2.2vw,2.5rem);
+ display:flex;align-items:center;height:var(--header);width:auto;
+ /* Align Home with the reading column whenever the logo fits beside it. */
+ margin-inline:max(var(--start),calc(var(--gutter) + 8.5rem)) 0
+}
+.brand{position:absolute;left:var(--gutter);display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:1.44rem;font-weight:570;line-height:1.25;letter-spacing:-.045em;white-space:nowrap}
 .brand span,.stop{color:var(--red)}
-.sections,.contact{display:flex;align-items:center;font-size:.98rem}
-.sections{gap:clamp(1.25rem,2.1vw,1.75rem);color:var(--muted)}
-.sections a,.contact,#contacts a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-.sections a[aria-current]{color:var(--ink);font-weight:530}
-.sections a[aria-current],.info-links a[aria-current]{position:relative}
-.sections a[aria-current]::after,.info-links a[aria-current]::after{
+.sections{display:flex;align-items:center;font-size:.98rem;gap:clamp(1.25rem,2.1vw,1.75rem);color:var(--muted)}
+.sections a,#contacts a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.sections a[aria-current]{position:relative;color:var(--ink);font-weight:530}
+.sections a[aria-current]::after{
  content:"";position:absolute;inset:auto 0 calc(50% - .96em);height:2px;
  background:var(--red);border-radius:50%;transform:rotate(-1deg)
 }
 .sections a:hover{color:var(--active)}
-.contact{justify-self:end}
 .site-footer .bar,#contacts{display:flex;align-items:center;justify-content:space-between}
-#contacts{gap:0 1.65rem;font-size:.96rem;flex-wrap:wrap}
+#contacts{gap:0 1.55rem;font-size:.96rem;flex-wrap:wrap}
+#connect-label{font-size:1rem;font-weight:520}
 /* Keep the short label aligned with its neighbours while widening its tap area. */
 #contacts a[href^="https://x.com/"]{min-width:44px;justify-content:center;margin-inline:-12px}
 .site-footer{flex:none;border-top:1px solid var(--line);padding:1.25rem 0 calc(1.25rem + env(safe-area-inset-bottom))}
@@ -113,13 +117,8 @@ small,.meta{font:400 .82rem/1.6 var(--mono);color:var(--meta)}
 dialog{width:min(90vw,33rem);padding:clamp(1.4rem,3vw,2.25rem);background:#1c1b20;color:var(--ink);border:1px solid #eeeae036;max-height:85svh;box-shadow:0 22px 80px #0005}
 dialog[open]{animation:arrive .18s ease-out}
 dialog::backdrop{background:#060509ab;backdrop-filter:blur(5px)}
-dialog header,.list a{display:flex;justify-content:space-between;align-items:center;gap:.35rem 1rem;flex-wrap:wrap}
-dialog header{color:var(--muted);font-size:.94rem}
-dialog h2{margin:1.8rem 0 1.35rem;font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:360;line-height:1.12;letter-spacing:-.022em}
+dialog header{display:flex;justify-content:space-between;align-items:center;gap:.35rem 1rem;flex-wrap:wrap;color:var(--muted);font-size:.94rem}
 dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
-.list a{font-size:1.08rem;text-decoration:none;font-weight:540;border-top:1px solid var(--line);padding:.85em 0}
-.list small{font:400 .95rem/1.5 "Google Sans Flex",system-ui,sans-serif;overflow-wrap:anywhere}
-.list a:hover small{color:inherit}
 @keyframes arrive{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(min-width:731px){
  .site-footer{padding-block:.875rem}
@@ -129,18 +128,18 @@ dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
  #contacts{gap:0 1.2rem}
 }
 @media(max-width:730px){
- :root{--header:6.6rem}
- .mast .bar{grid-template-columns:1fr auto;grid-template-rows:3.6rem 1fr;padding:0}
- .sections{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:.4rem;font-size:clamp(.875rem,3.8vw,1rem)}
- .brand{font-size:1.36rem}
- .contact{font-size:.95rem;grid-area:1/2}
+ :root{--header:6rem}
+ .mast .bar{margin-inline:var(--start) auto;width:var(--page-width);flex-direction:column;align-items:start;justify-content:space-evenly}
+ .sections{width:100%;justify-content:space-between;gap:.4rem;font-size:clamp(.875rem,3.8vw,1rem)}
+ .brand{position:static;font-size:1.36rem}
  .site-footer .bar{flex-direction:column;align-items:start;gap:.4rem}
+ #connect-label{flex-basis:100%}
  #contacts{width:100%;gap:0 .65rem;font-size:.95rem}
  main{padding-block:2.9rem 4rem}
  .title p,.intro{font-size:1.055rem;margin-top:1.1rem}
  .title{margin-bottom:2.2rem}
  .site-footer small{font-size:.825rem}
- .site-footer{padding-top:.8rem}
+ .site-footer{padding-top:1.25rem}
 }
 @media(max-width:370px){
  :root{--width:92%}
@@ -150,16 +149,6 @@ dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
 @media(max-height:540px){.mast{position:relative}:root{scroll-padding-top:1rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(min-width:861px){:root{scrollbar-gutter:stable both-edges}}
-.info-links{display:flex;align-items:center;gap:1rem;color:var(--meta);font-size:.875rem}
-.info-links a{display:inline-flex;min-height:44px;align-items:center;text-decoration:none}
-.info-links [aria-current]{color:var(--ink)}
-@media(max-width:860px){.info-links{gap:.75rem}}
-@media(max-width:730px){
- .site-footer .bar{display:grid;grid-template-columns:1fr auto;gap:0 .5rem;align-items:center}
- #contacts{grid-column:1/-1}
- .info-links{font-size:.825rem}
-}
-@media(max-width:370px){.site-footer .bar{grid-template-columns:1fr}.info-links{gap:1.2rem}}
 
 .portfolio .title{margin-bottom:clamp(2rem,4.6vh,3.2rem)}
 .portfolio-intro{margin-top:1.5rem}
@@ -184,12 +173,13 @@ dialog button,.empty button{text-decoration:underline;text-underline-offset:4px}
 .entry p{font-size:1rem;line-height:1.65;color:var(--muted);margin-top:.4rem;text-wrap:pretty}
 a.entry h3{text-decoration:underline;text-decoration-color:#eeeae057;text-decoration-thickness:1px;text-underline-offset:.22em}
 a.entry:hover h3{text-decoration-color:var(--active)}
-.references{display:flex;flex-wrap:wrap;gap:.6rem 1.25rem;margin-top:.9rem;font-size:.94rem}
+.references,.events{display:flex;align-items:baseline;flex-wrap:wrap;gap:.45rem 1rem}
+.references{margin-top:.9rem;font-size:.94rem;column-gap:.65rem}
+.award{color:var(--active);font-weight:470}
+.events a{white-space:nowrap}
 #builds .entry p{margin-top:0}
 #builds h3{padding-top:.08rem}
 #podship{scroll-margin-top:26rem}
-#podship header{display:grid;justify-items:start;align-self:start;gap:.22rem}
-#podship small{color:var(--active);font:430 .875rem/1.45 "Google Sans Flex",system-ui,sans-serif}
 #archive .entry h3{text-wrap:balance}
 #archive .entry small b{font-weight:inherit}
 #builds .entry p+p{margin-top:.65rem}
@@ -244,6 +234,14 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
  .collection>header{gap:.5rem}
 }
 
+.portfolio-title{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+.contact{min-height:44px;font-size:1rem}
+#detail-contact button{min-height:44px}
+dialog h2{margin:1.8rem 0 1.35rem;font-size:clamp(1.75rem,3.2vw,2.5rem);font-weight:360;line-height:1.12;letter-spacing:-.022em}
+.list a{display:flex;justify-content:space-between;align-items:center;gap:.35rem 1rem;flex-wrap:wrap;font-size:1.08rem;text-decoration:none;font-weight:540;border-top:1px solid var(--line);padding:.85em 0}
+.list small{font:400 .95rem/1.5 "Google Sans Flex",system-ui,sans-serif;overflow-wrap:anywhere}
+.list a:hover small{color:inherit}
+
 </style>
 </head>
 <body class="portfolio" id="top">
@@ -251,9 +249,12 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
  <header class="mast"><div class="bar">
   <a href="/" class="brand" aria-label="TradMod home">TradMod<span>.</span></a>
   <nav class="sections" aria-label="Main"><a href="/">Home</a><a href="/writing/">Writing</a><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/portfolio/" aria-current="page">Portfolio</a></nav>
-  <button class="contact" type="button" aria-controls="detail-contact" aria-haspopup="dialog">Connect</button>
  </div></header>
-<main id="main"><header class="title"><h1>Portfolio</h1>
+<main id="main"><header class="title">
+  <div class="portfolio-title">
+    <h1>Portfolio</h1>
+    <button class="contact" type="button" aria-controls="detail-contact" aria-haspopup="dialog">Connect</button>
+  </div>
   <div class="portfolio-intro">
     <p>I’m an <strong>AI Security Researcher at GregoAI</strong> with over 5 years in development and 4+ years in security research. I focus on complex business logic in protocols and infrastructure.</p>
     <p>I’ve reported <strong>100+ vulnerabilities</strong> in Solidity, Cairo, Rust and Go. My solo and team audits covered protocols holding <strong>over $100M</strong>.</p>
@@ -267,29 +268,18 @@ summary:hover strong,details[open] .expand,summary:hover .expand{color:var(--act
   <ol id="experience"><li><details><summary><span aria-hidden="true" class="orgMark"><img src="/assets/v1/gregoai.webp" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="role"><strong><a href="https://grego.ai/" target="_blank" rel="noopener noreferrer">GregoAI</a></strong><span>Security Researcher & Exploit Developer</span><small>Aug 2026 – Present · Full-time</small></span><span class="expand" aria-hidden="true"></span></summary><div class="roleInfo"><ul><li>I review vulnerability reports from our AI agent and assess the technical evidence behind each finding.</li><li>I use those reviews to improve the agent’s research workflow.</li><li>My research covers software vulnerabilities, reverse engineering, binary exploitation and exploit development.</li></ul></div></details></li><li><details><summary><span aria-hidden="true" class="orgMark"><img src="/assets/v1/immunefi.webp" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="role"><strong><a href="https://immunefi.com/" target="_blank" rel="noopener noreferrer">Immunefi</a></strong><span>Security Researcher & Triager</span><small>Sep 2025 – May 2026 · Full-time</small></span><span class="expand" aria-hidden="true"></span></summary><div class="roleInfo"><ul><li>Triaged <strong>1,550+ reports</strong> across smart contracts and blockchains. I checked submissions for technical accuracy, filtered spam and ruled out false positives.</li><li>Handled <strong>155+ mediations</strong> between researchers and protocol teams. I assessed exploitability and impact to inform payout decisions and walked teams through findings and potential fixes on calls.</li><li>Served as lead triager and judge for the VeChain and Firedancer audit competitions. I set standards for escalating findings, assigning severity and meeting response deadlines.</li><li>Worked on <strong>10+ security reviews</strong>. At TermMax, I led ongoing security reviews of pull requests for a protocol with over $95M in total value locked.</li><li>Helped improve how the team ran proofs of concept, ranked researchers and tracked responsibility for reports throughout triage.</li></ul></div></details></li><li><details><summary><span aria-hidden="true" class="orgMark"><img src="/assets/v1/blockapex.webp" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="role"><strong><a href="https://blockapex.io/" target="_blank" rel="noopener noreferrer">BlockApex</a></strong><span>Security Researcher</span><small>2025 · Contract</small></span><span class="expand" aria-hidden="true"></span></summary><div class="roleInfo"><ul><li>Reviewed cross-chain bridges and governance for Aragon and LightLink, including the Toucan project.</li><li>Assessed Meta Pool’s stablecoin, staking contracts and collateralized debt vaults.</li><li>Combined static analysis with runtime testing and wrote reports outlining the findings and recommended fixes for developers.</li></ul></div></details></li><li><details><summary><span aria-hidden="true" class="orgMark"><img src="/assets/v1/codespect.webp" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="role"><strong><a href="https://www.codespect.net/" target="_blank" rel="noopener noreferrer">CODESPECT</a></strong><span>Cairo Security Researcher</span><small>2024 – 2025 · Contract</small></span><span class="expand" aria-hidden="true"></span></summary><div class="roleInfo"><ul><li>Worked on collaborative Cairo audits for protocols on Starknet, alongside Solidity audits on EVM chains.</li><li>Reviewed correctness, efficiency and security of order matching and settlement at <strong>RemusDEX</strong>, a Starknet order book exchange with over $5M in daily trading volume.</li><li>Audited the Solidity contracts that manage token vesting and distribution for TokenTable.</li></ul></div></details></li><li><details><summary><span aria-hidden="true" class="orgMark"><img src="/assets/v1/0xequity.webp" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="role"><strong><a href="https://app.0xequity.com/" target="_blank" rel="noopener noreferrer">0xEquity</a></strong><span>Security Engineer & Internal Auditor</span><small>2024 · Part-time</small></span><span class="expand" aria-hidden="true"></span></summary><div class="roleInfo"><ul><li>Audited the marketplace and passkey wallet, reviewing business logic, upgrade mechanisms and the assumptions behind the protocol.</li><li>Reviewed contracts for maintainability, gas efficiency and security as the team prepared for external audits.</li><li>Gave developers ongoing feedback so they could address issues during development.</li></ul></div></details></li><li><details><summary><span aria-hidden="true" class="orgMark independent">TM<span>.</span></span><span class="role"><strong><a href="https://github.com/TradMod/Security-Audits" target="_blank" rel="noopener noreferrer">Independent</a></strong><span>Security Researcher</span><small>2023 – 2025</small></span><span class="expand" aria-hidden="true"></span></summary><div class="roleInfo"><ul><li><strong>IDriss</strong> · Audited tipping and payment contracts used by over 50,000 people and processing thousands of dollars in transactions.</li><li><strong>Possum Labs</strong> · Expanded test coverage with Foundry and identified critical issues in a DeFi protocol with over $500K in total value locked.</li><li><strong>0xEquity</strong> · Audited marketplace contracts with $30K in total value locked.</li><li>Responsibly disclosed three vulnerabilities in live protocols through Immunefi, covering Lido, WardenSwap and Hourglass.</li><li>Finished in the top ten in <strong>five audit contests</strong> and reported 25+ high- and medium-severity issues across staking, bridges, decentralized exchanges and vaults.</li></ul></div></details></li><li><details><summary><span aria-hidden="true" class="orgMark buildLogo"><img src="/assets/v1/buildmydapp.webp" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="role"><strong><a href="https://www.linkedin.com/company/build-my-dapp/" target="_blank" rel="noopener noreferrer">BuildMyDapp</a></strong><span>Blockchain Developer Intern</span><small>2022 · Full-time</small></span><span class="expand" aria-hidden="true"></span></summary><div class="roleInfo"><ul><li>Built and tested smart contracts with guidance from developers and mentors.</li><li>Worked in a shared codebase and learned how the team used version control, coordinated changes and communicated throughout development.</li></ul></div></details></li></ol>
  </section></main>
 <footer class="site-footer"><div class="bar">
- <nav id="contacts" aria-label="Social profiles and email"><a title="devabdee@gmail.com" aria-label="Email · devabdee@gmail.com" href="mailto:devabdee@gmail.com">Email</a><a title="Abdul Rehman" aria-label="LinkedIn · Abdul Rehman" href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a title="TradMod" aria-label="GitHub · TradMod" href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub</a><a title="@tradmodsec" aria-label="Telegram · @tradmodsec" href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram</a><a title="@TheTradMod" aria-label="X · @TheTradMod" href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X</a></nav>
- <nav class="info-links" aria-label="Site information"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav>
+ <nav id="contacts" aria-labelledby="connect-label"><span id="connect-label">Connect with me</span><a title="abdee@thetradmod.com" aria-label="Email · abdee@thetradmod.com" href="mailto:abdee@thetradmod.com">Email</a><a title="Abdul Rehman" aria-label="LinkedIn · Abdul Rehman" href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a title="TradMod" aria-label="GitHub · TradMod" href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub</a><a title="@tradmodsec" aria-label="Telegram · @tradmodsec" href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram</a><a title="@TheTradMod" aria-label="X · @TheTradMod" href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X</a></nav>
  <small>© 2027 Abdul Rehman</small>
 </div></footer>
 <dialog id="detail-contact" aria-labelledby="detail-title-contact">
  <header><span>Abdul Rehman</span><form method="dialog"><button autofocus>Close</button></form></header>
  <h2 id="detail-title-contact">Connect</h2>
- <div class="list"><a href="mailto:devabdee@gmail.com">Email<small>devabdee@gmail.com</small></a><a href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn<small>Abdul Rehman</small></a><a href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub<small>TradMod</small></a><a href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram<small>@tradmodsec</small></a><a href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X<small>@TheTradMod</small></a></div>
+ <div class="list"><a href="mailto:abdee@thetradmod.com">Email<small>abdee@thetradmod.com</small></a><a href="https://www.linkedin.com/in/abdul-rehman-tradmod/" target="_blank" rel="noopener noreferrer">LinkedIn<small>Abdul Rehman</small></a><a href="https://github.com/TradMod" target="_blank" rel="noopener noreferrer">GitHub<small>TradMod</small></a><a href="https://t.me/tradmodsec" target="_blank" rel="noopener noreferrer">Telegram<small>@tradmodsec</small></a><a href="https://x.com/TheTradMod" target="_blank" rel="noopener noreferrer">X<small>@TheTradMod</small></a></div>
 </dialog>
 <script>
 const $=s=>document.querySelector(s);
 const each=(s,fn)=>document.querySelectorAll(s).forEach(fn);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const contact=$('#detail-contact');
-$('.contact').addEventListener('click',()=>{
- contact.showModal();
- contact.scrollTop=0;
-});
-contact.addEventListener('click',e=>{
- if(e.target!==contact)return;
- const r=contact.getBoundingClientRect();
- if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)contact.close();
-});
 const query=$('#query');
 if(query){
  const rows=[...document.querySelectorAll('#archive .entry')];
@@ -343,6 +333,17 @@ if(context?.registerTool){
  Promise.resolve().then(()=>context.registerTool(tool))
   .catch(()=>console.warn('WebMCP unavailable. Public pages are listed at /llms.txt.'));
 }
+
+const contact=$('#detail-contact');
+$('.contact').addEventListener('click',()=>{
+ contact.showModal();
+ contact.scrollTop=0;
+});
+contact.addEventListener('click',e=>{
+ if(e.target!==contact)return;
+ const r=contact.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)contact.close();
+});
 
 </script>
 </body></html>

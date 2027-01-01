@@ -1,4 +1,3 @@
-import {information} from './information.mjs';
 import {absolute,article} from './discovery.mjs';
 import {roles,writing,publications,socials,projects} from './profile.mjs';
 
@@ -31,12 +30,9 @@ export function markdown(route,section,source,post){
   let body;
   if(post){
     body=['By '+link('Abdul Rehman (TradMod)','/')+' · '+post.date+' · '+post.topic,prose(source)];
-  }else if(information[section]){
-    body=[prose(source)];
   }else if(section==='Home'){
     body=[prose(source.replace(/^[\s\S]*?<\/div>/,'').replace(/<\/?h2>/g,'')),
-      '## Site information',Object.keys(information).map(n=>'- '+link(n,'/'+n.toLowerCase())).join('\n'),
-      '## Connect',socials.map(([name,handle,url])=>'- '+link(name+' · '+handle,url)).join('\n')];
+      '## Connect with me',socials.map(([name,handle,url])=>'- '+link(name+' · '+handle,url)).join('\n')];
   }else if(section==='Writing'){
     body=writing.map(p=>'## '+link(p.title,article(p))+'\n\n'+p.date+' · '+p.topic+'\n\n'+p.excerpt);
   }else if(section==='Research'){

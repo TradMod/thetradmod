@@ -6,11 +6,13 @@ const pages = new Set(config.assets.run_worker_first);
 const home = 'https://thetradmod.com';
 const missing = '# 404 — Page not found\n\nThe requested page does not exist. Browse the [site guide]('+
   home+'/llms.txt) or the [sitemap]('+home+'/sitemap.xml) to find a published page.\n';
-const missingHTML = '<!doctype html><html lang="en"><head><meta charset="utf-8">'+
-  '<meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — TradMod</title>'+
-  '<style>body{margin:15vh auto;padding:0 5%;max-width:48rem;background:#17161a;color:#eeeae0;font:1.1rem/1.6 system-ui}a{color:#ff916e}</style>'+
-  '</head><body><main><h1>Page not found</h1><p>This link doesn’t point to a published page. '+
-  '<a href="/">Return home</a> or <a href="/writing/">browse the writing archive</a>.</p></main></body></html>';
+const missingHTML = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>404 — TradMod</title>
+<style>
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#17161a;color:#eeeae0}
+h1{margin:0;font:400 clamp(5rem,17vw,11rem)/1 system-ui,sans-serif;letter-spacing:-.05em}
+a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:#ff916e}
+</style></head><body><main><h1><a href="/" aria-label="404 — Page not found. Return home">404</a></h1></main></body></html>`;
 
 // RFC 9110 §12.5.1. A specific exclusion takes precedence over a wildcard.
 // Among equal weights, prefer an explicit Markdown request. Browsers and

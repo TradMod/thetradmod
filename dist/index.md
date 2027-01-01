@@ -10,15 +10,9 @@ This website is where I [write](https://thetradmod.com/writing/) about anything 
 
 I’m a practicing Muslim, and I love God and my family. Outside work, I like MMA and boxing. These days, I’m learning to box, too.
 
-## Site information
+## Connect with me
 
-- [About](https://thetradmod.com/about)
-- [Contact](https://thetradmod.com/contact)
-- [Privacy](https://thetradmod.com/privacy)
-
-## Connect
-
-- [Email · devabdee@gmail.com](mailto:devabdee@gmail.com)
+- [Email · abdee@thetradmod.com](mailto:abdee@thetradmod.com)
 - [LinkedIn · Abdul Rehman](https://www.linkedin.com/in/abdul-rehman-tradmod/)
 - [GitHub · TradMod](https://github.com/TradMod)
 - [Telegram · @tradmodsec](https://t.me/tradmodsec)

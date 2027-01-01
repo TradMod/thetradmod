@@ -18,7 +18,7 @@ While the preview is running, use Python 3 and curl in another terminal.
 python3 verify_http.py http://127.0.0.1:8787
 ```
 
-Check the homepage greeting, Connect dialog, footer links, article images and mobile layout. After deployment, verify the live site against the same checkout.
+Check the homepage greeting, Portfolio Connect dialog, footer links, article images and mobile layout. After deployment, verify the live site against the same checkout.
 
 ```sh
 python3 verify_http.py https://thetradmod.com
@@ -49,7 +49,6 @@ The website follows the GitHub production branch once connected. Changes to the 
 | Portfolio introduction | `portfolio.html` |
 | Featured project | `podship.html` |
 | Existing article | `mev-bot-scam.html` |
-| About, Contact and Privacy | `information.mjs` |
 | Page templates and navigation | `generate.mjs` |
 | Styles, JavaScript, fonts, images and icons | `dist/` |
 
